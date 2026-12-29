@@ -238,13 +238,40 @@
       want = LADY.test(who) ? HER : HIM;
     return ok.find((v) => want.test(v.name)) || l[0];
   }
+  let clip = null;
   function hush() {
     turn++;
+    if (clip) {
+      try {
+        clip.pause();
+        clip.currentTime = 0;
+      } catch {}
+      clip = null;
+    }
     try {
       synth?.cancel();
     } catch {}
     lastBtn?.classList.remove('on');
     lastBtn = null;
+  }
+  function playClip(src) {
+    return new Promise((ok, no) => {
+      const a = new Audio(src);
+      a.playbackRate = S.slow ? 0.88 : 1;
+      clip = a;
+      a.onended = () => {
+        if (clip === a) clip = null;
+        ok();
+      };
+      a.onerror = () => {
+        if (clip === a) clip = null;
+        no({ code: 'clip' });
+      };
+      a.play().catch(() => {
+        if (clip === a) clip = null;
+        no({ code: 'clip' });
+      });
+    });
   }
   const plain = (s) => s.replace(/…/g, ', ').replace(/[«»]/g, '');
   function bySynth(text, rate, who) {
@@ -290,6 +317,12 @@
   }
   let hold = null;
   async function speak(text, o = {}) {
+    const mp3 = o.mp3 || (/^[A-Z]$/.test(text) ? `audio/abc/${text}.mp3` : '');
+    if (mp3) {
+      try {
+        return await playClip(mp3);
+      } catch {}
+    }
     const rate = o.rate || (S.slow ? 0.75 : 1);
     text = plain(text);
     return bySynth(text, rate, o.who);
@@ -305,7 +338,7 @@
     lastBtn = b;
     b.classList.add('on');
     try {
-      await (f ? f() : speak(b.dataset.say, { who: b.dataset.who }));
+      await (f ? f() : speak(b.dataset.say, { who: b.dataset.who, mp3: b.dataset.mp3 }));
       return true;
     } catch (e) {
       if (e?.code === 'none') tip(NOVOICE);
@@ -315,8 +348,8 @@
       if (lastBtn === b) lastBtn = null;
     }
   }
-  const say = (t, label, who) =>
-    `<button class="${label ? 'chip say2' : 'say'}" data-say="${esc(t)}"${who ? ` data-who="${esc(who)}"` : ''}${label ? '' : ` aria-label="Nghe: ${esc(t)}"`}>${I.say}${label || ''}</button>`;
+  const say = (t, label, who, mp3) =>
+    `<button class="${label ? 'chip say2' : 'say'}" data-say="${esc(t)}"${who ? ` data-who="${esc(who)}"` : ''}${mp3 ? ` data-mp3="${esc(mp3)}"` : ''}${label ? '' : ` aria-label="Nghe: ${esc(t)}"`}>${I.say}${label || ''}</button>`;
   function tip(m) {
     const n = [...document.querySelectorAll('.tipline')].find((x) => x.offsetParent) || $('tip');
     if (n) n.textContent = m;
@@ -1021,17 +1054,38 @@
     p: 'pa, po, pu',
     'wa, j, ɥi': 'oie, fille, huit',
   };
+  const PHONEME_MP3 = {
+    e: 'audio/ipa/e.mp3',
+    ɛ: 'audio/ipa/eps.mp3',
+    o: 'audio/ipa/o.mp3',
+    ɔ: 'audio/ipa/open-o.mp3',
+    ə: 'audio/ipa/schwa.mp3',
+    y: 'audio/ipa/y.mp3',
+    u: 'audio/ipa/u.mp3',
+    ø: 'audio/ipa/eu.mp3',
+    œ: 'audio/ipa/oe.mp3',
+    ʁ: 'audio/ipa/r.mp3',
+    ɑ̃: 'audio/ipa/an.mp3',
+    ɔ̃: 'audio/ipa/on.mp3',
+    ɛ̃: 'audio/ipa/in.mp3',
+    ʒ: 'audio/ipa/zh.mp3',
+    ʃ: 'audio/ipa/sh.mp3',
+    ɡ: 'audio/ipa/g.mp3',
+    p: 'audio/ipa/p.mp3',
+    'wa, j, ɥi': 'audio/ipa/wa-j-ui.mp3',
+  };
   const PHONEME_MULTI = {
     'wa, j, ɥi': [
-      ['/wa/ (oi)', 'oie'],
-      ['/j/ (ill, y)', 'fille'],
-      ['/ɥi/ (ui)', 'huit'],
+      ['/wa/ (oi)', 'oie', 'audio/ipa/wa.mp3'],
+      ['/j/ (ill, y)', 'fille', 'audio/ipa/j.mp3'],
+      ['/ɥi/ (ui)', 'huit', 'audio/ipa/ui.mp3'],
     ],
   };
   const soundCard = (s) => {
     const cue = s.i ? PHONEME_SAY[s.i] || s.ex[0] : '';
+    const mp3 = s.i ? PHONEME_MP3[s.i] || '' : '';
     const multi = s.i ? PHONEME_MULTI[s.i] : null;
-    return `<section class="card"><div class="snd">${s.i ? `<button class="snd-ipa" type="button" data-say="${esc(cue)}" title="Bấm để nghe âm /${esc(s.i)}/" aria-label="Nghe âm /${esc(s.i)}/">/${esc(s.i)}/</button>` : ''}<h3>${s.i ? 'Viết là ' : ''}${esc(s.s)}</h3>${cue ? say(cue) : ''}</div>${multi ? `<div class="chips" style="margin-top:10px">${multi.map(([lbl, w]) => say(w, lbl)).join('')}</div>` : ''}<p style="margin-top:8px">${s.how}</p>${s.slip ? `<p class="vi"><b>Lỗi hay gặp:</b> ${s.slip}</p>` : ''}${s.ex.map((w) => `<div class="row"><div>${fr(w)} ${ipa(w)}</div>${say(w)}</div>`).join('')}${s.p ? `<div class="pair" data-pair="${esc(s.i || s.s)}"></div>` : ''}</section>`;
+    return `<section class="card"><div class="snd">${s.i ? `<button class="snd-ipa" type="button" data-say="${esc(cue)}"${mp3 ? ` data-mp3="${esc(mp3)}"` : ''} title="Bấm để nghe âm /${esc(s.i)}/" aria-label="Nghe âm /${esc(s.i)}/">/${esc(s.i)}/</button>` : ''}<h3>${s.i ? 'Viết là ' : ''}${esc(s.s)}</h3>${cue ? say(cue, '', '', mp3) : ''}</div>${multi ? `<div class="chips" style="margin-top:10px">${multi.map(([lbl, w, m]) => say(w, lbl, '', m)).join('')}</div>` : ''}<p style="margin-top:8px">${s.how}</p>${s.slip ? `<p class="vi"><b>Lỗi hay gặp:</b> ${s.slip}</p>` : ''}${s.ex.map((w) => `<div class="row"><div>${fr(w)} ${ipa(w)}</div>${say(w)}</div>`).join('')}${s.p ? `<div class="pair" data-pair="${esc(s.i || s.s)}"></div>` : ''}</section>`;
   };
   function bindPairs(list) {
     for (const s of list)
