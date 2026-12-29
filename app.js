@@ -29,12 +29,16 @@
       } catch {}
     },
   };
-  const S = Object.assign({ slow: true, ipa: true, rec: true, theme: 'auto' }, mem.get('set', {})),
+  const S = Object.assign({ slow: true, ipa: true, rec: true, theme: 'light' }, mem.get('set', {})),
     save = () => mem.set('set', S);
+  const _sharedTh = localStorage.getItem('kht_theme') || localStorage.getItem('kht_hub_theme');
+  if (_sharedTh === 'light' || _sharedTh === 'dark') S.theme = _sharedTh;
   function applyTheme() {
     const r = document.documentElement;
-    if (S.theme === 'light' || S.theme === 'dark') r.dataset.theme = S.theme;
-    else delete r.dataset.theme;
+    if (S.theme === 'light' || S.theme === 'dark') {
+      r.dataset.theme = S.theme;
+      try { localStorage.setItem('kht_theme', S.theme); localStorage.setItem('kht_hub_theme', S.theme); } catch (e) {}
+    } else delete r.dataset.theme;
     const tb = $('themeBtn');
     if (tb) {
       const dark = S.theme === 'dark' || (S.theme === 'auto' && matchMedia('(prefers-color-scheme:dark)').matches);
@@ -42,6 +46,9 @@
       tb.title = `Giao diện: ${S.theme === 'auto' ? 'Tự động' : S.theme === 'dark' ? 'Tối' : 'Sáng'} (bấm để đổi)`;
     }
   }
+  window.addEventListener('kht-theme-change', (e) => {
+    if (e.detail === 'light' || e.detail === 'dark') { S.theme = e.detail; save(); applyTheme(); }
+  });
   const shuf = (a) => {
       a = [...a];
       for (let i = a.length - 1; i > 0; i--) {
