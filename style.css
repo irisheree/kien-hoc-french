@@ -1981,3 +1981,101 @@ body.focus main {
   margin: 0;
 }
 
+/* ---------- Nút ☁️ đồng bộ tiến độ (giống Kiến Học Tập) ---------- */
+.dong-bo {
+  position: relative;
+}
+.db-nut {
+  position: relative;
+}
+.db-nut.doi::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 2px var(--card);
+}
+.db-nut.chua {
+  opacity: 0.55;
+}
+.db-hop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 40;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  width: 290px;
+  max-width: calc(100vw - 24px);
+  border-radius: 18px;
+  background: var(--card);
+  border: 1.5px solid var(--rule);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+  font-size: 14px;
+}
+.dong-bo.mo .db-hop {
+  display: flex;
+}
+.db-hop > b {
+  font-size: 12px;
+  color: var(--soft);
+  letter-spacing: 0.06em;
+}
+.db-hop p {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.db-hop small {
+  font-size: 12.5px;
+  color: var(--soft);
+}
+.db-act {
+  width: 100%;
+  margin-top: 0 !important;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.db-tb {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.db-xac {
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.db-bao {
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--gpale);
+  border: 1.5px solid var(--gold);
+  font-size: 14px;
+}
+.db-bao span {
+  flex: 1 1 220px;
+}
+.db-bao-btn {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+
+
