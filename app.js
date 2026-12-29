@@ -993,8 +993,38 @@
   };
 
   /* ---------- âm ---------- */
-  const soundCard = (s, i) =>
-    `<section class="card"><div class="snd">${s.i ? `<b>/${s.i}/</b>` : ''}<h3>${s.i ? 'Viết là ' : ''}${esc(s.s)}</h3></div><p style="margin-top:8px">${s.how}</p>${s.slip ? `<p class="vi"><b>Lỗi hay gặp:</b> ${s.slip}</p>` : ''}${s.ex.map((w) => `<div class="row"><div>${fr(w)} ${ipa(w)}</div>${say(w)}</div>`).join('')}${s.p ? `<div class="pair" data-pair="${esc(s.i || s.s)}"></div>` : ''}</section>`;
+  const PHONEME_SAY = {
+    e: 'et',
+    ɛ: 'haie',
+    o: 'eau',
+    ɔ: 'or',
+    ə: 'le',
+    y: 'u',
+    u: 'où',
+    ø: 'eux',
+    œ: 'heure',
+    ʁ: 'ra, ro, ru',
+    ɑ̃: 'en',
+    ɔ̃: 'on',
+    ɛ̃: 'hein',
+    ʒ: 'ja, jo, ju',
+    ʃ: 'cha, cho, chu',
+    ɡ: 'ga, go, gu',
+    p: 'pa, po, pu',
+    'wa, j, ɥi': 'oie, fille, huit',
+  };
+  const PHONEME_MULTI = {
+    'wa, j, ɥi': [
+      ['/wa/ (oi)', 'oie'],
+      ['/j/ (ill, y)', 'fille'],
+      ['/ɥi/ (ui)', 'huit'],
+    ],
+  };
+  const soundCard = (s) => {
+    const cue = s.i ? PHONEME_SAY[s.i] || s.ex[0] : '';
+    const multi = s.i ? PHONEME_MULTI[s.i] : null;
+    return `<section class="card"><div class="snd">${s.i ? `<button class="snd-ipa" type="button" data-say="${esc(cue)}" title="Bấm để nghe âm /${esc(s.i)}/" aria-label="Nghe âm /${esc(s.i)}/">/${esc(s.i)}/</button>` : ''}<h3>${s.i ? 'Viết là ' : ''}${esc(s.s)}</h3>${cue ? say(cue) : ''}</div>${multi ? `<div class="chips" style="margin-top:10px">${multi.map(([lbl, w]) => say(w, lbl)).join('')}</div>` : ''}<p style="margin-top:8px">${s.how}</p>${s.slip ? `<p class="vi"><b>Lỗi hay gặp:</b> ${s.slip}</p>` : ''}${s.ex.map((w) => `<div class="row"><div>${fr(w)} ${ipa(w)}</div>${say(w)}</div>`).join('')}${s.p ? `<div class="pair" data-pair="${esc(s.i || s.s)}"></div>` : ''}</section>`;
+  };
   function bindPairs(list) {
     for (const s of list)
       if (s.p) {

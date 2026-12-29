@@ -1044,13 +1044,29 @@ details > div {
 .snd {
   display: flex;
   gap: 12px;
-  align-items: baseline;
+  align-items: center;
 }
-.snd b {
+.snd b,
+.snd-ipa {
   font:
-    700 30px/1.1 'Noto Sans',
+    700 28px/1.1 'Noto Sans',
     sans-serif;
   color: var(--lav);
+}
+.snd-ipa {
+  background: var(--pale);
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  padding: 6px 12px;
+  flex: none;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.snd-ipa:hover {
+  border-color: var(--lav);
+}
+.snd-ipa.on {
+  background: var(--gold);
+  color: #241c15;
 }
 .snd h3 {
   flex: 1;
