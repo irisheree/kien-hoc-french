@@ -657,6 +657,7 @@
     const d = doneDays(),
       pct = Math.round((d / TOTAL) * 100),
       s = streak();
+    mem.set('hub', { doneDays: d, totalDays: TOTAL, pct, streak: s.n, ts: Date.now() });
     return `<div class="prog-bar"><div class="prog-main"><div class="prog-top"><span>Tiến độ A1: ${d} / ${TOTAL} ngày</span><small>${pct}%</small></div><div class="prog-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><div class="prog-fill" style="width:${pct}%"></div></div></div><div class="streak-pill" title="Số ngày học liên tiếp">🔥 ${s.n} ngày</div></div>`;
   }
   const li1 = (k, d) =>
