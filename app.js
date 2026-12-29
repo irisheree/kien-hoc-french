@@ -1103,11 +1103,214 @@
     `<nav class="subtabs" aria-label="Khu luyện tập">${[
       ['luyen-tap', 'Ôn thẻ & Đố'],
       ['phat-am', 'Phát âm'],
+      ['ngu-phap', 'Ngữ pháp A1'],
       ['luyen-noi', 'Quay đề nói'],
+      ['luyen-viet', 'Luyện viết A1'],
       ['luyen-so', 'Nghe số Pháp'],
     ]
       .map(([h, n]) => `<a href="#${h}"${h === cur ? ' aria-current="page"' : ''}>${n}</a>`)
       .join('')}</nav>`;
+  function grammarTab() {
+    let q = '',
+      vIdx = 0;
+    const allG = LESSONS.flatMap((l) =>
+      l.gr.map((g) => ({
+        id: l.id,
+        num: +l.id.slice(1),
+        lTitle: l.vi,
+        g,
+        hay: `${l.vi} ${l.t} ${g.n} ${g.p} ${(g.ex || []).map((x) => x.join(' ')).join(' ')}`.toLowerCase(),
+      })),
+    );
+    const renderVerb = () => {
+      const vb = VERBS_A1[vIdx],
+        box = $('v-box');
+      if (!box || !vb) return;
+      box.innerHTML = `<p class="vi" style="margin:8px 0">${esc(vb.vi)}</p><table class="tb">${vb.c
+        .map((c) => `<tr><td class="fr" lang="fr">${typo(c)}</td><td style="width:44px;padding-right:0">${say(c)}</td></tr>`)
+        .join('')}</table>${vb.ex.map((e) => `<div class="row"><div>${fr(e)}</div>${say(e)}</div>`).join('')}`;
+    };
+    const renderList = () => {
+      const term = q.trim().toLowerCase(),
+        list = term ? allG.filter((x) => x.hay.includes(term)) : allG,
+        box = $('g-list');
+      if (!box) return;
+      $('g-cnt').textContent = `Đang hiện ${list.length} / ${allG.length} điểm ngữ pháp`;
+      box.innerHTML = list.length
+        ? list
+            .map(
+              (x) =>
+                `<details class="g-item"><summary><span class="g-tag">Bài ${x.num}</span><span>${typo(x.g.n)}</span></summary><div><p>${typo(x.g.p)}</p>${x.g.tb ? `<table class="tb">${x.g.tb.map((r, i) => `<tr>${r.map((c, j) => (i ? `<td>${j ? fr(c) : typo(c)}</td>` : `<th>${typo(c)}</th>`)).join('')}${i ? `<td style="width:44px;padding-right:0">${say(r.slice(r.length > 2 || /Ngôi|Giống/.test(x.g.tb[0][0]) ? 1 : 0).join(', '))}</td>` : '<th></th>'}</tr>`).join('')}</table>` : ''}${(x.g.ex || []).map((e) => lineRow(...e)).join('')}<p style="margin-top:8px"><a class="link" href="#${x.id}-cau">Mở Bài ${x.num} (${esc(x.lTitle)}) ›</a></p></div></details>`,
+            )
+            .join('')
+        : '<p class="vi">Không tìm thấy điểm ngữ pháp nào khớp. Thử từ khác như <em>être, phủ định, giờ, du, passé</em>.</p>';
+    };
+    set(`${practiceBar('ngu-phap')}<h2>Tra nhanh Ngữ pháp A1</h2>
+    <p style="margin-top:6px">10 động từ cốt lõi cần thuộc lòng và toàn bộ ${allG.length} điểm ngữ pháp từ Bài 1 đến Bài 20.</p>
+    <section class="card" style="margin-top:12px">
+      <h3>10 động từ A1 bắt buộc thuộc</h3>
+      <div class="chips" style="margin-top:10px" id="v-chips">${VERBS_A1.map((vb, i) => `<button class="chip" data-vi="${i}" aria-pressed="${i === vIdx}" lang="fr">${vb.v}</button>`).join('')}</div>
+      <div id="v-box"></div>
+    </section>
+    ${TIP}
+    <section class="card">
+      <h3>Tất cả ${allG.length} điểm ngữ pháp</h3>
+      <input class="g-search" id="g-q" type="search" placeholder="Tìm nhanh: être, avoir, phủ định, giờ, du, passé composé…">
+      <p class="vi" id="g-cnt" style="margin-bottom:6px"></p>
+      <div id="g-list"></div>
+    </section>`);
+    renderVerb();
+    renderList();
+    $('v-chips').onclick = (e) => {
+      const b = e.target.closest('[data-vi]');
+      if (!b) return;
+      vIdx = +b.dataset.vi;
+      $('v-chips')
+        .querySelectorAll('[data-vi]')
+        .forEach((x) => x.setAttribute('aria-pressed', +x.dataset.vi === vIdx));
+      renderVerb();
+    };
+    $('g-q').oninput = (e) => {
+      q = e.target.value;
+      renderList();
+    };
+  }
+  function writingTab() {
+    let part = mem.get('viet-part', 'msg'),
+      wId = mem.get('viet-id', WRITE_A1[0].id),
+      showHints = true;
+    const drafts = mem.get('viet', {}),
+      frmData = mem.get('viet-form', {});
+    const FIELDS = [
+      ['nom', 'NOM', 'Họ (viết in hoa)', 'TRAN'],
+      ['prenom', 'Prénom', 'Tên gọi', 'Linh'],
+      ['dob', 'Date de naissance', 'Ngày sinh (ngày/tháng/năm)', '15/08/1999'],
+      ['nat', 'Nationalité', 'Quốc tịch', 'Vietnamienne'],
+      ['adr', 'Adresse', 'Số nhà, tên đường', '12, rue Pasteur'],
+      ['ville', 'Code postal / Ville', 'Mã bưu điện / Thành phố', '75011 Paris'],
+      ['tel', 'Téléphone', 'Số điện thoại', '06 12 34 56 78'],
+      ['mail', 'Courriel (E-mail)', 'Email', 'linh.tran@mail.com'],
+      ['prof', 'Profession', 'Nghề nghiệp', 'Étudiante'],
+    ];
+    const ACC = ['é', 'è', 'ê', 'à', 'ù', 'ç', 'ô', 'î', 'û', 'œ', '’'];
+    const countWords = (s) => (s.trim() ? s.trim().split(/[\s'’]+/).filter(Boolean).length : 0);
+    const render = () => {
+      if (part === 'form') {
+        set(`${practiceBar('luyen-viet')}<h2>Luyện viết DELF A1</h2>
+        <div class="chips" style="margin:10px 0 14px">
+          <button class="chip" data-vp="form" aria-pressed="true">Phần 1: Điền tờ khai (Formulaire)</button>
+          <button class="chip" data-vp="msg" aria-pressed="false">Phần 2: Viết 40–50 từ (6 đề)</button>
+        </div>
+        <section class="card">
+          <h3>Fiche d’inscription — Tờ khai đăng ký</h3>
+          <p class="vi" style="margin-top:4px">Phần 1 bài thi viết DELF A1 (10/25 điểm). Thử tự điền thông tin của bạn bằng tiếng Pháp.</p>
+          <div class="chips" style="margin-top:10px">
+            <button class="chip" id="f-hint" aria-pressed="${showHints}">${showHints ? 'Ẩn gợi ý tiếng Việt' : 'Hiện gợi ý tiếng Việt'}</button>
+            <button class="chip" id="f-fill">Điền thử mẫu</button>
+            <button class="chip" id="f-clr">Xoá trắng</button>
+          </div>
+          <div class="frm-grid">${FIELDS.map(
+            ([k, frL, viL, ph]) =>
+              `<div class="frm-f"><label for="f-${k}"><span lang="fr">${frL}</span>${showHints ? `<small>(${viL})</small>` : ''}</label><input id="f-${k}" data-fk="${k}" value="${esc(frmData[k] || '')}" placeholder="${showHints ? ph : ''}"></div>`,
+          ).join('')}</div>
+          <div class="btn-row"><button class="go" id="f-chk">Kiểm tra tờ khai</button></div>
+          <p class="note" id="f-msg" style="margin-top:8px"></p>
+        </section>`);
+        document.querySelectorAll('[data-fk]').forEach(
+          (inp) =>
+            (inp.oninput = () => {
+              frmData[inp.dataset.fk] = inp.value;
+              mem.set('viet-form', frmData);
+            }),
+        );
+        $('f-hint').onclick = () => {
+          showHints = !showHints;
+          render();
+        };
+        $('f-fill').onclick = () => {
+          FIELDS.forEach(([k, , , ph]) => (frmData[k] = ph));
+          mem.set('viet-form', frmData);
+          render();
+        };
+        $('f-clr').onclick = () => {
+          FIELDS.forEach(([k]) => delete frmData[k]);
+          mem.set('viet-form', frmData);
+          render();
+        };
+        $('f-chk').onclick = () => {
+          const miss = FIELDS.filter(([k]) => !(frmData[k] || '').trim());
+          $('f-msg').textContent = miss.length
+            ? `Còn ${miss.length} ô chưa điền: ${miss.map((x) => x[1]).join(', ')}.`
+            : '✅ Tuyệt vời! Bạn đã điền đủ 9/9 mục của tờ khai DELF A1.';
+        };
+      } else {
+        const w = WRITE_A1.find((x) => x.id === wId) || WRITE_A1[0],
+          txt = drafts[w.id] || '',
+          wc = countWords(txt);
+        set(`${practiceBar('luyen-viet')}<h2>Luyện viết DELF A1</h2>
+        <div class="chips" style="margin:10px 0 14px">
+          <button class="chip" data-vp="form" aria-pressed="false">Phần 1: Điền tờ khai (Formulaire)</button>
+          <button class="chip" data-vp="msg" aria-pressed="true">Phần 2: Viết 40–50 từ (6 đề)</button>
+        </div>
+        <div class="chips" style="margin-bottom:12px">${WRITE_A1.map((x, i) => `<button class="chip" data-wid="${x.id}" aria-pressed="${x.id === w.id}">${i + 1}. ${x.t}</button>`).join('')}</div>
+        <section class="card">
+          <p class="kick">Đề viết DELF A1 · 40–50 từ (15/25 điểm)</p>
+          <p class="fr" lang="fr" style="margin-top:6px">${typo(w.fr)}</p>
+          <p class="vi">${esc(w.vi)}</p>
+          <ul style="margin:8px 0 10px;font-size:14px">${w.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+          <div class="acc-bar" aria-label="Chèn nhanh chữ có dấu tiếng Pháp">${ACC.map((c) => `<button type="button" data-ac="${c}">${c}</button>`).join('')}</div>
+          <textarea class="w-area" id="w-in" lang="fr" placeholder="Viết bài tiếng Pháp của bạn tại đây…">${esc(txt)}</textarea>
+          <div class="w-meta">
+            <span class="w-cnt${wc >= 40 && wc <= 65 ? ' ok' : ''}" id="w-cnt">${wc} từ ${wc >= 40 && wc <= 65 ? '✓ Đạt chuẩn 40–50 từ' : '(mục tiêu: 40–50 từ)'}</span>
+            <small>Tự động lưu nháp</small>
+          </div>
+        </section>
+        ${TIP}
+        <section class="card">${fold(
+          'Xem bài mẫu tham khảo & nghe đọc',
+          `<div class="read-paper" lang="fr">${esc(w.sample)}<div class="read-vi" lang="vi">${esc(w.sampleVi)}</div></div><div class="chips">${say(w.sample.replace(/\n/g, '. '), 'Nghe bài mẫu')}</div>`,
+        )}</section>`);
+        const ta = $('w-in');
+        const upd = () => {
+          drafts[w.id] = ta.value;
+          mem.set('viet', drafts);
+          const n = countWords(ta.value),
+            el = $('w-cnt');
+          el.textContent = `${n} từ ${n >= 40 && n <= 65 ? '✓ Đạt chuẩn 40–50 từ' : '(mục tiêu: 40–50 từ)'}`;
+          el.classList.toggle('ok', n >= 40 && n <= 65);
+        };
+        ta.oninput = upd;
+        document.querySelectorAll('[data-ac]').forEach(
+          (b) =>
+            (b.onclick = () => {
+              const s = ta.selectionStart ?? ta.value.length,
+                e = ta.selectionEnd ?? ta.value.length;
+              ta.value = ta.value.slice(0, s) + b.dataset.ac + ta.value.slice(e);
+              ta.focus();
+              ta.setSelectionRange(s + 1, s + 1);
+              upd();
+            }),
+        );
+        document.querySelectorAll('[data-wid]').forEach(
+          (b) =>
+            (b.onclick = () => {
+              wId = b.dataset.wid;
+              mem.set('viet-id', wId);
+              render();
+            }),
+        );
+      }
+      document.querySelectorAll('[data-vp]').forEach(
+        (b) =>
+          (b.onclick = () => {
+            part = b.dataset.vp;
+            mem.set('viet-part', part);
+            render();
+          }),
+      );
+    };
+    render();
+  }
   const abcCard = () =>
     `<section class="card"><h3>Bảng chữ cái</h3><p class="vi" style="margin:6px 0 10px">Chạm vào chữ để nghe tên chữ. Để ý E, G, J, H, R, U, W, Y vì khác tiếng Việt và tiếng Anh.</p><div class="abc">${ABC.map((a, i) => `<button data-say="${a}"><b>${a}</b><span class="ipa">${ABCI[i]}</span></button>`).join('')}</div></section>`;
   function sounds() {
@@ -1529,13 +1732,21 @@
   function talkTab() {
     let busy = false;
     const said = PR.filter((p) => P.say[p.id]).length;
+    let hand = shuf(ASK_CARDS).slice(0, 6),
+      openCard = -1;
     set(`${practiceBar('luyen-noi')}<h2>Quay một đề rồi nói</h2><p style="margin-top:8px">${PR.length} đề, mỗi bài hai đề, nói ${Math.min(...PR.map((p) => p.sec))} đến ${Math.max(...PR.map((p) => p.sec))} giây. ${said ? `Bạn đã nói ${said} đề.` : 'Đề nào cũng có gợi ý ba bước và bài mẫu.'}</p><div class="chips" style="margin:12px 0">${[['all', 'Tất cả'], ...Object.entries(KIND)].map(([k, n]) => `<button class="chip" data-kind="${k}" aria-pressed="${k === kind}">${n}</button>`).join('')}</div>${reach() < LESSONS.length ? `<div class="chips" style="margin:0 0 12px"><button class="chip" data-wide="0" aria-pressed="${!wide}">Đề từ bài 1 đến ${reach()}</button><button class="chip" data-wide="1" aria-pressed="${wide}">Cả ${PR.length} đề</button></div>` : ''}<div class="card stagebox"><div class="drum"><u></u><ol>${shuf(
       pool(),
     )
       .slice(0, 3)
       .map((p) => `<li lang="fr">${typo(p.fr)}</li>`)
       .join('')}</ol></div></div><button class="go" id="spin">Quay đề</button>${TIP}
-  <section class="card" style="margin-top:22px"><h3>Ba kiểu đề, đúng ba phần nói của DELF A1</h3><ul class="big3" style="margin-top:12px"><li><b>Về mình,</b> khoảng 1 phút trong bài thi. Giám khảo hỏi về bạn, gia đình, sở thích. Không có giờ chuẩn bị.</li><li><b>Đặt câu hỏi,</b> khoảng 2 phút. Bạn rút 6 thẻ, mỗi thẻ một từ khoá, rồi đổi thành câu hỏi cho giám khảo.</li><li><b>Đóng vai,</b> khoảng 2 phút. Bạn là khách mua hàng hay gọi món. Nhớ chào, cảm ơn, nói s’il vous plaît.</li></ul></section>
+  <section class="card" style="margin-top:22px">
+    <h3>🃏 Rút 6 thẻ đặt câu hỏi (DELF A1 Phần 2)</h3>
+    <p class="vi" style="margin-top:6px">Đúng kiểu thi thật: rút 6 từ khoá, tự đặt câu hỏi cho giám khảo. Bấm vào từng thẻ để xem 2 cách hỏi mẫu và nghe đọc.</p>
+    <div class="btn-row"><button class="chip" id="draw6" aria-pressed="true">Rút 6 thẻ mới</button></div>
+    <div class="ask-grid" id="ask6"></div>
+  </section>
+  <section class="card"><h3>Ba kiểu đề, đúng ba phần nói của DELF A1</h3><ul class="big3" style="margin-top:12px"><li><b>Về mình,</b> khoảng 1 phút trong bài thi. Giám khảo hỏi về bạn, gia đình, sở thích. Không có giờ chuẩn bị.</li><li><b>Đặt câu hỏi,</b> khoảng 2 phút. Bạn rút 6 thẻ, mỗi thẻ một từ khoá, rồi đổi thành câu hỏi cho giám khảo.</li><li><b>Đóng vai,</b> khoảng 2 phút. Bạn là khách mua hàng hay gọi món. Nhớ chào, cảm ơn, nói s’il vous plaît.</li></ul></section>
   <section class="card"><h3>Nhại câu theo bài</h3><div class="chips" style="margin-top:12px">${LESSONS.slice(0, reach()).map(nhaiChip).join('')}</div>${reach() < LESSONS.length ? fold('Các bài sau', `<div class="chips">${LESSONS.slice(reach()).map(nhaiChip).join('')}</div>`, 'mini') : ''}</section>
   <section class="card">${fold(
     'Câu cứu nguy khi bí',
@@ -1549,6 +1760,29 @@
       .map((x) => lineRow(...x))
       .join(''),
   )}</section>`);
+    const drawAsk6 = () => {
+      $('ask6').innerHTML = hand
+        .map(
+          (c, i) =>
+            `<div class="ask-card${openCard === i ? ' open' : ''}" data-ak="${i}" role="button" tabindex="0"><div class="ask-w" lang="fr">${esc(c.w)}</div><div class="ask-vi">${esc(c.vi)}</div>${openCard === i ? `<div class="ask-qs"><div class="row"><div><small class="vi">Lịch sự (vous):</small><br>${fr(c.q1)}</div>${say(c.q1)}</div><div class="row"><div><small class="vi">Thân mật (tu):</small><br>${fr(c.q2)}</div>${say(c.q2)}</div></div>` : ''}</div>`,
+        )
+        .join('');
+      $('ask6').querySelectorAll('[data-ak]').forEach(
+        (el) =>
+          (el.onclick = (e) => {
+            if (e.target.closest('button')) return;
+            const i = +el.dataset.ak;
+            openCard = openCard === i ? -1 : i;
+            drawAsk6();
+          }),
+      );
+    };
+    drawAsk6();
+    $('draw6').onclick = () => {
+      hand = shuf(ASK_CARDS).slice(0, 6);
+      openCard = -1;
+      drawAsk6();
+    };
     document.querySelectorAll('[data-wide]').forEach(
       (b) =>
         (b.onclick = () => {
@@ -1802,6 +2036,12 @@
     } else if (h === 'luyen-noi') {
       tab = 'luyen-tap';
       talkTab();
+    } else if (h === 'ngu-phap') {
+      tab = 'luyen-tap';
+      grammarTab();
+    } else if (h === 'luyen-viet') {
+      tab = 'luyen-tap';
+      writingTab();
     } else if (h === 'luyen-so') {
       tab = 'luyen-tap';
       numbersTab();

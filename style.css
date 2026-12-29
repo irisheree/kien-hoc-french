@@ -2078,4 +2078,234 @@ body.focus main {
   flex: none;
 }
 
+/* ---------- Ngữ pháp A1, Luyện viết A1 & Rút 6 thẻ đặt câu hỏi ---------- */
+.g-search {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--rule);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  margin: 10px 0 14px;
+}
+.g-search:focus {
+  outline: none;
+  border-color: var(--lav);
+}
+.g-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--pale);
+  color: var(--lav);
+  margin-right: 8px;
+}
+.g-item {
+  border-bottom: 1px solid var(--rule);
+  padding: 10px 0;
+}
+.g-item:last-child {
+  border-bottom: 0;
+}
+.g-item summary {
+  font-weight: 600;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.g-item summary::-webkit-details-marker {
+  display: none;
+}
+.g-item > div {
+  padding-top: 10px;
+}
+
+/* Form điền tờ khai & ô viết DELF A1 */
+.frm-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+@media (min-width: 520px) {
+  .frm-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.frm-f label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.frm-f label small {
+  font-weight: 400;
+  margin-left: 4px;
+}
+.frm-f input,
+.w-area {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--rule);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+.frm-f input:focus,
+.w-area:focus {
+  outline: none;
+  border-color: var(--lav);
+}
+.w-area {
+  min-height: 150px;
+  resize: vertical;
+  line-height: 1.6;
+}
+.acc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 8px;
+}
+.acc-bar button {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 10px;
+  border: 1.5px solid var(--rule);
+  background: var(--panel);
+  font-weight: 700;
+  font-size: 15px;
+}
+.acc-bar button:hover {
+  border-color: var(--lav);
+  background: var(--pale);
+}
+.w-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 14px;
+}
+.w-cnt {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  background: var(--panel);
+  color: var(--ink);
+}
+.w-cnt.ok {
+  background: var(--okp);
+  color: var(--ok);
+}
+
+/* 6 thẻ đặt câu hỏi DELF A1 Phần 2 */
+.ask-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+@media (min-width: 540px) {
+  .ask-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.ask-card {
+  padding: 12px;
+  border-radius: 16px;
+  border: 1.5px solid var(--rule);
+  background: var(--panel);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.ask-card:hover {
+  border-color: var(--lav);
+}
+.ask-card.open {
+  background: var(--card);
+  border-color: var(--lav);
+  grid-column: 1 / -1;
+}
+.ask-w {
+  font: 800 18px/1.2 'Baloo 2', sans-serif;
+  color: var(--lav);
+}
+.ask-vi {
+  font-size: 13px;
+  color: var(--soft);
+  margin-top: 2px;
+}
+.ask-qs {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ---------- Tinh chỉnh hiển thị Mobile (390px), iPad (768px) & Laptop ---------- */
+.subtabs {
+  gap: 6px;
+}
+.subtabs a {
+  padding: 7px 12px;
+  font-size: 13.5px;
+}
+@media (max-width: 520px) {
+  header > div {
+    gap: 8px;
+    padding: 8px 12px;
+  }
+  header img {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+  }
+  .brand-link {
+    gap: 8px;
+    min-width: 0;
+  }
+  .brand b {
+    font-size: 16.5px;
+  }
+  h1 {
+    font-size: 12.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .head-act {
+    gap: 6px;
+  }
+  .area {
+    display: none;
+  }
+  .tabs a {
+    font-size: 13.5px;
+    padding: 6px 4px;
+    white-space: nowrap;
+  }
+  .subtabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .subtabs a {
+    text-align: center;
+    padding: 9px 8px;
+  }
+}
+
+
+
 
