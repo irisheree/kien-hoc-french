@@ -317,7 +317,13 @@
   }
   let hold = null;
   async function speak(text, o = {}) {
-    const mp3 = o.mp3 || (/^[A-Z]$/.test(text) ? `audio/abc/${text}.mp3` : '');
+    const mp3 =
+      o.mp3 ||
+      (/^[A-Z]$/.test(text)
+        ? `audio/abc/${text}.mp3`
+        : typeof AUDIO_MAP !== 'undefined' && AUDIO_MAP[text]
+          ? AUDIO_MAP[text]
+          : '');
     if (mp3) {
       try {
         return await playClip(mp3);
@@ -777,12 +783,13 @@
     <a class="qtile" href="#on-the"><span class="qi">🃏</span><b>Ôn thẻ từ</b><span>${learnedV ? `${learnedV} từ đã nhớ` : 'Lật thẻ nhớ nhanh'}</span></a>
     <a class="qtile" href="#luyen-noi"><span class="qi">🎙️</span><b>Quay đề nói</b><span>40 đề DELF A1</span></a>
     <a class="qtile" href="#luyen-so"><span class="qi">🔢</span><b>Nghe số Pháp</b><span>Luyện 0–100 & 70–99</span></a>
-    <a class="qtile" href="#phat-am"><span class="qi">🗣️</span><b>Phát âm</b><span>12 ngày & bảng IPA</span></a>
+    <a class="qtile" href="edito-a1.html"><span class="qi">📘</span><b>Giáo trình ÉDITO</b><span>14 tuần · 84 ngày</span></a>
   </div>`);
   }
   function roadmapView() {
     const k = curK();
     set(`${progressStrip()}
+  <section class="card" style="margin-bottom:14px"><a class="lesson" href="edito-a1.html" style="margin:0;border:0;padding:0;background:none"><div><b>📘 Giáo trình tương tác ÉDITO A1 (14 tuần · 84 ngày)</b><span>Học theo sách ÉDITO A1 (2016) + audio CD + bài tập tự chấm</span></div>›</a></section>
   <h2>Lộ trình ${TOTAL / 6} tuần tới A1</h2>
   <p style="margin-top:6px">Mỗi tuần 1 chủ đề, 6 ngày/tuần, mỗi ngày 30 phút (${TOTAL} ngày cốt lõi = ${TOTAL / 2} giờ học chủ động trên trang, cộng ~30 giờ nghe mở rộng). Bận hôm nào thì hôm sau học tiếp, không cần học bù.</p>
   ${STAGES.map((s, i) => {
