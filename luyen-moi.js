@@ -423,7 +423,7 @@
     const pct = stats.tot ? Math.round((stats.ok / stats.tot) * 100) : 0;
 
     appEl.innerHTML = `
-      <div class="bar"><a class="back" href="#luyen-tap">‹ Luyện tập</a><span class="crumb">Chia động từ A1 · Đúng ${stats.ok}/${stats.tot} (${pct}%)</span></div>
+      <div class="bar"><a class="back" href="#luyen-tap">‹ Luyện tập</a><span class="crumb">Chia động từ A1–B2 · Đúng ${stats.ok}/${stats.tot} (${pct}%)</span></div>
       <section class="card">
         <div class="two" style="margin-bottom:10px">
           <button type="button" class="chip" id="ch-mcq" aria-pressed="${chState.mode === 'mcq'}">⚡ Trắc nghiệm nhanh</button>

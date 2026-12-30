@@ -812,119 +812,50 @@
     return null;
   }
 
-  function todayView() {
-    const ev = window.EDITO_VIEW;
-    const curLv = ev?.getLevel ? ev.getLevel() : 'A1';
-    const st = ev?.getStats ? ev.getStats(curLv) : { lvl: 'A1', done: 0, total: 1, next: null, units: [], levels: {} };
-    const pct = Math.round((st.done / (st.total || 1)) * 100);
-    const due = window.LUYEN_MOI?.getDueCount ? window.LUYEN_MOI.getDueCount(curLv) : 0;
-    const mastered = window.LUYEN_MOI?.getMasteredCount ? window.LUYEN_MOI.getMasteredCount() : 0;
-    const step = nextRoadmapStep(curLv);
-    const lvlBar = `<div class="ed-lvl-pick" style="margin:12px 0">
-      <label>
-        <span>Trình độ</span>
-        <select id="home-lvl-sel" aria-label="Chọn trình độ học hôm nay">
-          ${LVL_ROADMAP.map(({ lv }) => {
-            const ls = ev?.getStats ? ev.getStats(lv) : { done: 0, total: 1, units: [] };
-            const lp = Math.round((ls.done / (ls.total || 1)) * 100);
-            return `<option value="${lv}"${lv === curLv ? ' selected' : ''}>ÉDITO ${lv} · ${ls.units.length} bài (${lp}%)</option>`;
-          }).join('')}
-        </select>
-      </label>
-    </div>`;
-
-    let todayBox = '';
-    if (step && step.type === 'lesson') {
-      const unitHref = `#edito-${step.u.n}${step.isBai ? `-${step.i}` : ''}`;
-      const stageDesc = step.stage
-        ? `<p style="margin-top:8px"><b>Chặng ${step.i}/${step.ut}:</b> ${esc(step.stage.t)}</p>
-           ${step.stage.noi ? `<div class="row" style="margin-top:8px"><div>${fr(step.stage.noi)}</div>${say(step.stage.noi)}</div>` : ''}`
-        : step.u.days?.[step.i - 1]
-          ? `<ul class="do" style="margin:10px 0">
-               <li><span>• 30 phút đầu: ${esc(step.u.days[step.i - 1][0])}</span></li>
-               <li><span>• 30 phút sau: ${esc(step.u.days[step.i - 1][1])}</span></li>
-             </ul>`
-          : '';
-      todayBox = `<p class="kick">Tiếp theo trên Lộ trình · ÉDITO ${curLv} · ${step.isBai ? `Chặng ${step.i}/${step.ut}` : `Ngày ${step.i}/${step.ut}`}</p>
-        <h2>${esc(step.u.u)}: <span lang="fr">${typo(step.u.t)}</span></h2>
-        <p class="vi" style="margin-top:4px">${esc(step.u.vi)}</p>
-        ${stageDesc}
-        <div class="btn-row" style="margin-top:12px">
-          <a class="go" href="${unitHref}" style="margin:0">Học tiếp: ${esc(step.u.u)} · ${step.isBai ? 'Chặng' : 'Ngày'} ${step.i} ›</a>
-          <a class="chip" href="#lo-trinh">🗺️ Lộ trình ${curLv}</a>
-        </div>`;
-    } else if (step && step.type === 'game') {
-      const nextU = st.units[step.idx + 1];
-      todayBox = `<p class="kick">✓ Đã xong bài học · Bước tiếp theo: Ôn bằng Game vui</p>
-        <h2>🎮 Chơi Game ôn ${esc(step.u.u)}: <span lang="fr">${typo(step.u.t)}</span></h2>
-        <p class="vi" style="margin-top:4px">Hoàn thành 1 trò chơi ngắn để tự động đánh dấu ✓ xong trọn bài trên Lộ trình rồi sang bài kế tiếp.</p>
-        <div class="btn-row" style="margin-top:12px">
-          <a class="go" href="${step.flow.gameHref}" style="margin:0">Chơi Game ôn ${esc(step.u.u)} ›</a>
-          <a class="chip" href="#${step.flow.pHash}">${step.flow.pLabel}</a>
-          ${nextU ? `<a class="chip" href="#edito-${nextU.n}">Sang ${esc(nextU.u)} ›</a>` : ''}
-        </div>`;
-    } else {
-      const nextLv = LVL_ROADMAP[LVL_ROADMAP.findIndex((x) => x.lv === curLv) + 1]?.lv;
-      todayBox = `<h2>🎉 Chúc mừng! Bạn đã hoàn thành trọn lộ trình ÉDITO ${curLv}!</h2>
-        <p style="margin-top:6px">${nextLv ? `Bạn đã sẵn sàng bước lên trình độ <b>ÉDITO ${nextLv}</b>.` : 'Bạn đã hoàn thành toàn bộ lộ trình tiếng Pháp từ A1 đến B2!'}</p>
-        <div class="btn-row" style="margin-top:12px">
-          ${nextLv ? `<button type="button" class="go" id="home-next-lvl" data-next="${nextLv}" style="margin:0">Lên trình độ ÉDITO ${nextLv} ›</button>` : ''}
-          <a class="chip" href="#luyen-tap">Ôn luyện 4 kỹ năng</a>
-        </div>`;
-    }
-
-    const sk = streak();
-    const totalDaysLearned = Object.keys(P.days || {}).length;
-    set(`<div class="hero">${SCENE}<button class="bub" data-say="Bonjour !" lang="fr">Bonjour&nbsp;! ${I.say}</button>${kien()}</div>
-      ${lvlBar}
-      <div class="prog-bar">
-        <div class="prog-main">
-          <div class="prog-top">
-            <span>Tiến độ ÉDITO ${curLv}: ${st.done} / ${st.total} phần (${pct}%)</span>
-            <span class="ed-pill${sk.n > 0 ? ' ok' : ''}" title="Số ngày học liên tiếp">🔥 ${sk.n} ngày liên tiếp${totalDaysLearned > sk.n ? ` · ${totalDaysLearned} ngày` : ''}</span>
-          </div>
-          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
-        </div>
-      </div>
-      <section class="card next" id="today">${todayBox}</section>
-      ${TIP}
-      <p class="kick" style="margin:18px 0 8px">Ôn nhanh 15 phút mỗi ngày</p>
-      <div class="quick-grid">
-        <a class="qtile" href="#the-tu"><span class="qi">🃏</span><b>Flashcard SRS (${curLv})</b><span>${due} thẻ chờ ôn · ${mastered} đã thuộc</span></a>
-        <a class="qtile" href="#chia-dong-tu"><span class="qi">⚡</span><b>Chia động từ A1–B2</b><span>10 nhóm · 104 câu phản xạ</span></a>
-        <a class="qtile" href="#doc-hieu"><span class="qi">📄</span><b>Đọc hiểu A1–B2</b><span>128 văn bản tự chấm</span></a>
-        <a class="qtile" href="#game-vui"><span class="qi">🎮</span><b>Game vui A1–B2</b><span>Lật thẻ · Câu đố · Ô chữ</span></a>
-      </div>`);
-
-    const sel = $('home-lvl-sel');
-    if (sel) {
-      sel.onchange = () => {
-        ev?.setLevel?.(sel.value);
-        todayView();
-      };
-    }
-    const nextBtn = $('home-next-lvl');
-    if (nextBtn) {
-      nextBtn.onclick = () => {
-        ev?.setLevel?.(nextBtn.dataset.next);
-        todayView();
-      };
-    }
-  }
-
   function roadmapView() {
     const ev = window.EDITO_VIEW;
     const curLv = ev?.getLevel ? ev.getLevel() : 'A1';
     const meta = LVL_ROADMAP.find((r) => r.lv === curLv) || LVL_ROADMAP[0];
     const st = ev?.getStats ? ev.getStats(curLv) : { done: 0, total: 1, units: [], unitDone: () => 0, unitTotal: () => 3 };
-    const allStats = LVL_ROADMAP.map((r) => ev?.getStats ? ev.getStats(r.lv) : { done: 0, total: 1 });
+    const allStats = LVL_ROADMAP.map((r) => (ev?.getStats ? ev.getStats(r.lv) : { done: 0, total: 1 }));
     const grandDone = allStats.reduce((s, x) => s + x.done, 0);
-    const grandTot = allStats.reduce((s, x) => s + x.total, 0) || 1;
+    const grandTot = allStats.reduce((s, x) => x.total, 0) || 1;
     const grandPct = Math.round((grandDone / grandTot) * 100);
     const curPct = Math.round((st.done / (st.total || 1)) * 100);
     const sk = streak();
+    const totalDaysLearned = Object.keys(P.days || {}).length;
     const activeStep = nextRoadmapStep(curLv);
     const pronDone = PD.filter((_, i) => P.st[`p${i + 1}-do`] || P.st[`p${i + 1}-am`]).length;
+
+    let nextCard = '';
+    if (activeStep && activeStep.type === 'lesson') {
+      const unitHref = `#edito-${activeStep.u.n}${activeStep.isBai ? `-${activeStep.i}` : ''}`;
+      nextCard = `<section class="card next" style="margin-bottom:14px">
+        <p class="kick">Bước tiếp theo · ÉDITO ${curLv} · ${activeStep.isBai ? `Chặng ${activeStep.i}/${activeStep.ut}` : `Ngày ${activeStep.i}/${activeStep.ut}`}</p>
+        <h3 style="margin:4px 0">${esc(activeStep.u.u)}: <span lang="fr">${typo(activeStep.u.t)}</span></h3>
+        <p class="vi" style="margin:0 0 10px">${activeStep.stage ? esc(activeStep.stage.t) : esc(activeStep.u.vi)}</p>
+        <a class="go" href="${unitHref}" style="margin:0">Học tiếp ngay ›</a>
+      </section>`;
+    } else if (activeStep && activeStep.type === 'game') {
+      nextCard = `<section class="card next" style="margin-bottom:14px">
+        <p class="kick">✓ Đã xong bài học · Tiếp theo: Chơi Game ôn bài</p>
+        <h3 style="margin:4px 0">🎮 Game vui ${esc(activeStep.u.u)}: <span lang="fr">${typo(activeStep.u.t)}</span></h3>
+        <p class="vi" style="margin:0 0 10px">Chơi xong 1 trò chơi để tự động đánh dấu ✓ trọn bài trên Lộ trình.</p>
+        <div class="btn-row">
+          <a class="go" href="${activeStep.flow.gameHref}" style="margin:0">Chơi Game ôn bài ›</a>
+          <a class="chip" href="#${activeStep.flow.pHash}">${activeStep.flow.pLabel}</a>
+        </div>
+      </section>`;
+    } else {
+      const nextLv = LVL_ROADMAP[LVL_ROADMAP.findIndex((x) => x.lv === curLv) + 1]?.lv;
+      nextCard = `<section class="card next" style="margin-bottom:14px">
+        <h3 style="margin:0 0 6px">🎉 Hoàn thành trọn lộ trình ÉDITO ${curLv}!</h3>
+        <div class="btn-row">
+          ${nextLv ? `<button type="button" class="go" id="rm-next-lvl" data-next="${nextLv}" style="margin:0">Lên trình độ ÉDITO ${nextLv} ›</button>` : ''}
+          <a class="chip" href="#luyen-tap">Ôn luyện 4 kỹ năng</a>
+        </div>
+      </section>`;
+    }
 
     const step0 = curLv === 'A1'
       ? `<div class="rm-card${pronDone >= 6 ? ' done' : ''}" style="margin-bottom:10px">
@@ -944,7 +875,7 @@
 
     set(`<div class="ttl">
         <h2>Lộ trình học A1 → B2</h2>
-        <p class="vi">Học xong mỗi bài → chơi Game vui → ôn Luyện tập. Hoàn thành bước nào hệ thống <b>tự động tick ✓</b> và cập nhật sang <b>Hôm nay</b>.</p>
+        <p class="vi">Học xong mỗi bài → chơi Game vui → ôn Luyện tập. Hoàn thành bước nào hệ thống <b>tự động tick ✓</b>.</p>
       </div>
       <div class="ed-lvl-pick">
         <label>
@@ -956,7 +887,7 @@
             }).join('')}
           </select>
         </label>
-        <span class="ed-pill${sk.n > 0 ? ' ok' : ''}">🔥 ${sk.n} ngày</span>
+        <span class="ed-pill${sk.n > 0 ? ' ok' : ''}" title="Số ngày học liên tiếp">🔥 ${sk.n} ngày${totalDaysLearned > sk.n ? ` · ${totalDaysLearned} ngày` : ''}</span>
       </div>
       <div class="prog-bar" style="margin-bottom:12px">
         <div class="prog-main">
@@ -964,6 +895,7 @@
           <div class="prog-track"><div class="prog-fill" style="width:${curPct}%"></div></div>
         </div>
       </div>
+      ${nextCard}
       <p class="vi" style="margin:0 0 12px;font-size:14px"><b>Mục tiêu ${curLv}:</b> ${esc(meta.goal)}</p>
       ${step0}
       <div class="rm-list">
@@ -994,6 +926,13 @@
     if (sel) {
       sel.onchange = () => {
         ev?.setLevel?.(sel.value);
+        roadmapView();
+      };
+    }
+    const nextBtn = $('rm-next-lvl');
+    if (nextBtn) {
+      nextBtn.onclick = () => {
+        ev?.setLevel?.(nextBtn.dataset.next);
         roadmapView();
       };
     }
@@ -1081,7 +1020,7 @@
       i = STEPS.findIndex((s) => s[0] === step),
       nx = STEPS[i + 1];
     set(
-      `<div class="lbar">${back('hom-nay', 'Hôm nay')}<div class="chips"><button class="chip" data-do="ipa" aria-pressed="${S.ipa}">IPA</button><button class="chip" data-do="slow" aria-pressed="${S.slow}">Chậm</button></div></div><div class="ttl"><p class="kick">Bài ${n} · ${weekOf(id).replace('t', 'T')}</p><h2 lang="fr">${typo(l.t)}</h2><p class="vi">${l.vi}. ${l.goal}</p></div><nav class="steps6" id="b6" aria-label="Các phần của bài">${six(id, step)}</nav><div id="box"></div>${TIP}<div class="dock" id="dock"></div>`,
+      `<div class="lbar">${back('lo-trinh', 'Lộ trình')}<div class="chips"><button class="chip" data-do="ipa" aria-pressed="${S.ipa}">IPA</button><button class="chip" data-do="slow" aria-pressed="${S.slow}">Chậm</button></div></div><div class="ttl"><p class="kick">Bài ${n} · ${weekOf(id).replace('t', 'T')}</p><h2 lang="fr">${typo(l.t)}</h2><p class="vi">${l.vi}. ${l.goal}</p></div><nav class="steps6" id="b6" aria-label="Các phần của bài">${six(id, step)}</nav><div id="box"></div>${TIP}<div class="dock" id="dock"></div>`,
     );
     $('b6').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
     const dock = (t, f) => {
@@ -1092,7 +1031,7 @@
       go = () => {
         mark(id, step);
         if (on) on.go();
-        else location.hash = nx ? id + '-' + nx[0] : 'hom-nay';
+        else location.hash = nx ? id + '-' + nx[0] : 'lo-trinh';
       };
     VIEW[step](l, id, { dock, go, next: on ? on.label : nx ? `Xong, sang phần ${nx[1]}` : 'Xong phần Nói' });
   }
@@ -1363,13 +1302,11 @@
       ['the-tu', 'Thẻ từ SRS'],
       ['chia-dong-tu', 'Chia động từ'],
       ['ngu-phap', 'Ngữ pháp'],
-    ],
-    [
-      ['luyen-nghe', 'Nghe CO'],
       ['phat-am', 'Phát âm'],
       ['luyen-so', 'Nghe số'],
     ],
     [
+      ['luyen-nghe', 'Nghe CO'],
       ['doc-hieu', 'Đọc hiểu'],
       ['luyen-noi', 'Luyện nói'],
       ['luyen-viet', 'Luyện viết'],
@@ -1491,7 +1428,7 @@
     const countWords = (s) => (s.trim() ? s.trim().split(/[\s'’]+/).filter(Boolean).length : 0);
     const getPrompts = (lv) => {
       if (lv === 'A1') return WRITE_A1;
-      const units = (window.EDITO_UNITS_BY_LEVEL && window.EDITO_UNITS_BY_LEVEL[lv]) || [];
+      const units = (typeof EDITO_UNITS !== 'undefined' ? EDITO_UNITS : []).filter((u) => (u.lvl || 'A1') === lv);
       const out = [];
       units.forEach((u) => {
         const bai = window.EDITO_BAI && window.EDITO_BAI[u.n];
@@ -2084,7 +2021,7 @@
       <option value="B2"${tLvl === 'B2' ? ' selected' : ''}>DELF B2 (12 đề nói ÉDITO B2)</option>
     </select></div>`;
     if (tLvl !== 'A1') {
-      const units = (window.EDITO_UNITS_BY_LEVEL && window.EDITO_UNITS_BY_LEVEL[tLvl]) || [];
+      const units = (typeof EDITO_UNITS !== 'undefined' ? EDITO_UNITS : []).filter((u) => (u.lvl || 'A1') === tLvl);
       const items = [];
       units.forEach((u) => {
         const bai = window.EDITO_BAI && window.EDITO_BAI[u.n];
@@ -2122,7 +2059,7 @@
           <div class="btn-row" style="margin-top:12px">
             <button class="chip" id="noi-done" aria-pressed="${isDone}">${isDone ? '✓ Đã luyện nói đề này' : 'Đánh dấu đã nói'}</button>
             <button class="chip" id="noi-rand">🎲 Đề ngẫu nhiên</button>
-            <a class="chip" href="#bai-${cur.n}">Mở bài ${esc(cur.t.split(' · ')[0])}</a>
+            <a class="chip" href="#edito-${cur.n}">Mở bài ${esc(cur.t.split(' · ')[0])}</a>
           </div>
         </section>
         ${TIP}
@@ -2395,7 +2332,7 @@
       tickI(k, +d, +i, on);
       if (s && on) mark(k, s);
       const y = scrollY;
-      view === 'lo-trinh' ? roadmapView() : todayView();
+      roadmapView();
       flagsPaint();
       scrollTo(0, y);
     },
@@ -2457,10 +2394,10 @@
   /* ---------- đường đi trong trang ---------- */
   function route() {
     stopAll();
-    const h = location.hash.slice(1) || 'hom-nay',
+    const h = location.hash.slice(1) || 'lo-trinh',
       m = h.split('-');
     view = h;
-    let tab = 'hom-nay',
+    let tab = 'lo-trinh',
       foot = true;
     const api = { speak, say, iconSay: I.say, slowOn: S.slow };
     if (h === 'lo-trinh') {
@@ -2535,9 +2472,9 @@
       foot = false;
       shadow(m[0], +m[2] || 0);
     } else {
-      view = 'hom-nay';
-      tab = 'hom-nay';
-      todayView();
+      view = 'lo-trinh';
+      tab = 'lo-trinh';
+      roadmapView();
     }
     if (prev !== view) scrollTo(0, 0);
     prev = view;
