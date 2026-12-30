@@ -60,8 +60,7 @@
     one = (a) => a[Math.floor(Math.random() * a.length)];
   const wait = (ms) => new Promise((r) => setTimeout(r, ms)),
     still = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const L = Object.fromEntries(LESSONS.map((l) => [l.id, l])),
-    weekOf = (id) => 'tuần ' + (+id.slice(1) + 2);
+  const L = {};
   ABC.forEach((a, i) => (IPA[a] ??= ABCI[i]));
   const STEPS = [
     ['nghe', 'Nghe'],
@@ -101,47 +100,22 @@
     did = (id, s) => !!P.st[id + '-' + s],
     doneL = (id) => STEPS.every((s) => did(id, s[0])),
     started = (id) => STEPS.some((s) => did(id, s[0]));
-  /* ---------- kế hoạch từng ngày: a1, a2 là 2 tuần phát âm; b1 đến b20 là 20 tuần bài học (6 ngày/tuần) ---------- */
-  const KE = {
-      a1: DAYS_AM.slice(0, 6),
-      a2: DAYS_AM.slice(6),
-      ...Object.fromEntries(
-        LESSONS.map((l, i) => [
-          l.id,
-          DAYS_BAI(
-            l.id,
-            l.dl.length,
-            l.qz.length,
-            WEEKS.find((w) => (w.les || []).includes(i + 1)),
-          ),
-        ]),
-      ),
-    },
-    ORDER = Object.keys(KE);
-  const ALL = ORDER.flatMap((k) => KE[k].map((_, d) => k + d)),
-    TOTAL = ALL.length,
-    nth = (k, d) => ALL.indexOf(k + d) + 1;
-  /* chỗ để nhại: hội thoại của bài, từ và cụm của ngày phát âm (p), ba câu mẫu của chủ đề (s) */
+  const KE = {},
+    ORDER = [],
+    ALL = [],
+    TOTAL = EDITO_UNITS.length * 6,
+    nth = () => 1;
+  /* chỗ để nhại: từ và cụm của 12 ngày phát âm (p1..p12) + hội thoại ÉDITO A1 (e1..e14) */
   const SRC = {
-    ...L,
     ...Object.fromEntries(PD.map((x, i) => ['p' + (i + 1), { dl: x.w.map((w) => ['', ...w]) }])),
-    ...Object.fromEntries(
-      WEEKS.filter((w) => w.say).map((w) => ['s' + w.les[0], { dl: w.say.map((x) => ['', ...x]) }]),
-    ),
+    ...Object.fromEntries(EDITO_UNITS.map((u) => ['e' + u.n, { dl: u.dl }])),
   };
-  const CUT = Date.UTC(
-    2026,
-    11,
-    29,
-    15,
-    50,
-  ); /* bài học xong trước khi có kế hoạch từng ngày thì vẫn tính là xong cả bài */
-  const okI = (k, d, i) => !!P.st[`${k}-n${d + 1}-${i}`] || !!(KE[k][d].i[i].s && did(k, KE[k][d].i[i].s)),
-    okD = (k, d) => KE[k][d].i.every((_, i) => okI(k, d, i));
-  const fin = (k) => KE[k].every((_, d) => okD(k, d)) || (!!L[k] && STEPS.every((s) => P.st[k + '-' + s[0]] < CUT));
-  const curK = () => ORDER.find((k) => !fin(k)),
-    curD = (k) => KE[k].findIndex((_, d) => !okD(k, d)),
-    nameK = (k) => (L[k] ? 'Bài ' + k.slice(1) : 'Phát âm, tuần ' + k.slice(1));
+  const okI = () => false,
+    okD = () => false,
+    fin = () => false,
+    curK = () => null,
+    curD = () => 0,
+    nameK = (k) => k;
   const tickI = (k, d, i, on = true) => {
     const x = `${k}-n${d + 1}-${i}`;
     if (on) {
@@ -768,53 +742,54 @@
       (w.say ? `<div class="fact"><b class="h">Ba câu mẫu</b>${w.say.map((x) => lineRow(...x)).join('')}</div>` : '')
     );
   }
-  function todayCard() {
-    const k = curK();
-    if (!k)
-      return `<h2>Chúc mừng! Bạn đã đi hết ${TOTAL / 6} tuần A1</h2><p>Giờ là lúc quay đề nói DELF A1 hoặc ôn thẻ từ để giữ phản xạ thật chắc.</p><a class="go" href="#luyen-noi">Quay một đề nói</a>`;
-    const d = curD(k),
-      day = KE[k][d],
-      l = L[k],
-      i = day.i.findIndex((_, i) => !okI(k, d, i)),
-      it = day.i[i],
-      left = day.i.reduce((a, x, i) => a + (okI(k, d, i) ? 0 : x.m), 0),
-      p = `${k},${d},${i}`;
-    return `<p class="kick">${doneToday() ? 'Hôm nay bạn đã xong một buổi. Phần dưới để dành cho mai' : left < 30 ? `Còn ${left} phút của buổi này` : 'Buổi hôm nay · 30 phút'}</p><h2>Ngày ${nth(k, d)}: ${day.n.replace(/^[A-ZĐ](?=[a-zà-ỹ ])/, (c) => c.toLowerCase())}</h2><p>${l ? `Bài ${k.slice(1)}, <span lang="fr">${typo(l.t)}</span>. ${l.goal}` : 'Chặng phát âm. Tập đúng âm từ đầu giúp nghe và nói về sau nhẹ hơn nhiều.'}</p>${li1(k, d)}${it.h ? `<a class="go" href="#${it.h}" data-pl="${p}">${i ? 'Học tiếp' : 'Bắt đầu học'}</a>` : `<button class="go" data-do="tk" data-p="${p}">Đánh dấu xong việc này</button>`}${fold(l ? `Xem cả ${KE[k].length} ngày của Bài ${k.slice(1)}` : 'Xem cả 6 ngày của tuần', allDays(k), 'mini', dk('nay'))}`;
-  }
   function todayView() {
-    const learnedV = Object.values(P.know).filter((x) => x?.[0] === 1).length;
+    const st = window.EDITO_VIEW?.getStats ? window.EDITO_VIEW.getStats() : { done: 0, total: 84, next: null };
+    const pct = Math.round((st.done / st.total) * 100);
+    const due = window.LUYEN_MOI?.getDueCount ? window.LUYEN_MOI.getDueCount() : 0;
+    const mastered = window.LUYEN_MOI?.getMasteredCount ? window.LUYEN_MOI.getMasteredCount() : 0;
+    const nx = st.next;
+    const todayBox = nx
+      ? `<p class="kick">Trục chính ÉDITO A1 · Tuần ${nx.u.n} / 14 · Ngày ${nx.day} / 6</p>
+         <h2>${esc(nx.u.u)}: <span lang="fr">${typo(nx.u.t)}</span></h2>
+         <p style="margin-top:4px">${esc(nx.u.vi)} — ${esc(nx.u.goal[0] || '')}</p>
+         <ul class="do" style="margin:12px 0">
+           <li><span>• 30 phút đầu: ${esc(nx.u.days[nx.day - 1][0])}</span></li>
+           <li><span>• 30 phút sau: ${esc(nx.u.days[nx.day - 1][1])}</span></li>
+         </ul>
+         <div class="btn-row">
+           <a class="go" href="#edito-${nx.u.n}" style="margin:0">Học ngay Tuần ${nx.u.n} · Ngày ${nx.day}</a>
+           <button type="button" class="chip" id="home-done-day">✓ Đánh dấu xong ngày này</button>
+         </div>`
+      : `<h2>🎉 Chúc mừng! Bạn đã hoàn thành trọn 14 tuần ÉDITO A1!</h2>
+         <p>Hãy tiếp tục ôn Flashcard SRS, Nghe hiểu DELF A1 (CO) và Chia động từ để giữ phản xạ chắc chắn.</p>
+         <a class="go" href="#luyen-nghe">Luyện nghe DELF A1 ngay</a>`;
     set(`<div class="hero">${SCENE}<button class="bub" data-say="Bonjour !" lang="fr">Bonjour&nbsp;! ${I.say}</button>${kien()}</div>
-  ${progressStrip()}
-  <section class="card next" id="today">${todayCard()}</section>
-  ${TIP}
-  <div class="quick-grid">
-    <a class="qtile" href="#on-the"><span class="qi">🃏</span><b>Ôn thẻ từ</b><span>${learnedV ? `${learnedV} từ đã nhớ` : 'Lật thẻ nhớ nhanh'}</span></a>
-    <a class="qtile" href="#luyen-noi"><span class="qi">🎙️</span><b>Quay đề nói</b><span>40 đề DELF A1</span></a>
-    <a class="qtile" href="#luyen-so"><span class="qi">🔢</span><b>Nghe số Pháp</b><span>Luyện 0–100 & 70–99</span></a>
-    <a class="qtile" href="#giao-trinh"><span class="qi">📘</span><b>Giáo trình ÉDITO</b><span>14 tuần · 84 ngày</span></a>
-  </div>`);
+      <div class="prog-bar">
+        <div class="prog-main">
+          <div class="prog-top"><span>Tiến độ Giáo trình ÉDITO A1: ${st.done} / ${st.total} ngày</span><small>${pct}%</small></div>
+          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+        </div>
+      </div>
+      <section class="card next" id="today">${todayBox}</section>
+      ${TIP}
+      <div class="quick-grid">
+        <a class="qtile" href="#the-tu"><span class="qi">🃏</span><b>Flashcard SRS &amp; le/la</b><span>${mastered ? `${mastered} đã thuộc · ` : ''}${due} thẻ chờ ôn</span></a>
+        <a class="qtile" href="#luyen-nghe"><span class="qi">🎧</span><b>Nghe hiểu DELF A1</b><span>8 bài MP3 · 32 câu QCM</span></a>
+        <a class="qtile" href="#chia-dong-tu"><span class="qi">⚡</span><b>Chia động từ A1</b><span>6 nhóm · 72 câu tương tác</span></a>
+        <a class="qtile" href="#phat-am"><span class="qi">🔊</span><b>Phát âm chuẩn Pháp</b><span>231 MP3 · 12 ngày âm</span></a>
+      </div>`);
+    const btnDone = $('home-done-day');
+    if (btnDone && nx && window.EDITO_VIEW?.getStats) {
+      btnDone.onclick = () => {
+        window.EDITO_VIEW.getStats().toggleDay(nx.u.n, nx.day - 1, true);
+        P.days[today()] = 1;
+        keep();
+        todayView();
+      };
+    }
   }
   function roadmapView() {
-    const k = curK();
-    set(`${progressStrip()}
-  <section class="card" style="margin-bottom:14px"><a class="lesson" href="#giao-trinh" style="margin:0;border:0;padding:0;background:none"><div><b>📘 Giáo trình tương tác ÉDITO A1 (14 tuần · 84 ngày)</b><span>Học theo sách ÉDITO A1 (2016) + audio CD + bài tập tự chấm</span></div>›</a></section>
-  <h2>Lộ trình ${TOTAL / 6} tuần tới A1</h2>
-  <p style="margin-top:6px">Mỗi tuần 1 chủ đề, 6 ngày/tuần, mỗi ngày 30 phút (${TOTAL} ngày cốt lõi = ${TOTAL / 2} giờ học chủ động trên trang, cộng ~30 giờ nghe mở rộng). Bận hôm nào thì hôm sau học tiếp, không cần học bù.</p>
-  ${STAGES.map((s, i) => {
-    const [sw1, sw2] = stageWeekRange(s);
-    return `<section class="stage"><div class="sth"><h2>Chặng ${i + 1}: ${s.n}</h2><p>Tuần ${sw1}–${sw2}. ${s.d}.</p></div><ol class="road">${WEEKS.slice(
-      s.w[0] - 1,
-      s.w[1],
-    )
-      .map((w, j) => {
-        const n = s.w[0] + j,
-          ks = w.pron ? ['a1', 'a2'] : w.les.map((x) => 'b' + x),
-          [w1, w2] = weekRangeOf(w),
-          lbl = w1 === w2 ? `T${w1}` : `${w1}–${w2}`;
-        return `<li class="${ks.every(fin) ? 'done' : ks.includes(k) ? 'cur' : ''}" id="w${n}"><span class="dot" aria-label="Tuần ${w1 === w2 ? w1 : w1 + ' và ' + w2}">${lbl}</span><details class="wk" ${dk('w' + n)}><summary><span>${w.t}</span></summary><div>${OPEN.has('w' + n) ? weekBody(w) : ''}</div></details></li>`;
-      })
-      .join('')}</ol></section>`;
-  }).join('')}`);
+    location.hash = 'giao-trinh';
   }
 
   /* ---------- mười hai ngày phát âm ---------- */
@@ -1178,25 +1153,29 @@
   }
   const practiceBar = (cur) =>
     `<nav class="subtabs" aria-label="Khu luyện tập">${[
-      ['luyen-tap', 'Ôn thẻ & Đố'],
+      ['luyen-tap', 'Tổng quan'],
       ['phat-am', 'Phát âm'],
-      ['ngu-phap', 'Ngữ pháp A1'],
-      ['luyen-noi', 'Quay đề nói'],
-      ['luyen-viet', 'Luyện viết A1'],
-      ['luyen-so', 'Nghe số Pháp'],
+      ['the-tu', 'Thẻ từ SRS'],
+      ['luyen-nghe', 'Nghe CO'],
+      ['chia-dong-tu', 'Chia động từ'],
+      ['ngu-phap', 'Ngữ pháp'],
+      ['doc-hieu', 'Đọc hiểu'],
+      ['luyen-noi', 'Luyện nói'],
+      ['luyen-viet', 'Luyện viết'],
+      ['luyen-so', 'Nghe số'],
     ]
       .map(([h, n]) => `<a href="#${h}"${h === cur ? ' aria-current="page"' : ''}>${n}</a>`)
       .join('')}</nav>`;
   function grammarTab() {
     let q = '',
       vIdx = 0;
-    const allG = LESSONS.flatMap((l) =>
-      l.gr.map((g) => ({
-        id: l.id,
-        num: +l.id.slice(1),
-        lTitle: l.vi,
+    const allG = EDITO_UNITS.flatMap((u) =>
+      (u.gr || []).map((g) => ({
+        uNum: u.n,
+        uCode: u.u,
+        uTitle: u.t,
         g,
-        hay: `${l.vi} ${l.t} ${g.n} ${g.p} ${(g.ex || []).map((x) => x.join(' ')).join(' ')}`.toLowerCase(),
+        hay: `${u.u} ${u.t} ${u.vi} ${g.n} ${g.fm || ''} ${g.p} ${(g.ex || []).map((x) => x.join(' ')).join(' ')}`.toLowerCase(),
       })),
     );
     const renderVerb = () => {
@@ -1212,18 +1191,18 @@
         list = term ? allG.filter((x) => x.hay.includes(term)) : allG,
         box = $('g-list');
       if (!box) return;
-      $('g-cnt').textContent = `Đang hiện ${list.length} / ${allG.length} điểm ngữ pháp`;
+      $('g-cnt').textContent = `Đang hiện ${list.length} / ${allG.length} điểm ngữ pháp ÉDITO A1`;
       box.innerHTML = list.length
         ? list
             .map(
               (x) =>
-                `<details class="g-item"><summary><span class="g-tag">Bài ${x.num}</span><span>${typo(x.g.n)}</span></summary><div><p>${typo(x.g.p)}</p>${x.g.tb ? `<table class="tb">${x.g.tb.map((r, i) => `<tr>${r.map((c, j) => (i ? `<td>${j ? fr(c) : typo(c)}</td>` : `<th>${typo(c)}</th>`)).join('')}${i ? `<td style="width:44px;padding-right:0">${say(r.slice(r.length > 2 || /Ngôi|Giống/.test(x.g.tb[0][0]) ? 1 : 0).join(', '))}</td>` : '<th></th>'}</tr>`).join('')}</table>` : ''}${(x.g.ex || []).map((e) => lineRow(...e)).join('')}<p style="margin-top:8px"><a class="link" href="#${x.id}-cau">Mở Bài ${x.num} (${esc(x.lTitle)}) ›</a></p></div></details>`,
+                `<details class="g-item"><summary><span class="g-tag">${esc(x.uCode)}</span><span>${typo(x.g.n)}</span></summary><div>${x.g.fm ? `<div class="ed-formula">${esc(x.g.fm)}</div>` : ''}<p>${typo(x.g.p)}</p>${(x.g.ex || []).map((e) => lineRow(...e)).join('')}<p style="margin-top:8px"><a class="link" href="#edito-${x.uNum}">Mở ${esc(x.uCode)} (${esc(x.uTitle)}) ›</a></p></div></details>`,
             )
             .join('')
-        : '<p class="vi">Không tìm thấy điểm ngữ pháp nào khớp. Thử từ khác như <em>être, phủ định, giờ, du, passé</em>.</p>';
+        : '<p class="vi">Không tìm thấy điểm ngữ pháp nào khớp. Thử từ khác như <em>être, phủ định, passé composé, COD, en…</em></p>';
     };
-    set(`${practiceBar('ngu-phap')}<h2>Tra nhanh Ngữ pháp A1</h2>
-    <p style="margin-top:6px">10 động từ cốt lõi cần thuộc lòng và toàn bộ ${allG.length} điểm ngữ pháp từ Bài 1 đến Bài 20.</p>
+    set(`${practiceBar('ngu-phap')}<h2>Tra nhanh Ngữ pháp ÉDITO A1</h2>
+    <p style="margin-top:6px">10 động từ cốt lõi cần thuộc lòng và toàn bộ ${allG.length} điểm ngữ pháp xuyên suốt 14 tuần ÉDITO A1. Muốn tập phản xạ chia động từ thì bấm <a href="#chia-dong-tu">Chia động từ tương tác ›</a>.</p>
     <section class="card" style="margin-top:12px">
       <h3>10 động từ A1 bắt buộc thuộc</h3>
       <div class="chips" style="margin-top:10px" id="v-chips">${VERBS_A1.map((vb, i) => `<button class="chip" data-vi="${i}" aria-pressed="${i === vIdx}" lang="fr">${vb.v}</button>`).join('')}</div>
@@ -1231,8 +1210,8 @@
     </section>
     ${TIP}
     <section class="card">
-      <h3>Tất cả ${allG.length} điểm ngữ pháp</h3>
-      <input class="g-search" id="g-q" type="search" placeholder="Tìm nhanh: être, avoir, phủ định, giờ, du, passé composé…">
+      <h3>Tất cả ${allG.length} điểm ngữ pháp ÉDITO A1</h3>
+      <input class="g-search" id="g-q" type="search" placeholder="Tìm nhanh: être, avoir, phủ định, passé composé, COD, en…">
       <p class="vi" id="g-cnt" style="margin-bottom:6px"></p>
       <div id="g-list"></div>
     </section>`);
@@ -1424,13 +1403,22 @@
     render();
   }
   function reviewHub() {
-    const learnedLs = LESSONS.filter((l) => did(l.id, 'tu') || did(l.id, 'do'));
-    const knowOk = Object.values(P.know).filter((x) => x?.[0] === 1).length;
-    const knowWeak = Object.values(P.know).filter((x) => x?.[0] === 0).length;
+    const due = window.LUYEN_MOI?.getDueCount ? window.LUYEN_MOI.getDueCount() : 0;
+    const mastered = window.LUYEN_MOI?.getMasteredCount ? window.LUYEN_MOI.getMasteredCount() : 0;
+    const totalVoc = typeof VOCAB_A1 !== 'undefined' ? VOCAB_A1.length : 501;
     set(
-      `${practiceBar('luyen-tap')}<h2>Ôn tập nhanh</h2><p style="margin-top:6px">Ôn lại từ vựng và câu đố của các bài đã học bất cứ lúc nào — từ chưa nhớ sẽ tự động hiện lên trước.</p>
-      <section class="card"><h3>🃏 Ôn thẻ từ thông minh</h3><p class="vi" style="margin-top:6px">${knowOk ? `Bạn đã nhớ <b>${knowOk}</b> từ${knowWeak ? `, còn <b>${knowWeak}</b> từ cần ôn lại` : ''}.` : '12 thẻ mỗi lượt, có nhãn màu phân biệt giống đực / giống cái.'}</p><a class="go" href="#on-the">Ôn 12 thẻ từ ngay</a></section>
-      <section class="card"><h3>✅ Ôn câu đố tổng hợp</h3><p class="vi" style="margin-top:6px">${learnedLs.length ? `Trộn 10 câu ngẫu nhiên từ ${learnedLs.length} bài bạn đã học.` : 'Trộn 10 câu hỏi nghe, chọn đáp án và xếp câu từ Bài 1.'}</p><a class="go" href="#on-do">Làm 10 câu đố ngay</a></section>`,
+      `${practiceBar('luyen-tap')}<h2>Khu Luyện tập A1 (Đủ 4 kỹ năng)</h2>
+      <p style="margin-top:6px">Mọi công cụ luyện tập đồng hành cùng trục chính <b>Giáo trình ÉDITO A1</b> — dữ liệu tự lưu và đồng bộ qua Google Drive.</p>
+      <div class="quick-grid" style="margin-top:14px">
+        <a class="qtile" href="#the-tu"><span class="qi">🃏</span><b>Flashcard SRS &amp; le/la</b><span>${totalVoc} từ A1 · ${mastered} thuộc · ${due} thẻ chờ ôn</span></a>
+        <a class="qtile" href="#luyen-nghe"><span class="qi">🎧</span><b>Nghe hiểu DELF A1 (CO)</b><span>8 bài MP3 thu sẵn · 32 câu QCM + Transcript</span></a>
+        <a class="qtile" href="#chia-dong-tu"><span class="qi">⚡</span><b>Chia động từ tương tác</b><span>6 nhóm (-er, -ir, bất quy tắc, Passé composé)</span></a>
+        <a class="qtile" href="#phat-am"><span class="qi">🔊</span><b>Phát âm chuẩn Pháp</b><span>26 chữ cái · 21 IPA · 12 ngày âm (231 MP3)</span></a>
+        <a class="qtile" href="#ngu-phap"><span class="qi">📖</span><b>Ngữ pháp ÉDITO A1</b><span>Tra cứu nhanh + 10 động từ cốt lõi</span></a>
+        <a class="qtile" href="#doc-hieu"><span class="qi">📄</span><b>Đọc hiểu DELF A1 (CE)</b><span>20 văn bản thực tế tự chấm + dịch</span></a>
+        <a class="qtile" href="#luyen-noi"><span class="qi">🎙️</span><b>Luyện nói DELF A1 (PO)</b><span>40 đề nói + 24 thẻ đặt câu hỏi P2</span></a>
+        <a class="qtile" href="#luyen-viet"><span class="qi">✍️</span><b>Luyện viết DELF A1 (PE)</b><span>Formulaire + 6 đề viết + thanh dấu Pháp</span></a>
+      </div>`,
     );
   }
 
@@ -1663,7 +1651,7 @@
   }
 
   /* ---------- nói theo đề, gợi ý ba bước ---------- */
-  const PR = LESSONS.flatMap((l) => l.pr.map((p, i) => ({ ...p, id: l.id + '-' + i, l })));
+  const PR = typeof SPEAK_A1 !== 'undefined' ? SPEAK_A1 : [];
   const gaps = (s) => typo(s).replace(/…/g, '<i class="gap"></i>'),
     gapv = (s) => esc(s).replace(/…/g, '<i class="gap"></i>');
   function idea(p) {
@@ -1688,14 +1676,13 @@
   function speakP(id) {
     const p = PR.find((x) => x.id === id);
     if (!p) return location.replace('#luyen-noi');
-    const T = (tries[id] ??= []),
-      on = onward(false);
+    const T = (tries[id] ??= []);
     let ph = 'idle',
       spent = () => 0;
     const draw = () => {
       const open = [...document.querySelectorAll('.idea>.card>details')].map((d) => d.open),
         chk = T.at(-1);
-      set(`${on ? back('lo-trinh', 'Việc hôm nay') : back(from, from === 'luyen-noi' ? 'Luyện nói' : 'Phần Nói của bài')}<section class="card"><p class="kick">${KIND[p.ty]}, sau bài ${p.l.id.slice(1)}. Nói khoảng ${p.sec} giây.</p><p class="prompt" lang="fr" translate="no">${typo(p.fr)}</p>${ipa(p.fr)}<p class="vi">${p.vi}</p>${say(p.fr, 'Nghe đề')}${TIP}</section>
+      set(`${back('luyen-noi', 'Luyện nói')}<section class="card"><p class="kick">${KIND[p.ty]} · ${esc(p.topic || 'Chủ đề A1')}. Nói khoảng ${p.sec} giây.</p><p class="prompt" lang="fr" translate="no">${typo(p.fr)}</p>${ipa(p.fr)}<p class="vi">${p.vi}</p>${say(p.fr, 'Nghe đề')}${TIP}</section>
    ${T.length ? `<section class="card" id="tr"><h3>Bài nói của bạn</h3>${T.map((x, i) => tryHtml(x, `Lần ${i + 1}: nói ${x.secs} giây`)).join('')}<p class="kick" style="margin-top:12px">Tự chấm: chạm vào điều bạn làm được</p><div class="chips">${CHECK.map((c, i) => `<button class="chip" data-ck="${i}" aria-pressed="${!!chk.ok[i]}">${c}</button>`).join('')}</div></section>` : ''}<div class="idea">${idea(p)}</div><div class="dock" id="dock"></div>`);
       document.querySelectorAll('.idea>.card>details').forEach((d, i) => {
         if (open[i] && !d.classList.contains('sample')) d.open = true;
@@ -1780,19 +1767,7 @@
   let from = 'luyen-noi',
     kind = mem.get('kind', 'all');
   const recent = [];
-  let wide = mem.get('het', false);
-  /* mặc định chỉ quay đề của những bài đã tới, ít nhất là hai bài đầu */
-  const reach = () =>
-      Math.max(
-        2,
-        ...LESSONS.filter((l) => started(l.id)).map((l) => +l.id.slice(1)),
-        +(L[curK()] ? curK().slice(1) : curK() ? 0 : LESSONS.length),
-      ),
-    pool = () => {
-      const a = PR.filter((p) => kind === 'all' || p.ty === kind),
-        b = a.filter((p) => +p.l.id.slice(1) <= reach());
-      return wide || !b.length ? a : b;
-    };
+  const pool = () => PR.filter((p) => kind === 'all' || p.ty === kind);
   function draw1(not) {
     let a = pool().filter(
       (p) => p.id !== not && !recent.slice(-Math.max(1, Math.min(6, pool().length - 2))).includes(p.id),
@@ -1805,13 +1780,13 @@
     recent.push(p.id);
     return p;
   }
-  const nhaiChip = (l) => `<a class="chip" href="#${l.id}-nhai-0">Bài ${l.id.slice(1)}: ${l.vi.toLowerCase()}</a>`;
+  const nhaiChip = (u) => `<a class="chip" href="#e${u.n}-nhai-0">${esc(u.u)}: ${esc(u.t)}</a>`;
   function talkTab() {
     let busy = false;
     const said = PR.filter((p) => P.say[p.id]).length;
     let hand = shuf(ASK_CARDS).slice(0, 6),
       openCard = -1;
-    set(`${practiceBar('luyen-noi')}<h2>Quay một đề rồi nói</h2><p style="margin-top:8px">${PR.length} đề, mỗi bài hai đề, nói ${Math.min(...PR.map((p) => p.sec))} đến ${Math.max(...PR.map((p) => p.sec))} giây. ${said ? `Bạn đã nói ${said} đề.` : 'Đề nào cũng có gợi ý ba bước và bài mẫu.'}</p><div class="chips" style="margin:12px 0">${[['all', 'Tất cả'], ...Object.entries(KIND)].map(([k, n]) => `<button class="chip" data-kind="${k}" aria-pressed="${k === kind}">${n}</button>`).join('')}</div>${reach() < LESSONS.length ? `<div class="chips" style="margin:0 0 12px"><button class="chip" data-wide="0" aria-pressed="${!wide}">Đề từ bài 1 đến ${reach()}</button><button class="chip" data-wide="1" aria-pressed="${wide}">Cả ${PR.length} đề</button></div>` : ''}<div class="card stagebox"><div class="drum"><u></u><ol>${shuf(
+    set(`${practiceBar('luyen-noi')}<h2>Quay một đề rồi nói</h2><p style="margin-top:8px">${PR.length} đề luyện nói DELF A1, nói ${Math.min(...PR.map((p) => p.sec))} đến ${Math.max(...PR.map((p) => p.sec))} giây. ${said ? `Bạn đã nói ${said} đề.` : 'Đề nào cũng có gợi ý ba bước và bài mẫu.'}</p><div class="chips" style="margin:12px 0">${[['all', 'Tất cả'], ...Object.entries(KIND)].map(([k, n]) => `<button class="chip" data-kind="${k}" aria-pressed="${k === kind}">${n}</button>`).join('')}</div><div class="card stagebox"><div class="drum"><u></u><ol>${shuf(
       pool(),
     )
       .slice(0, 3)
@@ -1824,7 +1799,7 @@
     <div class="ask-grid" id="ask6"></div>
   </section>
   <section class="card"><h3>Ba kiểu đề, đúng ba phần nói của DELF A1</h3><ul class="big3" style="margin-top:12px"><li><b>Về mình,</b> khoảng 1 phút trong bài thi. Giám khảo hỏi về bạn, gia đình, sở thích. Không có giờ chuẩn bị.</li><li><b>Đặt câu hỏi,</b> khoảng 2 phút. Bạn rút 6 thẻ, mỗi thẻ một từ khoá, rồi đổi thành câu hỏi cho giám khảo.</li><li><b>Đóng vai,</b> khoảng 2 phút. Bạn là khách mua hàng hay gọi món. Nhớ chào, cảm ơn, nói s’il vous plaît.</li></ul></section>
-  <section class="card"><h3>Nhại câu theo bài</h3><div class="chips" style="margin-top:12px">${LESSONS.slice(0, reach()).map(nhaiChip).join('')}</div>${reach() < LESSONS.length ? fold('Các bài sau', `<div class="chips">${LESSONS.slice(reach()).map(nhaiChip).join('')}</div>`, 'mini') : ''}</section>
+  <section class="card"><h3>Nhại câu theo bài khóa ÉDITO A1</h3><div class="chips" style="margin-top:12px">${EDITO_UNITS.slice(0, 13).map(nhaiChip).join('')}</div></section>
   <section class="card">${fold(
     'Câu cứu nguy khi bí',
     [
@@ -2073,11 +2048,7 @@
     (e) => {
       const d = e.target,
         k = d.dataset?.k;
-      if (k) {
-        d.open ? OPEN.add(k) : OPEN.delete(k);
-        const b = d.lastElementChild;
-        if (d.open && k[0] === 'w' && !b.firstChild) b.innerHTML = weekBody(WEEKS[k.slice(1) - 1]);
-      }
+      if (k) d.open ? OPEN.add(k) : OPEN.delete(k);
       if (d.open && d.classList?.contains('step'))
         for (const x of d.parentNode.children) if (x !== d && x.classList.contains('step')) x.open = false;
     },
@@ -2101,27 +2072,37 @@
     view = h;
     let tab = 'hom-nay',
       foot = true;
-    if (h === 'giao-trinh' && window.EDITO_VIEW) {
+    const api = { speak, say, iconSay: I.say, slowOn: S.slow };
+    if ((h === 'giao-trinh' || h === 'lo-trinh') && window.EDITO_VIEW) {
       tab = 'giao-trinh';
       window.EDITO_VIEW.index(app);
     } else if (/^edito-\d+(-\d+)?$/.test(h) && window.EDITO_VIEW) {
       tab = 'giao-trinh';
       foot = false;
       const [, tuan, chang] = h.split('-');
-      window.EDITO_VIEW.unit(app, +tuan, { speak, say, iconSay: I.say, slowOn: S.slow }, +chang);
-    } else if (h === 'game-vui') {
+      window.EDITO_VIEW.unit(app, +tuan, api, +chang);
+    } else if (h === 'game-vui' && window.GAME_VUI) {
       tab = 'game-vui';
       window.GAME_VUI.index(app);
-    } else if (/^game-\w+-\w+$/.test(h)) {
+    } else if (/^game-\w+-\w+$/.test(h) && window.GAME_VUI) {
       tab = 'game-vui';
       foot = false;
       window.GAME_VUI.choi(app, m[1], m[2], { speak });
-    } else if (h === 'lo-trinh') {
-      tab = 'lo-trinh';
-      roadmapView();
     } else if (h === 'luyen-tap') {
       tab = 'luyen-tap';
       reviewHub();
+    } else if (h === 'the-tu' && window.LUYEN_MOI) {
+      tab = 'luyen-tap';
+      window.LUYEN_MOI.flashcards(app, api);
+    } else if (h === 'luyen-nghe' && window.LUYEN_MOI) {
+      tab = 'luyen-tap';
+      window.LUYEN_MOI.listening(app, api);
+    } else if (h === 'chia-dong-tu' && window.LUYEN_MOI) {
+      tab = 'luyen-tap';
+      window.LUYEN_MOI.conjugation(app, api);
+    } else if (h === 'doc-hieu' && window.LUYEN_MOI) {
+      tab = 'luyen-tap';
+      window.LUYEN_MOI.readings(app, api);
     } else if (h === 'phat-am') {
       tab = 'luyen-tap';
       sounds();
@@ -2141,15 +2122,13 @@
       tab = 'cai-dat';
       view = 'cai-dat';
       settingsView();
-    } else if (m[0] === 'noi' && L[m[1]] && L[m[1]].pr[+m[2]]) {
-      tab = 'luyen-tap';
-      if (prev === m[1] + '-noi') from = prev;
-      foot = false;
-      speakP(m[1] + '-' + +m[2]);
-    } else if (m[0] === 'on' && /^(the|do)$/.test(m[1])) {
+    } else if (m[0] === 'noi' && PR.some((x) => x.id === m[1] + '-' + m[2])) {
       tab = 'luyen-tap';
       foot = false;
-      review(m[1]);
+      speakP(m[1] + '-' + m[2]);
+    } else if (m[0] === 'on' && /^(the|do)$/.test(m[1]) && window.LUYEN_MOI) {
+      tab = 'luyen-tap';
+      window.LUYEN_MOI.flashcards(app, api);
     } else if (/^p\d+$/.test(m[0]) && PD[m[0].slice(1) - 1] && /^(am|do)$/.test(m[1])) {
       tab = 'luyen-tap';
       foot = false;
@@ -2158,10 +2137,6 @@
       tab = 'luyen-tap';
       foot = false;
       shadow(m[0], +m[2] || 0);
-    } else if (L[m[0]] && VIEW[m[1]]) {
-      tab = 'lo-trinh';
-      foot = false;
-      lesson(m[0], m[1]);
     } else {
       view = 'hom-nay';
       tab = 'hom-nay';

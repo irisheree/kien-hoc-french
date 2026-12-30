@@ -6,7 +6,7 @@ const { spawn } = require('child_process');
 const root = path.join(__dirname, '..'), read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 const html = read('index.html');
 const data = [...html.matchAll(/<script src="(data-(?!edito-(?:u\d+|(?:a2|b1|b2)-))[^"?]+)/g)].map((m) => m[1]);
-const D = new Function(data.map(read).join('\n') + '\n' + read('audio-map.js') + '\nreturn { WEEKS, PD, SOUNDS, ABC, FRAMES, LESSONS, EDITO_UNITS, AUDIO_MAP };')();
+const D = new Function(data.map(read).join('\n') + '\n' + read('audio-map.js') + '\nreturn { WEEKS: typeof WEEKS !== "undefined" ? WEEKS : [], PD, SOUNDS, ABC, FRAMES, LESSONS: typeof LESSONS !== "undefined" ? LESSONS : [], EDITO_UNITS, AUDIO_MAP };')();
 const box = { EDITO_UNITS: D.EDITO_UNITS };
 [...html.matchAll(/<script src="(data-edito-(?:u\d+|(?:a2|b1|b2)-\d+)\.js)/g)].forEach((m) => new Function('window', 'EDITO_UNITS', read(m[1]))(box, D.EDITO_UNITS));
 

@@ -162,3 +162,3061 @@ const ASK_CARDS = [
   { w: 'Livre', vi: 'Sách', q1: 'Vous aimez lire des livres ?', q2: 'Qu’est-ce que tu lis en ce moment ?' },
   { w: 'Cours', vi: 'Lớp học', q1: 'Le cours commence à quelle heure ?', q2: 'Vous avez cours quel jour ?' },
 ];
+
+/* 40 đề luyện nói DELF A1 (Về mình · Đặt câu hỏi · Đóng vai) */
+const SPEAK_A1 = [
+  {
+    "id": "b1-0",
+    "ty": "role",
+    "sec": 20,
+    "fr": "Dites bonjour à un ami dans la rue.",
+    "vi": "Bạn gặp một người bạn ngoài phố. Hãy chào bạn ấy.",
+    "k": [
+      [
+        "un ami",
+        "bạn bè, nên dùng salut và toi"
+      ],
+      [
+        "dans la rue",
+        "gặp nhanh, vài câu là đủ, nhớ có câu tạm biệt"
+      ]
+    ],
+    "h": [
+      [
+        "Mình chào thế nào với bạn?",
+        "Salut và tên bạn ấy"
+      ],
+      [
+        "Hỏi thăm một câu gì?",
+        "Ça va ?"
+      ],
+      [
+        "Bạn ấy hỏi lại thì mình đáp sao?",
+        "Khoẻ, cảm ơn"
+      ],
+      [
+        "Chia tay thế nào?",
+        "Hẹn sớm gặp lại"
+      ]
+    ],
+    "f": [
+      [
+        "APPEL",
+        "Vừa khít một cuộc gặp nhanh giữa bạn bè."
+      ],
+      [
+        "REL",
+        "Nhớ hỏi lại, đừng chỉ trả lời."
+      ]
+    ],
+    "use": "APPEL",
+    "p": [
+      [
+        "Chào",
+        "Salut, … !",
+        "Chào …!",
+        "Salut, Hugo !",
+        "Chào Hugo!"
+      ],
+      [
+        "Hỏi thăm",
+        "Ça va ?",
+        "Khoẻ không?",
+        "Ça va ?",
+        "Khoẻ không?"
+      ],
+      [
+        "Đáp và cảm ơn",
+        "Ça va …, merci.",
+        "Mình …, cảm ơn.",
+        "Ça va bien, merci.",
+        "Mình khoẻ, cảm ơn."
+      ],
+      [
+        "Khép lại",
+        "À … !",
+        "Hẹn …!",
+        "À bientôt !",
+        "Hẹn sớm gặp lại!"
+      ]
+    ],
+    "topic": "Chào hỏi"
+  },
+  {
+    "id": "b1-1",
+    "ty": "role",
+    "sec": 20,
+    "fr": "Vous rencontrez votre professeur. Saluez votre professeur.",
+    "vi": "Bạn gặp thầy hoặc cô giáo. Hãy chào cho lịch sự.",
+    "k": [
+      [
+        "votre professeur",
+        "người trên, nên dùng bonjour và vous"
+      ],
+      [
+        "saluez",
+        "chào, có thể thêm một câu hỏi thăm"
+      ]
+    ],
+    "h": [
+      [
+        "Gọi người đó là madame hay monsieur?",
+        "Cô Martin, vậy là madame"
+      ],
+      [
+        "Hỏi thăm kiểu lịch sự ra sao?",
+        "Comment allez-vous ?"
+      ],
+      [
+        "Kết bằng gì?",
+        "Cảm ơn và tạm biệt"
+      ]
+    ],
+    "f": [
+      [
+        "POLI",
+        "Người trên hoặc người lạ thì đi theo khung này."
+      ],
+      [
+        "REL",
+        "Cô hỏi lại thì đáp rồi trả câu hỏi về bằng Et vous ?"
+      ]
+    ],
+    "use": "POLI",
+    "p": [
+      [
+        "Bonjour",
+        "Bonjour, … .",
+        "Em chào … ạ.",
+        "Bonjour, madame.",
+        "Em chào cô ạ."
+      ],
+      [
+        "Hỏi thăm",
+        "Comment allez-vous ?",
+        "Cô có khoẻ không ạ?",
+        "Comment allez-vous ?",
+        "Cô có khoẻ không ạ?"
+      ],
+      [
+        "Đáp",
+        "… bien, merci.",
+        "Em …, cảm ơn cô.",
+        "Très bien, merci.",
+        "Em rất khoẻ, cảm ơn cô."
+      ],
+      [
+        "Tạm biệt",
+        "Au revoir, … .",
+        "Em chào … ạ.",
+        "Au revoir, madame.",
+        "Em chào cô ạ."
+      ]
+    ],
+    "topic": "Chào hỏi"
+  },
+  {
+    "id": "b2-0",
+    "ty": "me",
+    "sec": 30,
+    "fr": "Comment vous appelez-vous ? Comment ça s'écrit ?",
+    "vi": "Bạn tên gì? Tên viết thế nào?",
+    "k": [
+      [
+        "comment vous appelez-vous",
+        "hỏi tên, trả lời bằng je m'appelle"
+      ],
+      [
+        "comment ça s'écrit",
+        "yêu cầu đánh vần, đọc từng chữ"
+      ]
+    ],
+    "h": [
+      [
+        "Họ của mình là gì, tên là gì?",
+        "Tran là họ, Linh là tên"
+      ],
+      [
+        "Chữ nào trong tên mình khó đọc?",
+        "H đọc /aʃ/, R đọc /ɛʁ/"
+      ],
+      [
+        "Nói xong thì thêm câu gì cho lịch sự?",
+        "Rất vui được gặp"
+      ]
+    ],
+    "f": [
+      [
+        "FICHE",
+        "Câu hỏi này giống hai ô đầu của tờ khai."
+      ],
+      [
+        "REL",
+        "Nói xong tên mình thì hỏi lại tên người kia."
+      ]
+    ],
+    "use": "REL",
+    "p": [
+      [
+        "Trả lời",
+        "Je m'appelle … .",
+        "Tôi tên là … .",
+        "Je m'appelle Linh Tran.",
+        "Tôi tên là Linh Tran."
+      ],
+      [
+        "Thêm: đánh vần",
+        "Ça s'écrit : … .",
+        "Viết là: … .",
+        "Ça s'écrit : L, I, N, H.",
+        "Viết là: L, I, N, H."
+      ],
+      [
+        "Hỏi lại",
+        "Et vous ?",
+        "Còn anh chị?",
+        "Et vous, comment vous appelez-vous ?",
+        "Còn anh chị, anh chị tên gì ạ?"
+      ]
+    ],
+    "topic": "Tên và chữ cái"
+  },
+  {
+    "id": "b2-1",
+    "ty": "ask",
+    "sec": 30,
+    "fr": "Vous êtes à l'accueil. Demandez le nom et le prénom d'une personne.",
+    "vi": "Bạn làm ở quầy tiếp tân. Hãy hỏi họ và tên một người.",
+    "k": [
+      [
+        "à l'accueil",
+        "chỗ làm việc, gặp người lạ, nên dùng vous"
+      ],
+      [
+        "le nom et le prénom",
+        "hai thứ, vậy cần hai câu hỏi"
+      ]
+    ],
+    "h": [
+      [
+        "Mở đầu bằng gì?",
+        "Bonjour"
+      ],
+      [
+        "Hỏi họ ra sao cho ngắn?",
+        "Votre nom, s'il vous plaît ?"
+      ],
+      [
+        "Nghe không rõ thì nói gì?",
+        "Comment ça s'écrit ?"
+      ]
+    ],
+    "f": [
+      [
+        "MOT",
+        "Có sẵn hai từ khoá, đổi mỗi từ thành một câu hỏi."
+      ],
+      [
+        "POLI",
+        "Đang tiếp khách nên cần đủ chào và cảm ơn."
+      ]
+    ],
+    "use": "POLI",
+    "p": [
+      [
+        "Bonjour",
+        "Bonjour, … .",
+        "Chào … ạ.",
+        "Bonjour, monsieur.",
+        "Chào ông ạ."
+      ],
+      [
+        "Hỏi họ",
+        "Votre …, s'il vous plaît ?",
+        "Cho tôi xin … ạ?",
+        "Votre nom, s'il vous plaît ?",
+        "Cho tôi xin họ của ông ạ?"
+      ],
+      [
+        "Hỏi tên",
+        "Et votre … ?",
+        "Còn …?",
+        "Et votre prénom ?",
+        "Còn tên gọi ạ?"
+      ],
+      [
+        "Kiểm tra lại",
+        "Comment ça … ?",
+        "Cái này … thế nào?",
+        "Comment ça s'écrit ?",
+        "Tên viết thế nào ạ?"
+      ],
+      [
+        "Cảm ơn",
+        "Merci, … .",
+        "Cảm ơn … .",
+        "Merci, monsieur.",
+        "Cảm ơn ông."
+      ]
+    ],
+    "topic": "Tên và chữ cái"
+  },
+  {
+    "id": "b3-0",
+    "ty": "me",
+    "sec": 30,
+    "fr": "Présentez-vous : nom, nationalité, ville, langues.",
+    "vi": "Hãy giới thiệu về mình: tên, quốc tịch, thành phố, ngôn ngữ.",
+    "k": [
+      [
+        "présentez-vous",
+        "nói về mình, chủ ngữ là je"
+      ],
+      [
+        "nationalité, ville, langues",
+        "ba mẩu tin, mỗi mẩu một câu"
+      ]
+    ],
+    "h": [
+      [
+        "Mình tên gì?",
+        "Linh"
+      ],
+      [
+        "Mình là người nước nào, viết kiểu nam hay nữ?",
+        "Vietnamien hoặc vietnamienne"
+      ],
+      [
+        "Mình đến từ đâu, giờ ở đâu?",
+        "Từ Hà Nội, giờ ở Paris"
+      ],
+      [
+        "Mình nói được tiếng gì?",
+        "Tiếng Việt và một ít tiếng Pháp"
+      ]
+    ],
+    "f": [
+      [
+        "FICHE",
+        "Đề liệt kê sẵn các ô của tờ khai, cứ đi lần lượt."
+      ],
+      [
+        "REL",
+        "Nói xong thì hỏi lại để thành trò chuyện."
+      ]
+    ],
+    "use": "FICHE",
+    "p": [
+      [
+        "Tên",
+        "Je m'appelle … .",
+        "Mình tên là … .",
+        "Je m'appelle Linh.",
+        "Mình tên là Linh."
+      ],
+      [
+        "Quốc tịch",
+        "Je suis … .",
+        "Mình là người … .",
+        "Je suis vietnamienne.",
+        "Mình là người Việt."
+      ],
+      [
+        "Từ đâu, ở đâu",
+        "Je viens de … et j'habite à … .",
+        "Mình đến từ … và ở … .",
+        "Je viens de Hanoï et j'habite à Paris.",
+        "Mình đến từ Hà Nội và ở Paris."
+      ],
+      [
+        "Ngôn ngữ",
+        "Je parle … et un peu … .",
+        "Mình nói … và một ít … .",
+        "Je parle vietnamien et un peu français.",
+        "Mình nói tiếng Việt và một ít tiếng Pháp."
+      ]
+    ],
+    "topic": "Quốc tịch và thành phố"
+  },
+  {
+    "id": "b3-1",
+    "ty": "me",
+    "sec": 30,
+    "fr": "Présentez un ami ou une amie.",
+    "vi": "Hãy giới thiệu một người bạn.",
+    "k": [
+      [
+        "présentez",
+        "giới thiệu, mở bằng voici hoặc c'est"
+      ],
+      [
+        "un ami ou une amie",
+        "nam thì il, nữ thì elle, tính từ đổi theo"
+      ]
+    ],
+    "h": [
+      [
+        "Bạn ấy tên gì?",
+        "Hugo"
+      ],
+      [
+        "Người nước nào, ở đâu?",
+        "Người Bỉ, ở Paris"
+      ],
+      [
+        "Bạn ấy nói tiếng gì?",
+        "Tiếng Pháp và tiếng Anh"
+      ]
+    ],
+    "f": [
+      [
+        "PRES",
+        "Đổi từ mình sang người khác thì dùng khung này."
+      ],
+      [
+        "FICHE",
+        "Vẫn các ô cũ, chỉ đổi je thành il hoặc elle."
+      ]
+    ],
+    "use": "PRES",
+    "p": [
+      [
+        "Chỉ người",
+        "Voici … .",
+        "Đây là … .",
+        "Voici Hugo.",
+        "Đây là Hugo."
+      ],
+      [
+        "Quốc tịch",
+        "Il est … . / Elle est … .",
+        "Bạn ấy là người … .",
+        "Il est belge.",
+        "Bạn ấy là người Bỉ."
+      ],
+      [
+        "Nơi ở",
+        "Il habite à … .",
+        "Bạn ấy ở … .",
+        "Il habite à Paris.",
+        "Bạn ấy ở Paris."
+      ],
+      [
+        "Ngôn ngữ",
+        "Il parle … et … .",
+        "Bạn ấy nói … và … .",
+        "Il parle français et anglais.",
+        "Bạn ấy nói tiếng Pháp và tiếng Anh."
+      ]
+    ],
+    "topic": "Quốc tịch và thành phố"
+  },
+  {
+    "id": "b4-0",
+    "ty": "me",
+    "sec": 30,
+    "fr": "Qu'est-ce que vous faites dans la vie ?",
+    "vi": "Bạn làm nghề gì?",
+    "k": [
+      [
+        "dans la vie",
+        "cả cụm nghĩa là hỏi nghề, không hỏi bạn đang làm gì lúc này"
+      ],
+      [
+        "vous faites",
+        "trả lời bằng je suis hoặc je travaille"
+      ]
+    ],
+    "h": [
+      [
+        "Nghề của mình gọi là gì?",
+        "Sinh viên"
+      ],
+      [
+        "Mình làm hoặc học ở đâu?",
+        "Ở một quán cà phê"
+      ],
+      [
+        "Ngày nào mình không làm?",
+        "Chủ nhật"
+      ]
+    ],
+    "f": [
+      [
+        "REL",
+        "Câu hỏi quen giữa hai người, đáp xong nên hỏi lại."
+      ],
+      [
+        "MAIS",
+        "Muốn dài hơn thì nói ngày làm và ngày nghỉ, nối bằng mais."
+      ]
+    ],
+    "use": "REL",
+    "p": [
+      [
+        "Trả lời",
+        "Je suis … .",
+        "Tôi là … .",
+        "Je suis étudiante.",
+        "Tôi là sinh viên."
+      ],
+      [
+        "Thêm: nơi làm",
+        "Je travaille dans … .",
+        "Tôi làm ở … .",
+        "Je travaille dans un café le samedi.",
+        "Thứ Bảy tôi làm ở quán cà phê."
+      ],
+      [
+        "Thêm: không làm gì",
+        "Je ne travaille pas … .",
+        "Tôi không làm việc … .",
+        "Je ne travaille pas le dimanche.",
+        "Chủ nhật tôi không đi làm."
+      ],
+      [
+        "Hỏi lại",
+        "Et vous, qu'est-ce que vous faites ?",
+        "Còn anh chị, anh chị làm gì?",
+        "Et vous, qu'est-ce que vous faites dans la vie ?",
+        "Còn anh chị, anh chị làm nghề gì?"
+      ]
+    ],
+    "topic": "Nghề nghiệp"
+  },
+  {
+    "id": "b4-1",
+    "ty": "ask",
+    "sec": 40,
+    "fr": "Posez trois questions : profession, ville, langues.",
+    "vi": "Hãy đặt ba câu hỏi: nghề nghiệp, thành phố, ngôn ngữ.",
+    "k": [
+      [
+        "posez trois questions",
+        "bạn là người hỏi, không trả lời"
+      ],
+      [
+        "profession, ville, langues",
+        "ba từ khoá, mỗi từ một câu hỏi"
+      ]
+    ],
+    "h": [
+      [
+        "Nghề thì hỏi bằng chữ gì?",
+        "Qu'est-ce que"
+      ],
+      [
+        "Thành phố thì hỏi gì?",
+        "Où, ở đâu"
+      ],
+      [
+        "Ngôn ngữ thì dùng động từ nào?",
+        "Parler"
+      ]
+    ],
+    "f": [
+      [
+        "MOT",
+        "Đề cho từ khoá, đúng dạng phần hai của bài nói DELF A1."
+      ],
+      [
+        "POLI",
+        "Hỏi người lạ thì mở bằng bonjour, khép bằng merci."
+      ]
+    ],
+    "use": "MOT",
+    "p": [
+      [
+        "Profession",
+        "Qu'est-ce que vous … ?",
+        "Anh chị … gì?",
+        "Qu'est-ce que vous faites dans la vie ?",
+        "Anh chị làm nghề gì?"
+      ],
+      [
+        "Ville",
+        "Vous habitez … ?",
+        "Anh chị ở …?",
+        "Vous habitez où ?",
+        "Anh chị ở đâu?"
+      ],
+      [
+        "Langues",
+        "Vous parlez … ?",
+        "Anh chị nói …?",
+        "Vous parlez anglais ?",
+        "Anh chị có nói tiếng Anh không?"
+      ],
+      [
+        "Đáp lại",
+        "Ah, d'accord ! Merci.",
+        "À, ra vậy! Cảm ơn.",
+        "Ah, d'accord ! Merci.",
+        "À, ra vậy! Cảm ơn."
+      ]
+    ],
+    "topic": "Nghề nghiệp"
+  },
+  {
+    "id": "b5-0",
+    "ty": "me",
+    "sec": 30,
+    "fr": "Quel âge avez-vous ? Quelle est votre adresse ?",
+    "vi": "Bạn bao nhiêu tuổi? Địa chỉ của bạn là gì?",
+    "k": [
+      [
+        "quel âge",
+        "trả lời bằng j'ai … ans"
+      ],
+      [
+        "votre adresse",
+        "trả lời bằng j'habite, rồi số nhà và tên phố"
+      ]
+    ],
+    "h": [
+      [
+        "Tuổi của mình đọc ra sao?",
+        "Vingt-deux"
+      ],
+      [
+        "Sinh nhật ngày nào?",
+        "Le cinq mai"
+      ],
+      [
+        "Số nhà và tên phố?",
+        "Số 12, phố Victor Hugo. Khi luyện, bạn bịa địa chỉ cũng được"
+      ]
+    ],
+    "f": [
+      [
+        "FICHE",
+        "Tuổi và địa chỉ là hai ô của tờ khai."
+      ],
+      [
+        "REL",
+        "Nếu người hỏi là bạn mới quen, nhớ hỏi lại."
+      ]
+    ],
+    "use": "FICHE",
+    "p": [
+      [
+        "Tuổi",
+        "J'ai … ans.",
+        "Mình … tuổi.",
+        "J'ai vingt-deux ans.",
+        "Mình hai mươi hai tuổi."
+      ],
+      [
+        "Sinh nhật",
+        "Mon anniversaire, c'est le … .",
+        "Sinh nhật mình là ngày … .",
+        "Mon anniversaire, c'est le cinq mai.",
+        "Sinh nhật mình là ngày mùng năm tháng Năm."
+      ],
+      [
+        "Địa chỉ",
+        "J'habite au …, rue … .",
+        "Mình ở số …, phố … .",
+        "J'habite au douze, rue Victor Hugo.",
+        "Mình ở số mười hai, phố Victor Hugo."
+      ],
+      [
+        "Thành phố",
+        "C'est à … .",
+        "Ở … .",
+        "C'est à Paris.",
+        "Ở Paris."
+      ]
+    ],
+    "topic": "Tuổi và số đếm"
+  },
+  {
+    "id": "b5-1",
+    "ty": "ask",
+    "sec": 40,
+    "fr": "Posez des questions : âge, anniversaire, adresse.",
+    "vi": "Hãy đặt câu hỏi: tuổi, sinh nhật, địa chỉ.",
+    "k": [
+      [
+        "posez des questions",
+        "bạn hỏi, ở đây là hỏi một người bạn mới nên dùng tu"
+      ],
+      [
+        "âge, anniversaire, adresse",
+        "ba từ khoá, ba câu hỏi khác nhau"
+      ]
+    ],
+    "h": [
+      [
+        "Tuổi hỏi bằng động từ gì?",
+        "Avoir: tu as"
+      ],
+      [
+        "Sinh nhật hỏi bằng từ gì?",
+        "Quand"
+      ],
+      [
+        "Địa chỉ có thể hỏi vòng thế nào?",
+        "Tu habites où ?"
+      ]
+    ],
+    "f": [
+      [
+        "MOT",
+        "Từng từ khoá thành từng câu hỏi."
+      ],
+      [
+        "APPEL",
+        "Bạn mới quen thì mở bằng salut, khép bằng à bientôt."
+      ]
+    ],
+    "use": "MOT",
+    "p": [
+      [
+        "Âge",
+        "Tu as … ?",
+        "Bạn … tuổi?",
+        "Tu as quel âge ?",
+        "Bạn bao nhiêu tuổi?"
+      ],
+      [
+        "Anniversaire",
+        "C'est quand, … ?",
+        "… là khi nào?",
+        "C'est quand, ton anniversaire ?",
+        "Sinh nhật bạn là khi nào?"
+      ],
+      [
+        "Adresse",
+        "Tu habites … ?",
+        "Bạn ở …?",
+        "Tu habites où ?",
+        "Bạn ở đâu?"
+      ],
+      [
+        "Đáp lại",
+        "Ah, c'est … !",
+        "À, … nhỉ!",
+        "Ah, c'est bientôt !",
+        "À, sắp tới rồi nhỉ!"
+      ]
+    ],
+    "topic": "Tuổi và số đếm"
+  },
+  {
+    "id": "b6-0",
+    "ty": "me",
+    "sec": 30,
+    "fr": "Qu'est-ce qu'il y a dans votre sac ?",
+    "vi": "Trong túi của bạn có gì?",
+    "k": [
+      [
+        "qu'est-ce qu'il y a",
+        "hỏi có gì, trả lời bằng il y a"
+      ],
+      [
+        "dans votre sac",
+        "mở túi thật ra nhìn, khỏi phải nghĩ"
+      ]
+    ],
+    "h": [
+      [
+        "Ba thứ mình luôn mang theo?",
+        "Điện thoại, chìa khoá, sách"
+      ],
+      [
+        "Mỗi thứ là un, une hay des?",
+        "Un téléphone, une clé, un livre"
+      ],
+      [
+        "Thứ nào tả thêm được một chữ?",
+        "Cuốn sách nhỏ"
+      ]
+    ],
+    "f": [
+      [
+        "LISTE",
+        "Đề hỏi “có gì” thì cứ đếm ba thứ là đủ."
+      ],
+      [
+        "MAIS",
+        "Muốn vui hơn: có thứ này nhưng không có thứ kia."
+      ]
+    ],
+    "use": "LISTE",
+    "p": [
+      [
+        "Mở",
+        "Dans mon sac, il y a … .",
+        "Trong túi mình có … .",
+        "Dans mon sac, il y a un téléphone.",
+        "Trong túi mình có một cái điện thoại."
+      ],
+      [
+        "Thứ hai",
+        "Il y a aussi … .",
+        "Cũng có … .",
+        "Il y a aussi une clé.",
+        "Cũng có một chiếc chìa khoá."
+      ],
+      [
+        "Thứ ba, tả thêm",
+        "Et il y a un petit … .",
+        "Và có một … nhỏ.",
+        "Et il y a un petit livre.",
+        "Và có một quyển sách nhỏ."
+      ],
+      [
+        "Hỏi lại",
+        "Et dans votre sac ?",
+        "Còn trong túi anh chị?",
+        "Et dans votre sac ?",
+        "Còn trong túi anh chị?"
+      ]
+    ],
+    "topic": "Đồ vật quanh mình"
+  },
+  {
+    "id": "b6-1",
+    "ty": "role",
+    "sec": 40,
+    "fr": "Vous cherchez votre parapluie dans un café. Parlez au serveur.",
+    "vi": "Bạn để quên ô ở quán cà phê. Hãy nói với người phục vụ.",
+    "k": [
+      [
+        "vous cherchez",
+        "động từ của đề, dùng luôn: je cherche"
+      ],
+      [
+        "votre parapluie",
+        "cần tả: to hay nhỏ, màu gì"
+      ],
+      [
+        "au serveur",
+        "người lạ, nên dùng vous"
+      ]
+    ],
+    "h": [
+      [
+        "Mở lời thế nào?",
+        "Bonjour, monsieur"
+      ],
+      [
+        "Cái ô trông ra sao?",
+        "To, màu đen"
+      ],
+      [
+        "Tìm được thì nói gì?",
+        "Đúng ô của mình, cảm ơn"
+      ]
+    ],
+    "f": [
+      [
+        "POLI",
+        "Nhờ người lạ giúp, phép lịch sự là phần chính."
+      ],
+      [
+        "LISTE",
+        "Nếu quên nhiều thứ thì kể từng món."
+      ]
+    ],
+    "use": "POLI",
+    "p": [
+      [
+        "Bonjour",
+        "Bonjour, … .",
+        "Chào … .",
+        "Bonjour, monsieur.",
+        "Chào anh."
+      ],
+      [
+        "Mình cần gì",
+        "Je cherche … .",
+        "Tôi tìm … .",
+        "Je cherche mon parapluie.",
+        "Tôi tìm cái ô của tôi."
+      ],
+      [
+        "Tả",
+        "C'est un … parapluie … .",
+        "Đó là một cái ô … .",
+        "C'est un grand parapluie noir.",
+        "Đó là một cái ô to màu đen."
+      ],
+      [
+        "Nhận ra",
+        "Oui, c'est mon … !",
+        "Vâng, đúng … của tôi!",
+        "Oui, c'est mon parapluie !",
+        "Vâng, đúng ô của tôi!"
+      ],
+      [
+        "Cảm ơn",
+        "Merci … . Au revoir !",
+        "Cảm ơn … . Tạm biệt!",
+        "Merci beaucoup. Au revoir !",
+        "Cảm ơn anh nhiều. Tạm biệt!"
+      ]
+    ],
+    "topic": "Đồ vật quanh mình"
+  },
+  {
+    "id": "b7-0",
+    "ty": "me",
+    "sec": 45,
+    "fr": "Parlez-moi de votre famille.",
+    "vi": "Hãy kể về gia đình bạn.",
+    "k": [
+      [
+        "parlez-moi de",
+        "kể về, nghĩa là cần nhiều hơn một câu"
+      ],
+      [
+        "votre famille",
+        "trả lời bằng ma famille, mes parents"
+      ]
+    ],
+    "h": [
+      [
+        "Nhà có mấy người?",
+        "Năm người"
+      ],
+      [
+        "Chọn hai người để kể, họ tên gì, mấy tuổi?",
+        "Em trai Nam, 15 tuổi"
+      ],
+      [
+        "Mỗi người làm gì hoặc ở đâu?",
+        "Bố mẹ ở Hà Nội"
+      ],
+      [
+        "Người thứ hai có gì để nói?",
+        "Chị My đã lập gia đình"
+      ]
+    ],
+    "f": [
+      [
+        "PRES",
+        "Đi từng người: đây là ai, tên gì, mấy tuổi."
+      ],
+      [
+        "LISTE",
+        "Không biết mở đầu thì đếm: có mấy người."
+      ]
+    ],
+    "use": "PRES",
+    "p": [
+      [
+        "Đếm trước",
+        "Nous sommes … dans ma famille.",
+        "Nhà mình có … người.",
+        "Nous sommes cinq dans ma famille.",
+        "Nhà mình có năm người."
+      ],
+      [
+        "Bố mẹ",
+        "Mes parents habitent … .",
+        "Bố mẹ mình sống ở … .",
+        "Mes parents habitent à Hanoï.",
+        "Bố mẹ mình sống ở Hà Nội."
+      ],
+      [
+        "Người thứ nhất",
+        "J'ai … . Il s'appelle … .",
+        "Mình có … . Em tên là … .",
+        "J'ai un petit frère. Il s'appelle Nam.",
+        "Mình có một em trai. Em tên là Nam."
+      ],
+      [
+        "Tuổi",
+        "Il a … ans.",
+        "Em … tuổi.",
+        "Il a quinze ans.",
+        "Em mười lăm tuổi."
+      ],
+      [
+        "Người thứ hai",
+        "J'ai aussi … .",
+        "Mình cũng có … .",
+        "J'ai aussi une grande sœur. Elle est mariée.",
+        "Mình cũng có một chị gái. Chị đã lập gia đình."
+      ]
+    ],
+    "topic": "Gia đình"
+  },
+  {
+    "id": "b7-1",
+    "ty": "ask",
+    "sec": 40,
+    "fr": "Posez des questions sur la famille de votre ami.",
+    "vi": "Hãy hỏi về gia đình của một người bạn.",
+    "k": [
+      [
+        "posez des questions",
+        "bạn hỏi, đừng kể về nhà mình"
+      ],
+      [
+        "votre ami",
+        "bạn bè nên dùng tu, ton, ta, tes"
+      ]
+    ],
+    "h": [
+      [
+        "Hỏi có anh chị em không bằng động từ gì?",
+        "Avoir"
+      ],
+      [
+        "Người ta trả lời có thì hỏi tiếp gì?",
+        "Tên và tuổi"
+      ],
+      [
+        "Hỏi nơi ở của bố mẹ thế nào?",
+        "Tes parents habitent où ?"
+      ]
+    ],
+    "f": [
+      [
+        "MOT",
+        "Từ khoá là frère, parents, âge, mỗi từ một câu hỏi."
+      ],
+      [
+        "REL",
+        "Nghe trả lời xong, thêm một câu về mình cho cân."
+      ]
+    ],
+    "use": "MOT",
+    "p": [
+      [
+        "Anh chị em",
+        "Tu as … ?",
+        "Bạn có … không?",
+        "Tu as des frères et sœurs ?",
+        "Bạn có anh chị em không?"
+      ],
+      [
+        "Tên",
+        "Il s'appelle … ?",
+        "Anh ấy tên …?",
+        "Il s'appelle comment ?",
+        "Anh ấy tên gì?"
+      ],
+      [
+        "Tuổi",
+        "Il a … ?",
+        "Anh ấy … tuổi?",
+        "Il a quel âge ?",
+        "Anh ấy bao nhiêu tuổi?"
+      ],
+      [
+        "Bố mẹ",
+        "Tes parents habitent … ?",
+        "Bố mẹ bạn sống …?",
+        "Tes parents habitent où ?",
+        "Bố mẹ bạn sống ở đâu?"
+      ]
+    ],
+    "topic": "Gia đình"
+  },
+  {
+    "id": "b8-0",
+    "ty": "me",
+    "sec": 45,
+    "fr": "Qu'est-ce que vous aimez ? Pourquoi ?",
+    "vi": "Bạn thích gì? Vì sao?",
+    "k": [
+      [
+        "qu'est-ce que vous aimez",
+        "hỏi sở thích, chọn một hai thứ, đừng kể cả danh sách"
+      ],
+      [
+        "pourquoi",
+        "bắt buộc có một lý do với parce que"
+      ]
+    ],
+    "h": [
+      [
+        "Thứ mình thích nhất lúc rảnh?",
+        "Nấu ăn"
+      ],
+      [
+        "Trong đó thích riêng cái gì?",
+        "Món Việt"
+      ],
+      [
+        "Một chữ tả vì sao?",
+        "Bon, ngon"
+      ],
+      [
+        "Có gì mình không thích không?",
+        "Thể thao"
+      ]
+    ],
+    "f": [
+      [
+        "GPR",
+        "Đề hỏi cả thích gì và vì sao, khung này có đủ hai phần."
+      ],
+      [
+        "MAIS",
+        "Hết ý thì lật sang thứ mình không thích."
+      ]
+    ],
+    "use": "GPR",
+    "p": [
+      [
+        "Thích chung",
+        "J'aime … .",
+        "Mình thích … .",
+        "J'aime la cuisine.",
+        "Mình thích nấu nướng."
+      ],
+      [
+        "Nhất là",
+        "J'aime surtout … .",
+        "Mình thích nhất là … .",
+        "J'aime surtout la cuisine vietnamienne.",
+        "Mình thích nhất là món Việt."
+      ],
+      [
+        "Vì sao",
+        "Parce que c'est … .",
+        "Vì nó … .",
+        "Parce que c'est bon.",
+        "Vì nó ngon."
+      ],
+      [
+        "Lật lại",
+        "Mais je n'aime pas … .",
+        "Nhưng mình không thích … .",
+        "Mais je n'aime pas beaucoup le sport.",
+        "Nhưng mình không thích thể thao lắm."
+      ],
+      [
+        "Hỏi lại",
+        "Et vous, qu'est-ce que vous aimez ?",
+        "Còn anh chị thích gì?",
+        "Et vous, qu'est-ce que vous aimez ?",
+        "Còn anh chị thích gì?"
+      ]
+    ],
+    "topic": "Sở thích"
+  },
+  {
+    "id": "b8-1",
+    "ty": "role",
+    "sec": 40,
+    "fr": "Invitez un ami au café samedi.",
+    "vi": "Hãy rủ một người bạn đi cà phê thứ Bảy.",
+    "k": [
+      [
+        "invitez",
+        "rủ, dùng on và lên giọng cuối câu"
+      ],
+      [
+        "un ami",
+        "thân mật: salut, tu"
+      ],
+      [
+        "samedi",
+        "nhắc lại ngày ở câu kết để chốt hẹn"
+      ]
+    ],
+    "h": [
+      [
+        "Mở chuyện thế nào?",
+        "Salut, ça va ?"
+      ],
+      [
+        "Hỏi bạn thích gì trước?",
+        "Tu aimes le café ?"
+      ],
+      [
+        "Rủ bằng câu nào?",
+        "On va au café samedi ?"
+      ],
+      [
+        "Chốt thế nào?",
+        "À samedi !"
+      ]
+    ],
+    "f": [
+      [
+        "APPEL",
+        "Chuyện giữa bạn bè, có mở và có khép."
+      ],
+      [
+        "REL",
+        "Bạn trả lời xong thì thêm một câu rồi hỏi tiếp."
+      ]
+    ],
+    "use": "APPEL",
+    "p": [
+      [
+        "Chào",
+        "Salut, … ! Ça va ?",
+        "Chào …! Khoẻ không?",
+        "Salut, Hugo ! Ça va ?",
+        "Chào Hugo! Khoẻ không?"
+      ],
+      [
+        "Dò ý",
+        "Tu aimes … ?",
+        "Bạn thích … không?",
+        "Tu aimes le thé ?",
+        "Bạn thích trà không?"
+      ],
+      [
+        "Rủ",
+        "On va … samedi ?",
+        "Thứ Bảy mình đi … nhé?",
+        "On va au café samedi ?",
+        "Thứ Bảy mình đi cà phê nhé?"
+      ],
+      [
+        "Chốt hẹn",
+        "Super ! À … !",
+        "Tuyệt! Hẹn …!",
+        "Super ! À samedi !",
+        "Tuyệt! Hẹn thứ Bảy!"
+      ]
+    ],
+    "topic": "Sở thích"
+  },
+  {
+    "id": "b9-0",
+    "ty": "me",
+    "sec": 45,
+    "fr": "Parlez-moi de votre appartement ou de votre maison.",
+    "vi": "Hãy kể về căn hộ hoặc ngôi nhà của bạn.",
+    "k": [
+      [
+        "votre appartement ou votre maison",
+        "chọn đúng một, nói về nơi bạn đang ở"
+      ],
+      [
+        "parlez-moi de",
+        "cần vài câu: ở đâu, có gì, thích gì"
+      ]
+    ],
+    "h": [
+      [
+        "Nhà to hay nhỏ, ở đâu?",
+        "Căn hộ nhỏ ở Hà Nội"
+      ],
+      [
+        "Có những phòng nào?",
+        "Hai phòng ngủ, một bếp"
+      ],
+      [
+        "Thích chỗ nào nhất?",
+        "Phòng ngủ vì sáng"
+      ]
+    ],
+    "f": [
+      [
+        "LISTE",
+        "Kể các phòng bằng il y a."
+      ],
+      [
+        "MAIS",
+        "Nói điều hay rồi điều chưa hay."
+      ]
+    ],
+    "use": "LISTE",
+    "p": [
+      [
+        "Ở đâu",
+        "J'habite dans … à … .",
+        "Mình ở … tại … .",
+        "J'habite dans un petit appartement à Hanoï.",
+        "Mình ở một căn hộ nhỏ tại Hà Nội."
+      ],
+      [
+        "Có gì",
+        "Il y a … et … .",
+        "Có … và … .",
+        "Il y a deux chambres et une cuisine.",
+        "Có hai phòng ngủ và một bếp."
+      ],
+      [
+        "Không có gì",
+        "Il n'y a pas de … .",
+        "Không có … .",
+        "Il n'y a pas de balcon.",
+        "Không có ban công."
+      ],
+      [
+        "Thích gì",
+        "J'aime … parce que … .",
+        "Mình thích … vì … .",
+        "J'aime ma chambre parce qu'elle est claire.",
+        "Mình thích phòng ngủ vì nó sáng."
+      ]
+    ],
+    "topic": "Nhà mình ở"
+  },
+  {
+    "id": "b9-1",
+    "ty": "role",
+    "sec": 45,
+    "fr": "Vous cherchez un appartement. Posez des questions au propriétaire.",
+    "vi": "Bạn tìm căn hộ. Hãy hỏi người chủ nhà.",
+    "k": [
+      [
+        "vous cherchez",
+        "mở bằng je cherche"
+      ],
+      [
+        "au propriétaire",
+        "chủ nhà, người lạ nên dùng vous"
+      ]
+    ],
+    "h": [
+      [
+        "Hỏi mấy phòng thế nào?",
+        "Il y a combien de pièces ?"
+      ],
+      [
+        "Hỏi vị trí?",
+        "Gần ga không?"
+      ],
+      [
+        "Hỏi tiền nhà?",
+        "Bao nhiêu một tháng"
+      ]
+    ],
+    "f": [
+      [
+        "POLI",
+        "Nói với người lạ nên cần chào và cảm ơn."
+      ],
+      [
+        "MOT",
+        "Mỗi điều muốn biết là một từ khoá: pièces, gare, prix."
+      ]
+    ],
+    "use": "POLI",
+    "p": [
+      [
+        "Bonjour",
+        "Bonjour, je cherche … .",
+        "Chào anh chị, tôi tìm … .",
+        "Bonjour, je cherche un appartement.",
+        "Chào anh chị, tôi tìm một căn hộ."
+      ],
+      [
+        "Số phòng",
+        "Il y a combien de … ?",
+        "Có mấy …?",
+        "Il y a combien de pièces ?",
+        "Có mấy phòng?"
+      ],
+      [
+        "Vị trí",
+        "C'est près de … ?",
+        "Có gần … không?",
+        "C'est près de la gare ?",
+        "Có gần nhà ga không?"
+      ],
+      [
+        "Giá",
+        "C'est combien … ?",
+        "Bao nhiêu một …?",
+        "C'est combien par mois ?",
+        "Bao nhiêu một tháng?"
+      ],
+      [
+        "Cảm ơn",
+        "Merci, … .",
+        "Cảm ơn, … .",
+        "Merci, au revoir.",
+        "Cảm ơn, tạm biệt."
+      ]
+    ],
+    "topic": "Nhà mình ở"
+  },
+  {
+    "id": "b10-0",
+    "ty": "me",
+    "sec": 45,
+    "fr": "Parlez de votre semaine. Quand est-ce que vous travaillez ?",
+    "vi": "Hãy kể về tuần của bạn. Bạn làm việc khi nào?",
+    "k": [
+      [
+        "votre semaine",
+        "kể theo ngày, dùng le lundi, le samedi"
+      ],
+      [
+        "quand",
+        "câu trả lời cần có ngày và giờ"
+      ]
+    ],
+    "h": [
+      [
+        "Ngày nào bận?",
+        "Thứ Hai đến thứ Sáu"
+      ],
+      [
+        "Từ mấy giờ đến mấy giờ?",
+        "9 giờ đến 17 giờ"
+      ],
+      [
+        "Ngày nào rảnh, làm gì?",
+        "Chủ nhật, đi xem phim"
+      ]
+    ],
+    "f": [
+      [
+        "MAIS",
+        "Ngày bận đặt cạnh ngày rảnh."
+      ],
+      [
+        "REL",
+        "Kể xong thì hỏi tuần của người kia."
+      ]
+    ],
+    "use": "MAIS",
+    "p": [
+      [
+        "Ngày bận",
+        "Je travaille du … au … .",
+        "Mình làm từ … đến … .",
+        "Je travaille du lundi au vendredi.",
+        "Mình làm từ thứ Hai đến thứ Sáu."
+      ],
+      [
+        "Giờ",
+        "Je commence à … et je finis à … .",
+        "Mình bắt đầu lúc … và xong lúc … .",
+        "Je commence à neuf heures et je finis à cinq heures.",
+        "Mình bắt đầu lúc chín giờ và xong lúc năm giờ."
+      ],
+      [
+        "Ngày rảnh",
+        "Mais le … , je suis libre.",
+        "Nhưng … mình rảnh.",
+        "Mais le dimanche, je suis libre.",
+        "Nhưng Chủ nhật mình rảnh."
+      ],
+      [
+        "Hỏi lại",
+        "Et vous, … ?",
+        "Còn anh chị, …?",
+        "Et vous, vous travaillez quand ?",
+        "Còn anh chị làm việc khi nào?"
+      ]
+    ],
+    "topic": "Giờ, ngày và tháng"
+  },
+  {
+    "id": "b10-1",
+    "ty": "role",
+    "sec": 40,
+    "fr": "Vous voulez voir un film. Demandez les horaires au cinéma.",
+    "vi": "Bạn muốn xem phim. Hãy hỏi giờ chiếu ở rạp.",
+    "k": [
+      [
+        "les horaires",
+        "giờ giấc, hỏi bằng à quelle heure"
+      ],
+      [
+        "au cinéma",
+        "nói với nhân viên, dùng vous và giữ lịch sự"
+      ]
+    ],
+    "h": [
+      [
+        "Phim nào?",
+        "Phim tối nay"
+      ],
+      [
+        "Hỏi giờ bắt đầu ra sao?",
+        "À quelle heure ?"
+      ],
+      [
+        "Hỏi giờ kết thúc?",
+        "Le film finit à quelle heure ?"
+      ]
+    ],
+    "f": [
+      [
+        "POLI",
+        "Hỏi nhân viên thì đủ chào, hỏi, cảm ơn."
+      ],
+      [
+        "MOT",
+        "Từ khoá là film, heure, prix."
+      ]
+    ],
+    "use": "POLI",
+    "p": [
+      [
+        "Bonjour",
+        "Bonjour, … .",
+        "Chào … .",
+        "Bonjour, madame.",
+        "Chào chị."
+      ],
+      [
+        "Giờ bắt đầu",
+        "Le film commence à … ?",
+        "Phim bắt đầu lúc …?",
+        "Le film commence à quelle heure ?",
+        "Phim bắt đầu lúc mấy giờ?"
+      ],
+      [
+        "Giờ hết",
+        "Et il finit à … ?",
+        "Và hết lúc …?",
+        "Et il finit à quelle heure ?",
+        "Và hết lúc mấy giờ?"
+      ],
+      [
+        "Mua vé",
+        "Un billet, … .",
+        "Một vé … .",
+        "Un billet, s'il vous plaît.",
+        "Cho tôi một vé ạ."
+      ],
+      [
+        "Cảm ơn",
+        "Merci, … !",
+        "Cảm ơn, …!",
+        "Merci, bonne soirée !",
+        "Cảm ơn, chúc buổi tối vui vẻ!"
+      ]
+    ],
+    "topic": "Giờ, ngày và tháng"
+  },
+  {
+    "id": "b11-0",
+    "ty": "me",
+    "sec": 45,
+    "fr": "Parlez-moi d'une journée habituelle.",
+    "vi": "Hãy kể về một ngày bình thường của bạn.",
+    "k": [
+      [
+        "une journée habituelle",
+        "ngày bình thường, dùng thì hiện tại"
+      ],
+      [
+        "parlez-moi",
+        "kể theo thứ tự, có giờ"
+      ]
+    ],
+    "h": [
+      [
+        "Dậy lúc mấy giờ?",
+        "6 giờ rưỡi"
+      ],
+      [
+        "Ba việc buổi sáng?",
+        "Tắm, ăn sáng, đi xe buýt"
+      ],
+      [
+        "Buổi tối làm gì?",
+        "Đọc sách rồi ngủ"
+      ]
+    ],
+    "f": [
+      [
+        "TEMPS",
+        "Kể một ngày thì đi theo giờ là dễ nhất."
+      ],
+      [
+        "REL",
+        "Kể xong thì hỏi người kia dậy lúc mấy giờ."
+      ]
+    ],
+    "use": "TEMPS",
+    "p": [
+      [
+        "D'abord",
+        "D'abord, je me lève à … .",
+        "Đầu tiên mình dậy lúc … .",
+        "D'abord, je me lève à six heures et demie.",
+        "Đầu tiên mình dậy lúc sáu giờ rưỡi."
+      ],
+      [
+        "Ensuite",
+        "Ensuite, je … et je … .",
+        "Sau đó mình … và … .",
+        "Ensuite, je prends une douche et je mange.",
+        "Sau đó mình tắm và ăn."
+      ],
+      [
+        "Buổi chiều",
+        "Je rentre à … .",
+        "Mình về nhà lúc … .",
+        "Je rentre à dix-huit heures.",
+        "Mình về nhà lúc 18 giờ."
+      ],
+      [
+        "Enfin",
+        "Enfin, je me couche à … .",
+        "Cuối cùng mình đi ngủ lúc … .",
+        "Enfin, je me couche à onze heures.",
+        "Cuối cùng mình đi ngủ lúc mười một giờ."
+      ]
+    ],
+    "topic": "Một ngày của tôi"
+  },
+  {
+    "id": "b11-1",
+    "ty": "ask",
+    "sec": 40,
+    "fr": "Posez des questions : matin, travail, soir.",
+    "vi": "Hãy đặt câu hỏi: buổi sáng, công việc, buổi tối.",
+    "k": [
+      [
+        "matin",
+        "hỏi giờ dậy hoặc bữa sáng"
+      ],
+      [
+        "travail",
+        "hỏi giờ bắt đầu hoặc cách đi làm"
+      ],
+      [
+        "soir",
+        "hỏi buổi tối làm gì"
+      ]
+    ],
+    "h": [
+      [
+        "Hỏi giờ bằng cụm nào?",
+        "À quelle heure"
+      ],
+      [
+        "Hỏi cách đi bằng chữ nào?",
+        "Comment"
+      ],
+      [
+        "Hỏi việc bằng cụm nào?",
+        "Qu'est-ce que"
+      ]
+    ],
+    "f": [
+      [
+        "MOT",
+        "Mỗi từ khoá đổi thành một câu hỏi."
+      ],
+      [
+        "REL",
+        "Nghe trả lời rồi thêm một câu về mình."
+      ]
+    ],
+    "use": "MOT",
+    "p": [
+      [
+        "Matin",
+        "Vous vous levez … ?",
+        "Anh chị dậy …?",
+        "Vous vous levez à quelle heure ?",
+        "Anh chị dậy lúc mấy giờ?"
+      ],
+      [
+        "Travail",
+        "Vous allez au travail … ?",
+        "Anh chị đi làm …?",
+        "Vous allez au travail comment ?",
+        "Anh chị đi làm bằng gì?"
+      ],
+      [
+        "Soir",
+        "Qu'est-ce que vous faites … ?",
+        "Anh chị làm gì …?",
+        "Qu'est-ce que vous faites le soir ?",
+        "Buổi tối anh chị làm gì?"
+      ],
+      [
+        "Đáp lại",
+        "Ah, d'accord ! Moi, … .",
+        "À, ra vậy! Tôi thì … .",
+        "Ah, d'accord ! Moi, je lis.",
+        "À, ra vậy! Tôi thì đọc sách."
+      ]
+    ],
+    "topic": "Một ngày của tôi"
+  },
+  {
+    "id": "b12-0",
+    "ty": "me",
+    "sec": 45,
+    "fr": "Qu'est-ce que vous mangez pendant la journée ?",
+    "vi": "Trong ngày bạn ăn những gì?",
+    "k": [
+      [
+        "qu'est-ce que vous mangez",
+        "trả lời bằng je mange với du, de la, des"
+      ],
+      [
+        "pendant la journée",
+        "đi theo ba bữa: matin, midi, soir"
+      ]
+    ],
+    "h": [
+      [
+        "Sáng ăn gì, uống gì?",
+        "Bánh mì, cà phê"
+      ],
+      [
+        "Trưa ăn gì?",
+        "Cơm với cá"
+      ],
+      [
+        "Có thứ gì không ăn?",
+        "Thịt"
+      ]
+    ],
+    "f": [
+      [
+        "TEMPS",
+        "Sáng, trưa, tối là có sẵn ba đoạn."
+      ],
+      [
+        "MAIS",
+        "Thêm thứ mình không ăn cho bài dài hơn."
+      ]
+    ],
+    "use": "TEMPS",
+    "p": [
+      [
+        "Le matin",
+        "Le matin, je mange … et je bois … .",
+        "Buổi sáng mình ăn … và uống … .",
+        "Le matin, je mange du pain et je bois du café.",
+        "Buổi sáng mình ăn bánh mì và uống cà phê."
+      ],
+      [
+        "À midi",
+        "À midi, je mange … avec … .",
+        "Buổi trưa mình ăn … với … .",
+        "À midi, je mange du riz avec du poisson.",
+        "Buổi trưa mình ăn cơm với cá."
+      ],
+      [
+        "Le soir",
+        "Le soir, je prends … .",
+        "Buổi tối mình ăn … .",
+        "Le soir, je prends une soupe.",
+        "Buổi tối mình ăn món nước."
+      ],
+      [
+        "Không ăn",
+        "Je ne mange pas de … .",
+        "Mình không ăn … .",
+        "Je ne mange pas de viande.",
+        "Mình không ăn thịt."
+      ]
+    ],
+    "topic": "Đồ ăn hằng ngày"
+  },
+  {
+    "id": "b12-1",
+    "ty": "ask",
+    "sec": 40,
+    "fr": "Un ami mange chez vous. Demandez ses goûts.",
+    "vi": "Một người bạn tới ăn ở nhà bạn. Hãy hỏi bạn ấy thích ăn gì.",
+    "k": [
+      [
+        "un ami",
+        "thân mật, dùng tu"
+      ],
+      [
+        "ses goûts",
+        "sở thích ăn uống: thích gì, không ăn gì"
+      ]
+    ],
+    "h": [
+      [
+        "Hỏi thích món gì?",
+        "Cá"
+      ],
+      [
+        "Hỏi không ăn được gì?",
+        "Thịt"
+      ],
+      [
+        "Hỏi uống gì?",
+        "Nước hay cà phê"
+      ]
+    ],
+    "f": [
+      [
+        "MOT",
+        "Từ khoá là poisson, viande, boire."
+      ],
+      [
+        "APPEL",
+        "Bạn bè nên mở và khép bằng câu thân mật."
+      ]
+    ],
+    "use": "MOT",
+    "p": [
+      [
+        "Thích",
+        "Tu aimes … ?",
+        "Bạn thích … không?",
+        "Tu aimes le poisson ?",
+        "Bạn thích cá không?"
+      ],
+      [
+        "Ăn được không",
+        "Tu manges … ?",
+        "Bạn ăn … không?",
+        "Tu manges de la viande ?",
+        "Bạn có ăn thịt không?"
+      ],
+      [
+        "Uống",
+        "Qu'est-ce que tu … ?",
+        "Bạn … gì?",
+        "Qu'est-ce que tu bois ?",
+        "Bạn uống gì?"
+      ],
+      [
+        "Đáp lại",
+        "Très bien, … !",
+        "Tốt quá, …!",
+        "Très bien, à ce soir !",
+        "Tốt quá, hẹn tối nay!"
+      ]
+    ],
+    "topic": "Đồ ăn hằng ngày"
+  },
+  {
+    "id": "b13-0",
+    "ty": "role",
+    "sec": 45,
+    "fr": "Vous êtes au marché. Achetez des fruits et des légumes.",
+    "vi": "Bạn đang ở chợ. Hãy mua trái cây và rau.",
+    "k": [
+      [
+        "achetez",
+        "bạn là khách, cần hỏi giá và nói số lượng"
+      ],
+      [
+        "des fruits et des légumes",
+        "chọn hai ba món là đủ"
+      ]
+    ],
+    "h": [
+      [
+        "Mua món gì, bao nhiêu?",
+        "Một ký cà chua"
+      ],
+      [
+        "Hỏi giá câu nào?",
+        "C'est combien ?"
+      ],
+      [
+        "Trả tiền bằng gì?",
+        "Thẻ"
+      ]
+    ],
+    "f": [
+      [
+        "POLI",
+        "Đóng vai khách hàng, phép lịch sự được chấm điểm riêng."
+      ],
+      [
+        "LISTE",
+        "Mua nhiều món thì kể lần lượt."
+      ]
+    ],
+    "use": "POLI",
+    "p": [
+      [
+        "Bonjour",
+        "Bonjour, je voudrais … .",
+        "Chào chị, cho tôi … .",
+        "Bonjour, je voudrais un kilo de tomates.",
+        "Chào chị, cho tôi một ký cà chua."
+      ],
+      [
+        "Thêm món",
+        "Et aussi … .",
+        "Và cả … nữa.",
+        "Et aussi trois pommes.",
+        "Và cả ba quả táo nữa."
+      ],
+      [
+        "Hỏi giá",
+        "C'est … ?",
+        "… tiền?",
+        "C'est combien ?",
+        "Bao nhiêu tiền?"
+      ],
+      [
+        "Trả tiền",
+        "Je paie … .",
+        "Tôi trả … .",
+        "Je paie par carte.",
+        "Tôi trả bằng thẻ."
+      ],
+      [
+        "Cảm ơn",
+        "Merci, … !",
+        "Cảm ơn, …!",
+        "Merci, bonne journée !",
+        "Cảm ơn, chúc một ngày tốt lành!"
+      ]
+    ],
+    "topic": "Đi chợ, mua quần áo"
+  },
+  {
+    "id": "b13-1",
+    "ty": "role",
+    "sec": 45,
+    "fr": "Vous achetez un vêtement. Demandez la taille, la couleur et le prix.",
+    "vi": "Bạn mua quần áo. Hãy hỏi cỡ, màu và giá.",
+    "k": [
+      [
+        "un vêtement",
+        "chọn một món: áo, quần, váy"
+      ],
+      [
+        "la taille, la couleur et le prix",
+        "ba điều cần hỏi, đừng sót điều nào"
+      ]
+    ],
+    "h": [
+      [
+        "Mua gì?",
+        "Một cái quần"
+      ],
+      [
+        "Màu gì?",
+        "Đen"
+      ],
+      [
+        "Cỡ bao nhiêu?",
+        "38"
+      ]
+    ],
+    "f": [
+      [
+        "POLI",
+        "Nói với người bán hàng."
+      ],
+      [
+        "MOT",
+        "Taille, couleur, prix là ba từ khoá."
+      ]
+    ],
+    "use": "MOT",
+    "p": [
+      [
+        "Mở lời",
+        "Bonjour, je cherche … .",
+        "Chào chị, tôi tìm … .",
+        "Bonjour, je cherche un pantalon.",
+        "Chào chị, tôi tìm một cái quần."
+      ],
+      [
+        "Couleur",
+        "Vous avez ce … en … ?",
+        "Chị có cái … này màu … không?",
+        "Vous avez ce pantalon en noir ?",
+        "Chị có cái quần này màu đen không?"
+      ],
+      [
+        "Taille",
+        "Vous avez … ?",
+        "Chị có … không?",
+        "Vous avez du trente-huit ?",
+        "Chị có cỡ 38 không?"
+      ],
+      [
+        "Prix",
+        "Il coûte … ?",
+        "Nó giá …?",
+        "Il coûte combien ?",
+        "Nó giá bao nhiêu?"
+      ],
+      [
+        "Quyết định",
+        "Je le prends, … !",
+        "Tôi lấy cái này, …!",
+        "Je le prends, merci !",
+        "Tôi lấy cái này, cảm ơn!"
+      ]
+    ],
+    "topic": "Đi chợ, mua quần áo"
+  },
+  {
+    "id": "b14-0",
+    "ty": "role",
+    "sec": 60,
+    "fr": "Vous êtes au restaurant. Commandez un repas et payez.",
+    "vi": "Bạn đang ở nhà hàng. Hãy gọi món và trả tiền.",
+    "k": [
+      [
+        "commandez",
+        "bạn là khách gọi món"
+      ],
+      [
+        "un repas",
+        "một món chính, một đồ uống là đủ"
+      ],
+      [
+        "payez",
+        "nhớ xin hoá đơn ở cuối"
+      ]
+    ],
+    "h": [
+      [
+        "Bàn mấy người?",
+        "Hai người"
+      ],
+      [
+        "Ăn gì, uống gì?",
+        "Cá, nước"
+      ],
+      [
+        "Muốn hỏi gì về món?",
+        "Có thịt không"
+      ]
+    ],
+    "f": [
+      [
+        "POLI",
+        "Đóng vai ở quán là tình huống quen của DELF A1."
+      ],
+      [
+        "LISTE",
+        "Gọi lần lượt món ăn rồi đồ uống."
+      ]
+    ],
+    "use": "POLI",
+    "p": [
+      [
+        "Bonjour",
+        "Bonjour, une table pour …, … .",
+        "Chào chị, cho một bàn … … .",
+        "Bonjour, une table pour deux, s'il vous plaît.",
+        "Chào chị, cho một bàn hai người ạ."
+      ],
+      [
+        "Gọi món",
+        "Je voudrais … .",
+        "Tôi muốn … .",
+        "Je voudrais le poisson avec du riz.",
+        "Tôi muốn món cá với cơm."
+      ],
+      [
+        "Đồ uống",
+        "Et comme boisson, … .",
+        "Còn đồ uống thì … .",
+        "Et comme boisson, une carafe d'eau.",
+        "Còn đồ uống thì một bình nước."
+      ],
+      [
+        "Hoá đơn",
+        "L'addition, … .",
+        "Hoá đơn … .",
+        "L'addition, s'il vous plaît.",
+        "Cho tôi xin hoá đơn ạ."
+      ],
+      [
+        "Cảm ơn",
+        "Merci, c'était … !",
+        "Cảm ơn, … !",
+        "Merci, c'était très bon !",
+        "Cảm ơn, ngon lắm ạ!"
+      ]
+    ],
+    "topic": "Quán cà phê, nhà hàng"
+  },
+  {
+    "id": "b14-1",
+    "ty": "me",
+    "sec": 45,
+    "fr": "Quel est votre restaurant préféré ? Pourquoi ?",
+    "vi": "Bạn thích nhà hàng nào nhất? Vì sao?",
+    "k": [
+      [
+        "votre restaurant préféré",
+        "một nơi thật, có tên"
+      ],
+      [
+        "pourquoi",
+        "cần một hai lý do"
+      ]
+    ],
+    "h": [
+      [
+        "Quán tên gì, ở đâu?",
+        "Quán nhỏ gần nhà"
+      ],
+      [
+        "Món nào ngon?",
+        "Món nước"
+      ],
+      [
+        "Vì sao thích?",
+        "Ngon và không đắt"
+      ]
+    ],
+    "f": [
+      [
+        "GPR",
+        "Có thứ mình thích và lý do."
+      ],
+      [
+        "LISTE",
+        "Kể ba điều hay của quán."
+      ]
+    ],
+    "use": "GPR",
+    "p": [
+      [
+        "Quán nào",
+        "Mon restaurant préféré, c'est … .",
+        "Quán mình thích nhất là … .",
+        "Mon restaurant préféré, c'est un petit restaurant à Hanoï.",
+        "Quán mình thích nhất là một quán nhỏ ở Hà Nội."
+      ],
+      [
+        "Nhất là",
+        "J'aime surtout … .",
+        "Mình thích nhất … .",
+        "J'aime surtout la soupe.",
+        "Mình thích nhất món nước."
+      ],
+      [
+        "Vì sao",
+        "Parce que c'est … et … .",
+        "Vì … và … .",
+        "Parce que c'est bon et pas cher.",
+        "Vì ngon và không đắt."
+      ],
+      [
+        "Hỏi lại",
+        "Et vous, … ?",
+        "Còn anh chị, …?",
+        "Et vous, vous aimez quel restaurant ?",
+        "Còn anh chị thích quán nào?"
+      ]
+    ],
+    "topic": "Quán cà phê, nhà hàng"
+  },
+  {
+    "id": "b15-0",
+    "ty": "role",
+    "sec": 45,
+    "fr": "Vous êtes dans la rue. Demandez votre chemin pour aller à la gare.",
+    "vi": "Bạn đang ở ngoài đường. Hãy hỏi đường ra ga.",
+    "k": [
+      [
+        "demandez votre chemin",
+        "hỏi đường, mở bằng excusez-moi"
+      ],
+      [
+        "pour aller à la gare",
+        "nơi cần tới, cứ nói thẳng tên nơi đó"
+      ]
+    ],
+    "h": [
+      [
+        "Mở lời với người lạ thế nào?",
+        "Excusez-moi, madame"
+      ],
+      [
+        "Muốn biết gì ngoài đường đi?",
+        "Xa không, đi bộ mấy phút"
+      ],
+      [
+        "Chưa hiểu thì nói gì?",
+        "Nhờ nhắc lại"
+      ]
+    ],
+    "f": [
+      [
+        "POLI",
+        "Người lạ ngoài đường, cần chào và cảm ơn."
+      ],
+      [
+        "MOT",
+        "Từ khoá là gare, loin, à pied."
+      ]
+    ],
+    "use": "POLI",
+    "p": [
+      [
+        "Mở lời",
+        "Excusez-moi, je cherche … .",
+        "Xin lỗi, tôi tìm … .",
+        "Excusez-moi, madame, je cherche la gare.",
+        "Xin lỗi chị, tôi tìm nhà ga."
+      ],
+      [
+        "Xa hay gần",
+        "C'est loin … ?",
+        "Có xa … không?",
+        "C'est loin d'ici ?",
+        "Có xa đây không?"
+      ],
+      [
+        "Nhắc lại",
+        "… , c'est ça ?",
+        "… , đúng không ạ?",
+        "Je tourne à gauche, c'est ça ?",
+        "Tôi rẽ trái, đúng không ạ?"
+      ],
+      [
+        "Cảm ơn",
+        "Merci beaucoup, … !",
+        "Cảm ơn nhiều, …!",
+        "Merci beaucoup, bonne journée !",
+        "Cảm ơn nhiều, chúc một ngày tốt lành!"
+      ]
+    ],
+    "topic": "Hỏi đường"
+  },
+  {
+    "id": "b15-1",
+    "ty": "me",
+    "sec": 45,
+    "fr": "Parlez de votre quartier. Expliquez comment aller de votre maison au marché.",
+    "vi": "Hãy kể về khu bạn ở. Chỉ đường từ nhà bạn tới chợ.",
+    "k": [
+      [
+        "votre quartier",
+        "nói gần nhà có gì"
+      ],
+      [
+        "de votre maison au marché",
+        "đi từ đâu tới đâu, theo đúng thứ tự"
+      ]
+    ],
+    "h": [
+      [
+        "Gần nhà có gì?",
+        "Tiệm bánh, hiệu thuốc"
+      ],
+      [
+        "Ra khỏi nhà đi hướng nào?",
+        "Đi thẳng"
+      ],
+      [
+        "Rẽ ở đâu, chợ cạnh cái gì?",
+        "Rẽ phải, cạnh ngân hàng"
+      ]
+    ],
+    "f": [
+      [
+        "TEMPS",
+        "Chỉ đường là kể theo thứ tự: đầu tiên, rồi, cuối cùng."
+      ],
+      [
+        "LISTE",
+        "Kể ba chỗ gần nhà trước khi chỉ đường."
+      ]
+    ],
+    "use": "TEMPS",
+    "p": [
+      [
+        "Khu mình ở",
+        "Dans mon quartier, il y a … .",
+        "Khu mình có … .",
+        "Dans mon quartier, il y a une boulangerie et une pharmacie.",
+        "Khu mình có một tiệm bánh mì và một hiệu thuốc."
+      ],
+      [
+        "Đầu tiên",
+        "D'abord, vous allez … .",
+        "Đầu tiên bạn đi … .",
+        "D'abord, vous allez tout droit.",
+        "Đầu tiên bạn đi thẳng."
+      ],
+      [
+        "Rồi",
+        "Ensuite, vous tournez … .",
+        "Rồi bạn rẽ … .",
+        "Ensuite, vous tournez à droite.",
+        "Rồi bạn rẽ phải."
+      ],
+      [
+        "Tới nơi",
+        "Le marché est à côté de … .",
+        "Chợ ở cạnh … .",
+        "Le marché est à côté de la banque.",
+        "Chợ ở cạnh ngân hàng."
+      ]
+    ],
+    "topic": "Hỏi đường"
+  },
+  {
+    "id": "b16-0",
+    "ty": "role",
+    "sec": 50,
+    "fr": "Vous êtes à la gare. Achetez un billet de train pour ce week-end.",
+    "vi": "Bạn ở ga. Hãy mua một vé tàu cho cuối tuần này.",
+    "k": [
+      [
+        "achetez un billet",
+        "dùng je voudrais"
+      ],
+      [
+        "pour ce week-end",
+        "cần nói ngày đi và ngày về"
+      ]
+    ],
+    "h": [
+      [
+        "Đi đâu, một chiều hay khứ hồi?",
+        "Nice, khứ hồi"
+      ],
+      [
+        "Đi ngày nào, về ngày nào?",
+        "Thứ Bảy, Chủ nhật"
+      ],
+      [
+        "Hỏi thêm gì?",
+        "Giờ, giá, ke tàu"
+      ]
+    ],
+    "f": [
+      [
+        "POLI",
+        "Mua vé ở quầy là một lượt đủ chào, cần gì, cảm ơn."
+      ],
+      [
+        "MOT",
+        "Các từ khoá: heure, prix, quai."
+      ]
+    ],
+    "use": "POLI",
+    "p": [
+      [
+        "Bonjour",
+        "Bonjour, je voudrais … pour … .",
+        "Chào anh chị, cho tôi … đi … .",
+        "Bonjour, je voudrais un aller-retour pour Nice.",
+        "Chào anh chị, cho tôi một vé khứ hồi đi Nice."
+      ],
+      [
+        "Ngày đi, ngày về",
+        "Je pars … et je reviens … .",
+        "Tôi đi … và về … .",
+        "Je pars samedi et je reviens dimanche.",
+        "Tôi đi thứ Bảy và về Chủ nhật."
+      ],
+      [
+        "Giờ",
+        "Il y a un train à … ?",
+        "Có chuyến nào lúc … không?",
+        "Il y a un train à neuf heures ?",
+        "Có chuyến nào lúc chín giờ không?"
+      ],
+      [
+        "Giá",
+        "C'est combien, … ?",
+        "Bao nhiêu, …?",
+        "C'est combien, s'il vous plaît ?",
+        "Bao nhiêu ạ?"
+      ],
+      [
+        "Cảm ơn",
+        "Merci, … .",
+        "Cảm ơn, … .",
+        "Merci, au revoir.",
+        "Cảm ơn, tạm biệt."
+      ]
+    ],
+    "topic": "Đi lại và du lịch"
+  },
+  {
+    "id": "b16-1",
+    "ty": "me",
+    "sec": 45,
+    "fr": "Parlez de vos prochaines vacances. Où, quand et avec qui ?",
+    "vi": "Hãy kể về kỳ nghỉ tới của bạn. Ở đâu, khi nào và với ai?",
+    "k": [
+      [
+        "prochaines vacances",
+        "kỳ nghỉ sắp tới"
+      ],
+      [
+        "où, quand et avec qui",
+        "ba câu hỏi, trả lời đủ ba"
+      ]
+    ],
+    "h": [
+      [
+        "Đi đâu?",
+        "Đà Nẵng"
+      ],
+      [
+        "Khi nào, bằng gì?",
+        "Tháng Bảy, máy bay"
+      ],
+      [
+        "Đi với ai, làm gì?",
+        "Với gia đình, tắm biển"
+      ]
+    ],
+    "f": [
+      [
+        "FICHE",
+        "Đề có sẵn ba ô: ở đâu, khi nào, với ai."
+      ],
+      [
+        "GPR",
+        "Thêm lý do vì sao thích nơi đó."
+      ]
+    ],
+    "use": "FICHE",
+    "p": [
+      [
+        "Khi nào",
+        "En … , je pars … .",
+        "Vào … mình đi … .",
+        "En juillet, je pars en vacances.",
+        "Tháng Bảy mình đi nghỉ."
+      ],
+      [
+        "Ở đâu, bằng gì",
+        "Je vais à … en … .",
+        "Mình đi … bằng … .",
+        "Je vais à Da Nang en avion.",
+        "Mình đi Đà Nẵng bằng máy bay."
+      ],
+      [
+        "Với ai",
+        "Je pars avec … .",
+        "Mình đi với … .",
+        "Je pars avec ma famille.",
+        "Mình đi với gia đình."
+      ],
+      [
+        "Vì sao",
+        "J'aime cette ville parce que … .",
+        "Mình thích thành phố này vì … .",
+        "J'aime cette ville parce que la mer est belle.",
+        "Mình thích thành phố này vì biển đẹp."
+      ]
+    ],
+    "topic": "Đi lại và du lịch"
+  },
+  {
+    "id": "b17-0",
+    "ty": "me",
+    "sec": 45,
+    "fr": "Qu'est-ce que vous faites pendant votre temps libre ?",
+    "vi": "Lúc rảnh bạn làm gì?",
+    "k": [
+      [
+        "temps libre",
+        "lúc rảnh, không phải thời tiết"
+      ],
+      [
+        "qu'est-ce que vous faites",
+        "trả lời bằng động từ: je joue, je fais, je lis"
+      ]
+    ],
+    "h": [
+      [
+        "Lúc rảnh hay làm gì nhất?",
+        "Bơi"
+      ],
+      [
+        "Bao lâu một lần, với ai?",
+        "Hai lần một tuần, với bạn"
+      ],
+      [
+        "Trời mưa thì sao?",
+        "Ở nhà đọc sách"
+      ]
+    ],
+    "f": [
+      [
+        "GPR",
+        "Một sở thích chính, rồi lý do."
+      ],
+      [
+        "MAIS",
+        "Trời đẹp một kiểu, trời mưa một kiểu."
+      ]
+    ],
+    "use": "GPR",
+    "p": [
+      [
+        "Sở thích",
+        "Pendant mon temps libre, j'aime … .",
+        "Lúc rảnh mình thích … .",
+        "Pendant mon temps libre, j'aime nager.",
+        "Lúc rảnh mình thích bơi."
+      ],
+      [
+        "Bao lâu một lần",
+        "Je … … fois par semaine.",
+        "Mình … … lần một tuần.",
+        "Je nage deux fois par semaine.",
+        "Mình bơi hai lần một tuần."
+      ],
+      [
+        "Vì sao",
+        "J'aime ça parce que c'est … .",
+        "Mình thích vì nó … .",
+        "J'aime ça parce que c'est bon pour la santé.",
+        "Mình thích vì nó tốt cho sức khoẻ."
+      ],
+      [
+        "Trời mưa",
+        "Quand il pleut, je … .",
+        "Khi trời mưa, mình … .",
+        "Quand il pleut, je lis.",
+        "Khi trời mưa, mình đọc sách."
+      ]
+    ],
+    "topic": "Thời tiết và lúc rảnh"
+  },
+  {
+    "id": "b17-1",
+    "ty": "ask",
+    "sec": 45,
+    "fr": "Posez des questions avec ces mots : sport, week-end, musique, été.",
+    "vi": "Hãy đặt câu hỏi với các từ này: thể thao, cuối tuần, âm nhạc, mùa hè.",
+    "k": [
+      [
+        "sport",
+        "hỏi bao lâu một lần"
+      ],
+      [
+        "été",
+        "hỏi đi đâu, làm gì vào mùa hè"
+      ]
+    ],
+    "h": [
+      [
+        "Với sport hỏi gì?",
+        "Có tập thể thao không"
+      ],
+      [
+        "Với week-end hỏi gì?",
+        "Cuối tuần làm gì"
+      ],
+      [
+        "Nghe xong đáp gì?",
+        "Moi aussi !"
+      ]
+    ],
+    "f": [
+      [
+        "MOT",
+        "Đúng dạng phần hai của DELF A1."
+      ],
+      [
+        "REL",
+        "Nghe trả lời xong, nói thêm một câu về mình."
+      ]
+    ],
+    "use": "MOT",
+    "p": [
+      [
+        "Sport",
+        "Vous faites … ?",
+        "Anh chị có tập … không?",
+        "Vous faites du sport ?",
+        "Anh chị có tập thể thao không?"
+      ],
+      [
+        "Week-end",
+        "Qu'est-ce que vous faites … ?",
+        "Anh chị làm gì …?",
+        "Qu'est-ce que vous faites le week-end ?",
+        "Cuối tuần anh chị làm gì?"
+      ],
+      [
+        "Musique",
+        "Quelle musique … ?",
+        "Nhạc gì …?",
+        "Quelle musique est-ce que vous aimez ?",
+        "Anh chị thích nhạc gì?"
+      ],
+      [
+        "Été",
+        "Où est-ce que vous allez … ?",
+        "Anh chị đi đâu …?",
+        "Où est-ce que vous allez en été ?",
+        "Mùa hè anh chị đi đâu?"
+      ],
+      [
+        "Đáp lại",
+        "Ah, … !",
+        "À, …!",
+        "Ah, moi aussi !",
+        "À, mình cũng vậy!"
+      ]
+    ],
+    "topic": "Thời tiết và lúc rảnh"
+  },
+  {
+    "id": "b18-0",
+    "ty": "role",
+    "sec": 50,
+    "fr": "Invitez un ami au restaurant. Il ne peut pas venir ce jour-là.",
+    "vi": "Hãy mời một người bạn đi ăn nhà hàng. Hôm đó bạn ấy không đi được.",
+    "k": [
+      [
+        "invitez un ami",
+        "bạn bè nên dùng tu"
+      ],
+      [
+        "il ne peut pas venir",
+        "cần chuẩn bị sẵn một ngày khác"
+      ]
+    ],
+    "h": [
+      [
+        "Mời khi nào, ở đâu?",
+        "Thứ Bảy, quán Ý"
+      ],
+      [
+        "Bạn từ chối thì đáp gì?",
+        "Không sao"
+      ],
+      [
+        "Đề nghị ngày nào khác?",
+        "Chủ nhật"
+      ]
+    ],
+    "f": [
+      [
+        "APPEL",
+        "Gọi bạn: chào, chuyện chính, hẹn gặp."
+      ],
+      [
+        "REL",
+        "Nghe từ chối thì đáp lại rồi mới đề nghị tiếp."
+      ]
+    ],
+    "use": "APPEL",
+    "p": [
+      [
+        "Chào",
+        "Salut … ! Ça va ?",
+        "Chào …! Khoẻ không?",
+        "Salut Hugo ! Ça va ?",
+        "Chào Hugo! Khoẻ không?"
+      ],
+      [
+        "Mời",
+        "Tu veux … samedi ?",
+        "Thứ Bảy bạn muốn … không?",
+        "Tu veux aller au restaurant samedi ?",
+        "Thứ Bảy bạn muốn đi nhà hàng không?"
+      ],
+      [
+        "Đáp lại",
+        "Ce n'est pas grave ! … ?",
+        "Không sao! …?",
+        "Ce n'est pas grave ! Tu es libre dimanche ?",
+        "Không sao! Chủ nhật bạn rảnh không?"
+      ],
+      [
+        "Hẹn",
+        "Super ! On se retrouve à … .",
+        "Tuyệt! Mình gặp nhau lúc … .",
+        "Super ! On se retrouve à dix-neuf heures.",
+        "Tuyệt! Mình gặp nhau lúc 19 giờ."
+      ],
+      [
+        "Kết",
+        "À … !",
+        "Hẹn …!",
+        "À dimanche !",
+        "Hẹn Chủ nhật!"
+      ]
+    ],
+    "topic": "Rủ rê và kế hoạch"
+  },
+  {
+    "id": "b18-1",
+    "ty": "me",
+    "sec": 45,
+    "fr": "Qu'est-ce que vous allez faire le week-end prochain ?",
+    "vi": "Cuối tuần tới bạn sẽ làm gì?",
+    "k": [
+      [
+        "vous allez faire",
+        "trả lời bằng je vais và một động từ"
+      ],
+      [
+        "le week-end prochain",
+        "cuối tuần tới, có thể chia thứ Bảy và Chủ nhật"
+      ]
+    ],
+    "h": [
+      [
+        "Thứ Bảy làm gì?",
+        "Đi chợ, nấu ăn"
+      ],
+      [
+        "Chủ nhật làm gì, với ai?",
+        "Thăm ông bà"
+      ],
+      [
+        "Có việc gì phải làm?",
+        "Làm bài tập"
+      ]
+    ],
+    "f": [
+      [
+        "TEMPS",
+        "Kể theo thứ tự thứ Bảy rồi Chủ nhật."
+      ],
+      [
+        "MAIS",
+        "Việc muốn làm đặt cạnh việc phải làm."
+      ]
+    ],
+    "use": "TEMPS",
+    "p": [
+      [
+        "Thứ Bảy",
+        "Samedi, je vais … .",
+        "Thứ Bảy mình sẽ … .",
+        "Samedi, je vais faire les courses.",
+        "Thứ Bảy mình sẽ đi mua đồ."
+      ],
+      [
+        "Sau đó",
+        "Ensuite, je vais … avec … .",
+        "Sau đó mình sẽ … với … .",
+        "Ensuite, je vais dîner avec des amis.",
+        "Sau đó mình sẽ ăn tối với bạn."
+      ],
+      [
+        "Chủ nhật",
+        "Dimanche, on va … .",
+        "Chủ nhật nhà mình sẽ … .",
+        "Dimanche, on va visiter un musée.",
+        "Chủ nhật nhà mình sẽ đi bảo tàng."
+      ],
+      [
+        "Phải làm",
+        "Mais je dois aussi … .",
+        "Nhưng mình cũng phải … .",
+        "Mais je dois aussi étudier.",
+        "Nhưng mình cũng phải học bài."
+      ]
+    ],
+    "topic": "Rủ rê và kế hoạch"
+  },
+  {
+    "id": "b19-0",
+    "ty": "role",
+    "sec": 50,
+    "fr": "Vous êtes malade. Téléphonez pour prendre rendez-vous.",
+    "vi": "Bạn bị ốm. Hãy gọi điện đặt lịch khám.",
+    "k": [
+      [
+        "vous êtes malade",
+        "cần nói đau ở đâu"
+      ],
+      [
+        "prendre rendez-vous",
+        "cần ngày và giờ"
+      ]
+    ],
+    "h": [
+      [
+        "Đau ở đâu?",
+        "Họng và đầu"
+      ],
+      [
+        "Rảnh lúc nào?",
+        "Chiều nay"
+      ],
+      [
+        "Giờ được đề nghị không hợp thì sao?",
+        "Hỏi giờ khác"
+      ]
+    ],
+    "f": [
+      [
+        "POLI",
+        "Nói với phòng khám qua điện thoại, cần lịch sự."
+      ],
+      [
+        "REL",
+        "Người kia hỏi thêm, trả lời ngắn rồi hỏi giờ."
+      ]
+    ],
+    "use": "POLI",
+    "p": [
+      [
+        "Bonjour",
+        "Bonjour, je voudrais … .",
+        "Chào anh chị, tôi muốn … .",
+        "Bonjour, madame, je voudrais un rendez-vous.",
+        "Chào chị, tôi muốn đặt lịch hẹn."
+      ],
+      [
+        "Bị sao",
+        "J'ai mal … .",
+        "Tôi đau … .",
+        "J'ai mal à la gorge et j'ai de la fièvre.",
+        "Tôi đau họng và bị sốt."
+      ],
+      [
+        "Lúc nào",
+        "Vous êtes libre … ?",
+        "Anh chị có trống … không?",
+        "Vous êtes libre cet après-midi ?",
+        "Chiều nay có trống không ạ?"
+      ],
+      [
+        "Đồng ý",
+        "… , c'est parfait.",
+        "… , tốt quá.",
+        "Seize heures, c'est parfait.",
+        "16 giờ, tốt quá."
+      ],
+      [
+        "Cảm ơn",
+        "Merci, … .",
+        "Cảm ơn, … .",
+        "Merci beaucoup, au revoir.",
+        "Cảm ơn nhiều, tạm biệt."
+      ]
+    ],
+    "topic": "Sức khoẻ và tả người"
+  },
+  {
+    "id": "b19-1",
+    "ty": "me",
+    "sec": 45,
+    "fr": "Décrivez votre meilleur ami ou votre meilleure amie.",
+    "vi": "Hãy tả người bạn thân nhất của bạn.",
+    "k": [
+      [
+        "décrivez",
+        "tả: dáng, tóc, tính"
+      ],
+      [
+        "meilleur ami ou meilleure amie",
+        "chọn một người, giữ il hoặc elle tới hết"
+      ]
+    ],
+    "h": [
+      [
+        "Tên gì, trông thế nào?",
+        "Lan, cao, tóc dài"
+      ],
+      [
+        "Tính ra sao?",
+        "Vui, tử tế"
+      ],
+      [
+        "Hai người hay làm gì?",
+        "Đi cà phê"
+      ]
+    ],
+    "f": [
+      [
+        "PRES",
+        "Giới thiệu người khác, chỉ thêm phần dáng và tính."
+      ],
+      [
+        "LISTE",
+        "Ba nét: dáng, tóc, tính."
+      ]
+    ],
+    "use": "PRES",
+    "p": [
+      [
+        "Tên",
+        "Ma meilleure amie s'appelle … .",
+        "Bạn thân của mình tên là … .",
+        "Ma meilleure amie s'appelle Lan.",
+        "Bạn thân của mình tên là Lan."
+      ],
+      [
+        "Dáng, tóc",
+        "Elle est … et elle a les cheveux … .",
+        "Bạn ấy … và tóc … .",
+        "Elle est grande et elle a les cheveux longs.",
+        "Bạn ấy cao và tóc dài."
+      ],
+      [
+        "Tính",
+        "Elle est … et … .",
+        "Bạn ấy … và … .",
+        "Elle est drôle et gentille.",
+        "Bạn ấy vui tính và tử tế."
+      ],
+      [
+        "Cùng nhau",
+        "Ensemble, on … .",
+        "Tụi mình cùng … .",
+        "Ensemble, on va souvent au café.",
+        "Tụi mình hay đi cà phê cùng nhau."
+      ]
+    ],
+    "topic": "Sức khoẻ và tả người"
+  },
+  {
+    "id": "b20-0",
+    "ty": "me",
+    "sec": 60,
+    "fr": "Présentez-vous : votre nom, votre ville, votre famille, votre travail, vos goûts.",
+    "vi": "Hãy giới thiệu bản thân: tên, thành phố, gia đình, công việc, sở thích.",
+    "k": [
+      [
+        "présentez-vous",
+        "phần mở đầu của bài thi nói, khoảng một phút"
+      ],
+      [
+        "vos goûts",
+        "thứ bạn thích và không thích"
+      ]
+    ],
+    "h": [
+      [
+        "Tên, ở đâu?",
+        "Mai, Huế"
+      ],
+      [
+        "Nhà có ai, làm nghề gì?",
+        "Bốn người, giáo viên"
+      ],
+      [
+        "Thích gì, vì sao?",
+        "Nấu ăn, vì vui"
+      ]
+    ],
+    "f": [
+      [
+        "FICHE",
+        "Đề cho sẵn năm ô, đi từng ô."
+      ],
+      [
+        "GPR",
+        "Dùng cho ô cuối: thích gì, vì sao."
+      ]
+    ],
+    "use": "FICHE",
+    "p": [
+      [
+        "Tên, thành phố",
+        "Je m'appelle … et j'habite à … .",
+        "Mình tên là … và mình ở … .",
+        "Je m'appelle My et j'habite à Hué.",
+        "Mình tên là My và mình ở Huế."
+      ],
+      [
+        "Gia đình",
+        "Dans ma famille, il y a … personnes.",
+        "Nhà mình có … người.",
+        "Dans ma famille, il y a quatre personnes.",
+        "Nhà mình có bốn người."
+      ],
+      [
+        "Công việc",
+        "Je suis … et je travaille … .",
+        "Mình là … và làm ở … .",
+        "Je suis professeure et je travaille dans une école.",
+        "Mình là giáo viên và làm ở một trường học."
+      ],
+      [
+        "Sở thích",
+        "J'aime … parce que … .",
+        "Mình thích … vì … .",
+        "J'aime cuisiner parce que c'est amusant.",
+        "Mình thích nấu ăn vì nó vui."
+      ],
+      [
+        "Không thích",
+        "Mais je n'aime pas … .",
+        "Nhưng mình không thích … .",
+        "Mais je n'aime pas le froid.",
+        "Nhưng mình không thích trời lạnh."
+      ]
+    ],
+    "topic": "Ôn tập và thi thử A1"
+  },
+  {
+    "id": "b20-1",
+    "ty": "role",
+    "sec": 60,
+    "fr": "Vous êtes dans un magasin. Vous voulez acheter un cadeau pour un ami.",
+    "vi": "Bạn ở cửa hàng. Bạn muốn mua một món quà cho bạn mình.",
+    "k": [
+      [
+        "un cadeau pour un ami",
+        "nói người đó thích gì để được gợi ý"
+      ],
+      [
+        "vous voulez acheter",
+        "cần hỏi giá, hỏi màu, rồi trả tiền"
+      ]
+    ],
+    "h": [
+      [
+        "Bạn mình thích gì?",
+        "Đọc sách, cà phê"
+      ],
+      [
+        "Hỏi gì về món đồ?",
+        "Giá, màu"
+      ],
+      [
+        "Chọn rồi thì nói gì?",
+        "Je prends …"
+      ]
+    ],
+    "f": [
+      [
+        "POLI",
+        "Giao tiếp ở cửa hàng, phần ba của DELF A1."
+      ],
+      [
+        "MOT",
+        "Từ khoá: prix, couleur, cadeau."
+      ]
+    ],
+    "use": "POLI",
+    "p": [
+      [
+        "Bonjour",
+        "Bonjour, je cherche … .",
+        "Chào anh chị, tôi tìm … .",
+        "Bonjour, je cherche un cadeau pour un ami.",
+        "Chào anh chị, tôi tìm một món quà cho bạn."
+      ],
+      [
+        "Sở thích của bạn",
+        "Il aime … .",
+        "Anh ấy thích … .",
+        "Il aime le café et les livres.",
+        "Anh ấy thích cà phê và sách."
+      ],
+      [
+        "Hỏi giá",
+        "… , ça coûte combien ?",
+        "… giá bao nhiêu?",
+        "Cette tasse, ça coûte combien ?",
+        "Cái tách này giá bao nhiêu?"
+      ],
+      [
+        "Chọn",
+        "Je prends … .",
+        "Tôi lấy … .",
+        "Je prends la tasse bleue.",
+        "Tôi lấy cái tách xanh."
+      ],
+      [
+        "Cảm ơn",
+        "Merci, … !",
+        "Cảm ơn, …!",
+        "Merci, bonne journée !",
+        "Cảm ơn, chúc một ngày tốt lành!"
+      ]
+    ],
+    "topic": "Ôn tập và thi thử A1"
+  }
+];

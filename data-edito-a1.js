@@ -22,10 +22,10 @@ const EDITO_UNITS = [
     days: [
       ['Bảng chữ cái & nguyên âm é, è, o, u, ou (Web Phát âm)', 'Sách p.12–13: C’est en français, Salut ça va ?'],
       ['Nguyên âm eu, œu, e ngắn & chữ cuối câm (Web)', 'Sách p.14: L’alphabet & chữ viết tắt (SNCF, RATP, BD, SMS)'],
-      ['Web Bài 1 Bonjour ! (chào hỏi, tu/vous)', 'Sách p.15: Je m’appelle… (nghe & nhại hội thoại gốc)'],
+      ['Flashcard SRS Unité 0 + luyện chào hỏi tu/vous', 'Sách p.15: Je m’appelle… (nghe & nhại hội thoại gốc)'],
       ['3 âm mũi an, on, in (Web Phát âm ngày 7–8)', 'Sách p.16–17: Partez ! (số 0–20, các ngày trong tuần)'],
       ['Phụ âm r, g, ch, j, p & nối âm (Web ngày 9–12)', 'Sách p.18: Dans la classe (câu mệnh lệnh trong lớp)'],
-      ['Web Bài 2 Je m’appelle Linh + 2 đề nói đầu tiên', 'Ôn bảng chữ cái & tự giới thiệu tên, đánh vần trong 30 giây'],
+      ['Luyện nói tự giới thiệu + đánh vần tên trong 30 giây', 'Ôn bảng chữ cái & tự giới thiệu tên, đánh vần trong 30 giây'],
     ],
     v: [
       { w: 'Bonjour', pos: 'Lời chào', vi: 'xin chào (ban ngày, lịch sự)', use: 'Dùng từ sáng tới chiều với cả người lạ lẫn người quen. Vào cửa hàng ở Pháp luôn nói Bonjour trước.', col: 'Bonjour madame · Bonjour à tous', ex: ['Bonjour à tous !', 'Chào tất cả mọi người!'] },
@@ -85,7 +85,7 @@ const EDITO_UNITS = [
       { k: 'xep', q: 'Xếp thành câu: Anh/chị nhắc lại được không ạ?', s: "Vous pouvez répéter, s'il vous plaît ?", o: ["s'il vous plaît ?", 'Vous', 'pouvez', 'répéter,'] },
     ],
     ess: ['Chào hỏi & tạm biệt đúng ngữ cảnh (tu / vous)', 'Đánh vần bảng chữ cái A–Z & chữ viết tắt', 'Giới thiệu tên (s’appeler) & câu mệnh lệnh trong lớp'],
-    web: [['12 ngày Phát âm (MP3)', './#phat-am'], ['Bài 1: Bonjour !', './#b1-nghe'], ['Bài 2: Tên & chữ cái', './#b2-nghe']],
+    web: [['12 ngày Phát âm (MP3)', './#phat-am'], ['Flashcard SRS & le/la', './#the-tu'], ['Chia động từ A1', './#chia-dong-tu']],
   },
   {
     n: 2,
@@ -106,7 +106,7 @@ const EDITO_UNITS = [
       ['Sách p.21–22: Grammaire 1 (être, giống đực/cái, le/la/les)', 'Giao tiếp: nghe và nhại hội thoại giới thiệu bản thân'],
       ['Sách p.27: Grammaire 2 (avoir, ne… pas, giới từ tên nước)', 'Sách p.24: Phonétique (nhịp câu đơn & trọng âm cuối cụm)'],
       ['Sách p.22–24, 28: Đọc hiểu hồ sơ & thẻ thành viên', 'Sách p.25: Civilisation (La Francophonie) & video'],
-      ['Web Bài 3 (quốc tịch) + Bài 5 (tuổi, số đếm)', 'Cahier Unité 1 + dò đáp án Corrigés'],
+      ['Flashcard SRS Unité 1 + Chia động từ être/avoir', 'Cahier Unité 1 + dò đáp án Corrigés'],
       ['Sách p.29–31: Atelier giới thiệu bản thân + 2 đề nói Web', 'Sách p.32: L’essentiel — tự kiểm tra & ôn chỗ sai'],
     ],
     v: [
@@ -171,7 +171,7 @@ const EDITO_UNITS = [
       { k: 'xep', q: 'Xếp thành câu phủ định: Mình không nói tiếng Trung.', s: 'Je ne parle pas chinois.', o: ['pas', 'Je', 'chinois.', 'ne', 'parle'] },
     ],
     ess: ['Chia thuộc lòng être & avoir', 'Giới từ tên nước & thành phố (à, en, au, aux)', 'Phủ định ne… pas & số đếm 0–100'],
-    web: [['Bài 3: Quốc tịch', './#b3-nghe'], ['Bài 5: Tuổi & số đếm', './#b5-nghe'], ['Nghe số 0–100', './#luyen-so']],
+    web: [['Chia động từ être/avoir', './#chia-dong-tu'], ['Nghe hiểu DELF A1', './#luyen-nghe'], ['Nghe số 0–100', './#luyen-so']],
   },
   {
     n: 3,
@@ -192,7 +192,7 @@ const EDITO_UNITS = [
       ['Sách p.36: Grammaire 1 (un/une/des vs le/la/les, động từ -er)', 'Giao tiếp: nghe và nhại hội thoại hỏi đường & đi métro'],
       ['Sách p.41–42: Grammaire 2 (aller, prendre, descendre, quel)', 'Phonétique: ngữ điệu câu hỏi (lên giọng) vs câu kể (xuống giọng)'],
       ['Sách p.36–38, 42: Đọc bản đồ thành phố & thông báo giao thông', 'Sách p.39: Civilisation (giao thông công cộng Pháp) & video'],
-      ['Web Bài 4 (nghề) + Bài 6 (đồ vật) + Bài 15 (chỉ đường)', 'Cahier Unité 2 + dò đáp án Corrigés'],
+      ['Flashcard SRS Unité 2 + Nghe hiểu CO bài 2', 'Cahier Unité 2 + dò đáp án Corrigés'],
       ['Sách p.44–45: Atelier chỉ đường + 2 đề nói Web', 'Sách p.46: L’essentiel — tự kiểm tra & ôn chỗ sai'],
     ],
     v: [
@@ -247,7 +247,7 @@ const EDITO_UNITS = [
       { k: 'xep', q: 'Xếp thành câu: Đi thẳng rồi rẽ trái.', s: 'Allez tout droit, puis tournez à gauche.', o: ['puis', 'Allez', 'à gauche.', 'tout droit,', 'tournez'] },
     ],
     ess: ['Chỉ đường cơ bản & phương tiện (en bus / à pied)', 'Chia động từ -er, aller, prendre, descendre', 'Phân biệt un/une/des vs le/la/les và quel/quelle'],
-    web: [['Bài 4: Nghề nghiệp', './#b4-nghe'], ['Bài 6: Đồ vật', './#b6-nghe'], ['Bài 15: Chỉ đường', './#b15-nghe']],
+    web: [['Chia động từ nhóm -er', './#chia-dong-tu'], ['Nghe hiểu DELF A1', './#luyen-nghe'], ['Đọc hiểu 20 bài', './#doc-hieu']],
   },
   {
     n: 4,
@@ -268,7 +268,7 @@ const EDITO_UNITS = [
       ['Sách p.49–50: Grammaire 1 (du, de la, de l’, des; số lượng)', 'Giao tiếp: nghe và nhại hội thoại mua đồ & gọi món'],
       ['Sách p.55: Grammaire 2 (đại từ en; faire, boire, manger, payer)', 'Sách p.52: Phonétique (e cuối câm vs é cuối đọc ra)'],
       ['Sách p.50–52, 56: Đọc thực đơn & giờ mở cửa cửa hàng', 'Sách p.53: Civilisation (bữa ăn & chợ truyền thống Pháp)'],
-      ['Web Bài 8 (parce que) + Bài 12 (đồ ăn) + Bài 14 (quán ăn)', 'Cahier Unité 3 + dò đáp án Corrigés'],
+      ['Flashcard SRS Unité 3 (đồ ăn) + Nghe hiểu CO bài 3', 'Cahier Unité 3 + dò đáp án Corrigés'],
       ['Sách p.58–59: Atelier đóng vai ở quán + 2 đề nói Web', 'Sách p.60: L’essentiel — tự kiểm tra & ôn chỗ sai'],
     ],
     v: [
@@ -321,7 +321,7 @@ const EDITO_UNITS = [
       { k: 'xep', q: 'Xếp thành câu: Cho tôi xin hoá đơn ạ.', s: "L'addition, s'il vous plaît.", o: ["s'il vous plaît.", "L'addition,"] },
     ],
     ess: ['Mạo từ bộ phận du / de la / de l’ / des → pas de', 'Đại từ en thay cho số lượng', 'Động từ manger (nous mangeons), boire, faire, acheter, payer'],
-    web: [['Bài 8: Sở thích', './#b8-nghe'], ['Bài 12: Đồ ăn', './#b12-nghe'], ['Bài 14: Gọi món', './#b14-nghe']],
+    web: [['Flashcard giống le/la', './#the-tu'], ['Nghe gọi món (CO)', './#luyen-nghe'], ['Luyện nói gọi món', './#luyen-noi']],
   },
   {
     n: 5,
@@ -342,7 +342,7 @@ const EDITO_UNITS = [
       ['Sách p.63–64: Grammaire 1 (ce/cet/cette/ces, vị trí & hợp giống tính từ)', 'Giao tiếp: nghe và nhại hội thoại chọn đồ theo thời tiết'],
       ['Sách p.69: Grammaire 2 (futur proche, passé récent, venir)', 'Sách p.66: Phonétique (lược âm & nối âm [z], [n])'],
       ['Sách p.64–66, 70: Đọc quảng cáo giảm giá & dự báo thời tiết', 'Sách p.67: Civilisation (mùa giảm giá Les soldes tại Pháp)'],
-      ['Web Bài 13 (mua sắm, số 70–99) + Bài 17 (thời tiết)', 'Cahier Unité 4 + dò đáp án Corrigés'],
+      ['Flashcard SRS Unité 4 + Nghe số 70–99 + Chia động từ', 'Cahier Unité 4 + dò đáp án Corrigés'],
       ['Sách p.72–73: Atelier mua sắm + 2 đề nói Web', 'Sách p.74: L’essentiel — tự kiểm tra & ôn chỗ sai'],
     ],
     v: [
@@ -394,7 +394,7 @@ const EDITO_UNITS = [
       { k: 'xep', q: 'Xếp thành câu: Hôm nay trời lạnh và có gió.', s: "Il fait froid et il y a du vent.", o: ['du vent.', 'Il fait', 'et', 'froid', 'il y a'] },
     ],
     ess: ['Quần áo, màu sắc, chất liệu (en laine/coton) & thời tiết', 'Chỉ định ce/cet/cette/ces & hợp giống tính từ', 'Tương lai gần (aller + V) & Quá khứ gần (venir de + V)'],
-    web: [['Bài 13: Mua sắm', './#b13-nghe'], ['Bài 17: Thời tiết', './#b17-nghe'], ['Nghe số 70–99', './#luyen-so']],
+    web: [['Flashcard mua sắm', './#the-tu'], ['Nghe số 70–99', './#luyen-so'], ['Chia Futur proche', './#chia-dong-tu']],
   },
   {
     n: 6,
@@ -415,7 +415,7 @@ const EDITO_UNITS = [
       ['Sách p.77–78: Grammaire 1 (động từ phản thân, tần suất)', 'Giao tiếp: nghe và nhại hội thoại gọi điện & chia việc nhà'],
       ['Sách p.83–84: Grammaire 2 (mệnh lệnh, pouvoir, vouloir)', 'Sách p.80: Phonétique (phân biệt [i]/[y] và [y]/[u])'],
       ['Sách p.80, 84: Đọc lịch trình & bài phỏng vấn chia việc nhà', 'Sách p.81: Civilisation (nhịp sống & cuối tuần của người Pháp)'],
-      ['Web Bài 10 (giờ) + Bài 11 (thói quen) + Bài 18 (rủ rê)', 'Cahier Unité 5 + dò đáp án Corrigés'],
+      ['Flashcard SRS Unité 5 + Chia động từ phản thân', 'Cahier Unité 5 + dò đáp án Corrigés'],
       ['Sách p.86–87: Atelier kể 1 ngày + gọi điện rủ bạn', 'Sách p.88: L’essentiel — tự kiểm tra & ôn chỗ sai'],
     ],
     v: [
@@ -468,7 +468,7 @@ const EDITO_UNITS = [
       { k: 'xep', q: 'Xếp thành câu: Hôm nay mình bị trễ giờ.', s: "Je suis en retard aujourd'hui.", o: ["aujourd'hui.", 'en retard', 'Je', 'suis'] },
     ],
     ess: ['Cách nói giờ (et quart, et demie, moins le quart)', 'Động từ phản thân & trạng từ tần suất (ne… jamais)', 'Câu mệnh lệnh & pouvoir / vouloir'],
-    web: [['Bài 10: Giờ & ngày', './#b10-nghe'], ['Bài 11: Một ngày của tôi', './#b11-nghe'], ['Bài 18: Rủ rê', './#b18-nghe']],
+    web: [['Chia động từ phản thân', './#chia-dong-tu'], ['Nghe hiểu DELF A1', './#luyen-nghe'], ['Đọc hiểu A1', './#doc-hieu']],
   },
   {
     n: 7,
@@ -489,7 +489,7 @@ const EDITO_UNITS = [
       ['Sách p.91–92: Grammaire 1 (tính từ sở hữu, C’est / Il est)', 'Giao tiếp: nghe và nhại hội thoại chúc mừng & tả người'],
       ['Sách p.97: Grammaire 2 (Passé composé với avoir)', 'Sách p.94: Phonétique (3 nguyên âm mũi /ɑ̃, ɔ̃, ɛ̃/)'],
       ['Sách p.92–94, 98: Đọc thiệp báo hỷ (faire-part) & bài báo gia đình', 'Sách p.95: Civilisation (gia đình Pháp & thiệp faire-part)'],
-      ['Web Bài 7 (gia đình) + Bài 19 (tả người)', 'Cahier Unité 6 + dò đáp án Corrigés'],
+      ['Flashcard SRS Unité 6 + Chia Passé composé với avoir', 'Cahier Unité 6 + dò đáp án Corrigés'],
       ['Sách p.100–101: Atelier kể chuyện gia đình + 2 đề nói Web', 'Sách p.102: L’essentiel — tự kiểm tra & ôn chỗ sai'],
     ],
     v: [
@@ -541,7 +541,7 @@ const EDITO_UNITS = [
       { k: 'xep', q: 'Xếp thành câu: Chúng tôi đã nhận được thiệp.', s: 'Nous avons reçu le faire-part.', o: ['le faire-part.', 'avons', 'Nous', 'reçu'] },
     ],
     ess: ['Tính từ sở hữu (đặc biệt mon amie)', 'Passé composé với avoir (nhóm -er & reçu, pris, fait, pu)', 'Phân biệt C’est + danh từ vs Il/Elle est + tính từ/nghề'],
-    web: [['Bài 7: Gia đình', './#b7-nghe'], ['Bài 19: Tả người', './#b19-nghe'], ['Phát âm 3 âm mũi', './#p8-am']],
+    web: [['Chia Passé composé', './#chia-dong-tu'], ['Flashcard gia đình', './#the-tu'], ['Phát âm 3 âm mũi', './#p8-am']],
   },
   {
     n: 8,
@@ -562,7 +562,7 @@ const EDITO_UNITS = [
       ['Sách p.105–106: Grammaire 1 (il y a / pas de, giới từ, COD)', 'Giao tiếp: nghe và nhại hội thoại tả nhà & báo sự cố'],
       ['Sách p.111–112: Grammaire 2 (đại từ y, Il faut / Il est interdit de)', 'Sách p.108: Phonétique (phân biệt [f]/[v] và [b]/[v])'],
       ['Sách p.106–108, 112: Đọc tin cho thuê nhà & nội quy chung cư', 'Sách p.109: Civilisation (nhà ở & ở ghép colocation tại Pháp)'],
-      ['Web Bài 9 (nhà cửa, il y a, giới từ vị trí)', 'Cahier Unité 7 + dò đáp án Corrigés'],
+      ['Flashcard SRS Unité 7 (nhà cửa) + Đọc hiểu thuê nhà', 'Cahier Unité 7 + dò đáp án Corrigés'],
       ['Sách p.114–115: Atelier tả căn hộ mơ ước + 2 đề nói Web', 'Sách p.116: L’essentiel — tự kiểm tra & ôn chỗ sai'],
     ],
     v: [
@@ -607,7 +607,7 @@ const EDITO_UNITS = [
       { k: 'xep', q: 'Xếp thành câu: Mình vừa mới chuyển nhà!', s: 'Je viens de déménager !', o: ['déménager !', 'de', 'Je', 'viens'] },
     ],
     ess: ['Từ vựng căn hộ, diện tích, đồ đạc & giới từ vị trí', 'Đại từ COD (le, la, l’, les) & đại từ nơi chốn y', 'Nội quy: Il faut + V / Il est interdit de + V'],
-    web: [['Bài 9: Nhà mình ở', './#b9-nghe'], ['Đọc hiểu thuê nhà', './#b9-cau']],
+    web: [['Flashcard nhà cửa', './#the-tu'], ['Đọc hiểu thuê nhà', './#doc-hieu'], ['Ngữ pháp A1', './#ngu-phap']],
   },
   {
     n: 9,
@@ -628,7 +628,7 @@ const EDITO_UNITS = [
       ['Sách p.119–120: Grammaire 1 (so sánh tính từ, choisir, partir)', 'Giao tiếp: nghe và nhại hội thoại đặt vé & chọn giờ tàu'],
       ['Sách p.125: Grammaire 2 (Passé composé với être; c’était, il y avait)', 'Sách p.122: Phonétique (ngữ điệu cảm thán & nối âm)'],
       ['Sách p.120–122, 126: Đọc bưu thiếp & bài sân bay Roissy-CDG', 'Sách p.123: Civilisation (kỳ nghỉ hè tại Pháp)'],
-      ['Web Bài 16 (đi lại & du lịch) + Luyện viết bưu thiếp', 'Cahier Unité 8 + dò đáp án Corrigés'],
+      ['Chia Passé composé với être + Luyện viết bưu thiếp', 'Cahier Unité 8 + dò đáp án Corrigés'],
       ['Sách p.128–129: Atelier đặt vé + viết bưu thiếp 40–50 từ', 'Sách p.130: L’essentiel — tự kiểm tra & ôn chỗ sai'],
     ],
     v: [
@@ -681,7 +681,7 @@ const EDITO_UNITS = [
       { k: 'xep', q: 'Xếp thành câu: Tàu hoả rẻ hơn máy bay.', s: "Le train est moins cher que l'avion.", o: ["que l'avion.", 'moins cher', 'Le train', 'est'] },
     ],
     ess: ['Đặt vé SNCF & từ vựng du lịch', 'So sánh tính từ (plus/moins/aussi… que; mieux/pire)', 'Passé composé với être (hợp giống số) & c’était / il y avait'],
-    web: [['Bài 16: Đi lại & du lịch', './#b16-nghe'], ['Luyện viết bưu thiếp', './#luyen-viet']],
+    web: [['Chia Passé composé (être)', './#chia-dong-tu'], ['Luyện viết bưu thiếp', './#luyen-viet'], ['Nghe hiểu DELF A1', './#luyen-nghe']],
   },
   {
     n: 10,
@@ -702,7 +702,7 @@ const EDITO_UNITS = [
       ['Sách p.134–135: Grammaire 1 (Passé composé phản thân, avoir mal à)', 'Giao tiếp: nghe và nhại hội thoại kể sự cố & khám bệnh'],
       ['Sách p.139–140: Grammaire 2 (devoir, il faut, lui / leur, lời khuyên)', 'Sách p.136: Phonétique (phân biệt [ʃ] chat vs [ʒ] jeu)'],
       ['Sách p.136, 140: Đọc đơn thuốc, phiếu hẹn & lời khuyên sức khoẻ', 'Sách p.137: Civilisation (y tế & cuộc sống thường nhật Pháp)'],
-      ['Web Bài 19 (sức khoẻ) + Bài 18 (ôn devoir)', 'Cahier Unité 9 + dò đáp án Corrigés'],
+      ['Flashcard SRS Unité 9 (sức khoẻ) + Luyện viết email', 'Cahier Unité 9 + dò đáp án Corrigés'],
       ['Sách p.142–143: Atelier đặt lịch khám + kể một ngày xui xẻo', 'Sách p.144: L’essentiel — tự kiểm tra & ôn chỗ sai'],
     ],
     v: [
@@ -755,7 +755,7 @@ const EDITO_UNITS = [
       { k: 'xep', q: 'Xếp thành câu: Tối qua cô ấy đã đi ngủ sớm.', s: "Elle s'est couchée tôt.", o: ['tôt.', "s'est", 'Elle', 'couchée'] },
     ],
     ess: ['Avoir mal au / à la / à l’ / aux & kể sự cố', 'Passé composé động từ phản thân (chia với être)', 'Đại từ gián tiếp lui / leur & devoir / il faut'],
-    web: [['Bài 19: Sức khoẻ', './#b19-nghe'], ['Viết email xin nghỉ ốm', './#luyen-viet']],
+    web: [['Flashcard sức khoẻ', './#the-tu'], ['Viết email xin nghỉ ốm', './#luyen-viet'], ['Chia động từ A1', './#chia-dong-tu']],
   },
   {
     n: 11,
@@ -980,7 +980,7 @@ const EDITO_UNITS = [
       ['Ôn L’essentiel Unité 5–8 (phản thân, passé composé)', 'Web: Ôn câu đố tổng hợp + Đọc hiểu ngắn'],
       ['Ôn L’essentiel Unité 9–12 (đại từ, so sánh, thời lượng)', 'Web: Tra nhanh 10 động từ cốt lõi A1'],
       ['Sách p.187–192: Làm đề thi thử DELF A1 (Nghe + Đọc + Viết)', 'Tự chấm điểm theo Corrigés & ghi chép lỗi sai'],
-      ['Web Bài 20 + Luyện viết DELF A1 (2 phần)', 'Web Luyện nói: thi thử 3 phần (Về mình + 6 thẻ + Đóng vai)'],
+      ['Ôn tổng hợp Flashcard SRS + Luyện viết DELF A1 (2 phần)', 'Web Luyện nói: thi thử 3 phần (Về mình + 6 thẻ + Đóng vai)'],
       ['Chữa kỹ toàn bộ lỗi sai trong tuần ôn tập', 'Tổng kết hành trình 14 tuần & lên kế hoạch A2!'],
     ],
     v: [
@@ -1018,6 +1018,6 @@ const EDITO_UNITS = [
       { k: 'xep', q: 'Xếp thành câu cứu nguy phòng thi:', s: "Vous pouvez répéter, s'il vous plaît ?", o: ["s'il vous plaît ?", 'répéter,', 'Vous', 'pouvez'] },
     ],
     ess: ['Ôn 12 bảng L’essentiel trong sách ÉDITO A1', 'Làm trọn đề thi thử trang 187–192', 'Luyện đủ 3 phần Nói & 2 phần Viết trên Kiến Học French'],
-    web: [['Bài 20: Ngày thi A1', './#b20-nghe'], ['Thi thử Nói & 6 thẻ', './#luyen-noi'], ['Luyện Viết DELF A1', './#luyen-viet']],
+    web: [['Nghe hiểu DELF A1 (CO)', './#luyen-nghe'], ['Luyện Nói & 24 thẻ', './#luyen-noi'], ['Luyện Viết DELF A1', './#luyen-viet']],
   },
 ];

@@ -753,9 +753,12 @@
       mountAudioBox(u.n, document.getElementById('ed-aud-mount'));
     } else if (curStep === 'vocab') {
       const it = u.v[fcIdx % u.v.length];
+      const extraVoc = (typeof VOCAB_A1 !== 'undefined' ? VOCAB_A1 : []).filter((x) => x.u === u.n && !x.core);
+      const totalUnitVoc = u.v.length + extraVoc.length;
+      const gTag = (g) => (g === 'm' ? '<span class="g-tag" style="background:var(--pale);color:var(--fill)">♂ đực (le/un)</span>' : g === 'f' ? '<span class="g-tag" style="background:#fde8e4;color:var(--act)">♀ cái (la/une)</span>' : g === 'pl' ? '<span class="g-tag">số nhiều</span>' : '');
       body.innerHTML = `
         <section class="card ed-fc-wrap">
-          <p class="kick">Lật thẻ nhanh · Thẻ ${(fcIdx % u.v.length) + 1} / ${u.v.length}</p>
+          <p class="kick">Lật thẻ nhanh · Thẻ ${(fcIdx % u.v.length) + 1} / ${u.v.length} (Tổng ${totalUnitVoc} từ trong bài)</p>
           <div class="fc" style="margin-top:8px">
             <span class="g-tag">${esc(it.pos)}</span>
             <span class="fr" lang="fr" style="font-size:24px">${esc(it.w)}</span>
@@ -765,6 +768,9 @@
           <div class="two" style="margin-top:12px">
             <button type="button" class="chip" id="ed-fc-flip" aria-pressed="${!fcFlip}">${fcFlip ? 'Úp thẻ' : 'Lật xem nghĩa'}</button>
             <button type="button" class="chip" id="ed-fc-next">Thẻ tiếp ›</button>
+          </div>
+          <div class="btn-row" style="margin-top:10px;justify-content:center">
+            <a class="chip" href="#the-tu">🃏 Luyện Flashcard SRS &amp; giống le/la (${totalUnitVoc} từ bài này) ›</a>
           </div>
         </section>
         ${u.v
@@ -779,7 +785,16 @@
               <div class="row" style="margin-top:6px"><div><span class="fr" lang="fr">${esc(v.ex[0])}</span><div class="vi vi-t">${esc(v.ex[1])}</div></div>${say(v.ex[0])}</div>
             </section>`,
           )
-          .join('')}`;
+          .join('')}
+        ${extraVoc.length ? `<section class="card">
+          <p class="kick">Mở rộng chuẩn A1 · +${extraVoc.length} từ cùng chủ đề ${esc(u.u)}</p>
+          <p class="vi" style="margin:4px 0 10px;font-size:13.5px">Bấm loa để nghe phát âm. Toàn bộ từ này đã được nạp sẵn vào <b>Flashcard SRS &amp; Luyện giống le/la</b>.</p>
+          ${extraVoc
+            .map(
+              (x) => `<div class="row"><div>${gTag(x.g)}<span class="fr" lang="fr">${esc(x.w)}</span> — <b>${esc(x.vi)}</b>${x.ex ? `<div class="vi vi-t" style="margin-top:2px"><span lang="fr">${esc(x.ex)}</span>${x.ev ? ` · ${esc(x.ev)}` : ''}</div>` : ''}</div>${say(cleanSpeak(x.w))}</div>`,
+            )
+            .join('')}
+        </section>` : ''}`;
       document.getElementById('ed-fc-flip').onclick = () => {
         fcFlip = !fcFlip;
         unit(appEl, n, api, true);
@@ -928,5 +943,23 @@
     }
   }
 
-  window.EDITO_VIEW = { index, unit };
+  function getStats() {
+    return {
+      done: doneCount('A1'),
+      total: unitsOf('A1').reduce((s, u) => s + unitTotal(u.n), 0),
+      next: nextSlot('A1'),
+      unitDone: unitDoneCount,
+      toggleDay: (uN, dayIdx, val) => {
+        done[`${uN}-${dayIdx}`] = val;
+        saveDone();
+      },
+      isDayDone: (uN, dayIdx) => !!done[`${uN}-${dayIdx}`],
+      reset: () => {
+        done = {};
+        saveDone();
+      },
+    };
+  }
+
+  window.EDITO_VIEW = { index, unit, getStats };
 })();
