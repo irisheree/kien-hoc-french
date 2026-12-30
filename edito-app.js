@@ -114,32 +114,29 @@
 
   function index(appEl) {
     const list = unitsOf(curLvl),
-      meta = LEVELS[curLvl],
       nDone = doneCount(curLvl),
       tong = list.reduce((s, u) => s + unitTotal(u.n), 0) || 1,
       pct = Math.round((nDone / tong) * 100),
-      nx = nextSlot(curLvl);
+      nx = nextSlot(curLvl),
+      avail = Object.keys(LEVELS).filter((lv) => unitsOf(lv).length);
     appEl.innerHTML = `
-      <div class="ed-lvl-bar" role="tablist" aria-label="Chọn trình độ ÉDITO">
-        ${Object.keys(LEVELS)
-          .filter((lv) => unitsOf(lv).length)
-          .map((lv) => {
-            const ul = unitsOf(lv),
-              ld = doneCount(lv),
-              lt = ul.reduce((s, u) => s + unitTotal(u.n), 0) || 1;
-            return `<button type="button" class="ed-lvl-btn${lv === curLvl ? ' on' : ''}" data-lvl="${lv}" role="tab" aria-selected="${lv === curLvl}"><b>ÉDITO ${lv}</b><small>${ul.length} bài · ${Math.round((ld / lt) * 100)}%</small></button>`;
-          })
-          .join('')}
+      <div class="ed-lvl-pick">
+        <label>
+          <span>Trình độ</span>
+          <select id="ed-lvl-sel" aria-label="Chọn trình độ ÉDITO">
+            ${avail
+              .map((lv) => {
+                const ul = unitsOf(lv),
+                  ld = doneCount(lv),
+                  lt = ul.reduce((s, u) => s + unitTotal(u.n), 0) || 1;
+                return `<option value="${lv}"${lv === curLvl ? ' selected' : ''}>ÉDITO ${lv} · ${ul.length} bài (${Math.round((ld / lt) * 100)}%)</option>`;
+              })
+              .join('')}
+          </select>
+        </label>
+        ${nx ? `<a class="go" href="#edito-${nx.u.n}${BAI[nx.u.n] ? `-${nx.i}` : ''}" style="margin:0;padding:9px 16px;font-size:14px">Học tiếp: ${esc(nx.u.u)} · ${BAI[nx.u.n] ? 'Chặng' : 'Ngày'} ${nx.i} ›</a>` : `<span class="ed-pill ok">✓ Xong ${curLvl}</span>`}
       </div>
-      <div class="ed-hero">
-        <p class="kick">${esc(meta.kick)}</p>
-        <h2>${esc(meta.title)}</h2>
-        <p>${esc(meta.desc)}</p>
-        <div class="btn-row">
-          ${nx ? `<a class="go" href="#edito-${nx.u.n}${BAI[nx.u.n] ? `-${nx.i}` : ''}" style="margin:0">Học tiếp: ${esc(nx.u.u)} · ${BAI[nx.u.n] ? 'Chặng' : 'Ngày'} ${nx.i}</a>` : `<span class="ed-pill ok">🎉 Đã học xong trọn bộ ÉDITO ${curLvl}!</span>`}
-        </div>
-      </div>
-      <div class="prog-bar">
+      <div class="prog-bar" style="margin-bottom:14px">
         <div class="prog-main">
           <div class="prog-top"><span>Tiến độ ÉDITO ${curLvl}: ${nDone} / ${tong} phần</span><small>${pct}%</small></div>
           <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
@@ -162,13 +159,16 @@
           </a>`;
         }).join('')}
       </div>`;
-    appEl.querySelectorAll('[data-lvl]').forEach((btn) => {
-      btn.onclick = () => {
-        curLvl = btn.dataset.lvl;
-        try { localStorage.setItem('phap-edito-lvl', curLvl); } catch {}
+    const sel = appEl.querySelector('#ed-lvl-sel');
+    if (sel) {
+      sel.onchange = () => {
+        curLvl = sel.value;
+        try {
+          localStorage.setItem('phap-edito-lvl', curLvl);
+        } catch {}
         index(appEl);
       };
-    });
+    }
   }
 
   /* ---------- Bài học theo chặng (dữ liệu trong data-edito-u*.js, khoá là số tuần) ---------- */

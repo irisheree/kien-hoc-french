@@ -3465,3 +3465,41 @@ body.focus main {
   background: var(--ink);
   color: var(--bg);
 }
+.ed-lvl-pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--card, var(--panel));
+  border: 1.5px solid var(--rule);
+}
+.ed-lvl-pick label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 210px;
+}
+.ed-lvl-pick select {
+  flex: 1;
+  min-width: 170px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--rule);
+  background: var(--bg);
+  color: var(--ink);
+  font: 700 15px/1.3 'Be Vietnam Pro', sans-serif;
+  cursor: pointer;
+}
+.ed-lvl-pick select:focus {
+  outline: 2px solid var(--lav);
+  outline-offset: 1px;
+}
+

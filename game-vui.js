@@ -243,15 +243,15 @@
     if (loc !== 'all' && !loaiCo.includes(loc)) loc = 'all';
     const listLoc = l.filter(([, b]) => loc === 'all' || loc in troCua(b));
     const mo = (listLoc.find(([, b]) => cuoiEntry && b === cuoiEntry[1]) || listLoc.find(([, b]) => soXong(b) < Object.keys(troCua(b)).length) || listLoc[0])?.[1];
-    app.innerHTML = `<div class="ttl"><h2>Game vui · Trình độ ${cap}</h2><p class="vi">Ôn từ vựng và kiến thức ÉDITO qua trò chơi ngắn — chọn trình độ hoặc lọc theo loại trò.</p></div>
-      ${caps.length > 1 ? `<div class="ed-lvl-bar" role="tablist" aria-label="Chọn trình độ Game vui">${caps
+    app.innerHTML = `<div class="ttl"><h2>Game vui · Trình độ ${cap}</h2><p class="vi">Ôn từ vựng và kiến thức ÉDITO qua trò chơi ngắn.</p></div>
+      ${caps.length > 1 ? `<div class="ed-lvl-pick"><label><span>Trình độ</span><select id="gv-lvl-sel" aria-label="Chọn trình độ Game vui">${caps
         .map((c) => {
           const lc = bai.filter(([n, b]) => capCua(n, b) === c),
             tt = lc.reduce((s, [, b]) => s + Object.keys(troCua(b)).length, 0),
             dx = lc.reduce((s, [, b]) => s + soXong(b), 0);
-          return `<button type="button" class="ed-lvl-btn${c === cap ? ' on' : ''}" data-cap="${c}" role="tab" aria-selected="${c === cap}"><b>${c}</b><small>${dx}/${tt} trò</small></button>`;
+          return `<option value="${c}"${c === cap ? ' selected' : ''}>ÉDITO ${c} · ${dx}/${tt} trò</option>`;
         })
-        .join('')}</div>` : ''}
+        .join('')}</select></label></div>` : ''}
       <div class="prog-bar" style="margin-bottom:12px">
         <div class="prog-main">
           <div class="prog-top"><span>Tiến độ Game vui ${cap}: ${daXong} / ${tongTro} trò</span><small>${pct}%</small></div>
@@ -281,10 +281,8 @@
             .join('')}</div></details>`;
         })
         .join('')}`;
-    app.querySelector('.ed-lvl-bar')?.addEventListener('click', (e) => {
-      const c = e.target.closest('[data-cap]')?.dataset.cap;
-      if (c) index(app, c, 'all');
-    });
+    const sel = app.querySelector('#gv-lvl-sel');
+    if (sel) sel.onchange = () => index(app, sel.value, 'all');
     app.querySelector('.gv-loc')?.addEventListener('click', (e) => {
       const f = e.target.closest('[data-loc]')?.dataset.loc;
       if (f) index(app, cap, f);

@@ -757,12 +757,17 @@
     const due = window.LUYEN_MOI?.getDueCount ? window.LUYEN_MOI.getDueCount() : 0;
     const mastered = window.LUYEN_MOI?.getMasteredCount ? window.LUYEN_MOI.getMasteredCount() : 0;
     const nx = st.next;
-    const lvlBar = `<div class="ed-lvl-bar" role="tablist" aria-label="Chọn trình độ học hôm nay" style="margin:12px 0">
-      ${LVL_ROADMAP.map(({ lv }) => {
-        const ls = ev?.getStats ? ev.getStats(lv) : { done: 0, total: 1, units: [] };
-        const lp = Math.round((ls.done / (ls.total || 1)) * 100);
-        return `<button type="button" class="ed-lvl-btn${lv === curLv ? ' on' : ''}" data-hlvl="${lv}" role="tab" aria-selected="${lv === curLv}"><b>${lv}</b><small>${lp}% · ${ls.units.length} bài</small></button>`;
-      }).join('')}
+    const lvlBar = `<div class="ed-lvl-pick" style="margin:12px 0">
+      <label>
+        <span>Trình độ</span>
+        <select id="home-lvl-sel" aria-label="Chọn trình độ học hôm nay">
+          ${LVL_ROADMAP.map(({ lv }) => {
+            const ls = ev?.getStats ? ev.getStats(lv) : { done: 0, total: 1, units: [] };
+            const lp = Math.round((ls.done / (ls.total || 1)) * 100);
+            return `<option value="${lv}"${lv === curLv ? ' selected' : ''}>ÉDITO ${lv} · ${ls.units.length} bài (${lp}%)</option>`;
+          }).join('')}
+        </select>
+      </label>
     </div>`;
 
     let todayBox = '';
@@ -819,12 +824,13 @@
         <a class="qtile" href="#game-vui"><span class="qi">🎮</span><b>Game vui A1–B2</b><span>Lật thẻ · Câu đố · Ô chữ</span></a>
       </div>`);
 
-    app.querySelectorAll('[data-hlvl]').forEach((btn) => {
-      btn.onclick = () => {
-        ev?.setLevel?.(btn.dataset.hlvl);
+    const sel = $('home-lvl-sel');
+    if (sel) {
+      sel.onchange = () => {
+        ev?.setLevel?.(sel.value);
         todayView();
       };
-    });
+    }
     const nextBtn = $('home-next-lvl');
     if (nextBtn) {
       nextBtn.onclick = () => {
