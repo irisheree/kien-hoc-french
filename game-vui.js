@@ -224,36 +224,70 @@
     const u = EDITO_UNITS.find((x) => x.n === +n);
     return `${u.u}: ${u.t}`;
   };
-  const capCua = (b) => b.cap || 'A1';
+  const capCua = (n, b) => EDITO_UNITS.find((x) => x.n === +n)?.lvl || b.cap || 'A1';
+  const CAP_ORD = ['A1', 'A2', 'B1', 'B2'];
 
-  /* mỗi Unité một dòng, bấm mới xổ game; có từ hai trình độ trở lên thì hiện nút chọn trình độ */
-  function index(app, chon) {
-    const bai = Object.entries(BAI),
-      caps = [...new Set(bai.map(([, b]) => capCua(b)))].sort(),
-      cuoi = bai.find(([, b]) => b.ma === luu._?.ma)?.[1],
-      cap = chon || (cuoi ? capCua(cuoi) : caps[0]),
-      l = bai.filter(([, b]) => capCua(b) === cap),
-      soXong = (b) => Object.keys(troCua(b)).filter((k) => luu[`${b.ma}-${k}`]?.xong).length;
-    /* mở sẵn bài vừa chơi, chưa chơi gì thì bài đầu còn game chưa xong */
-    const mo = (l.find(([, b]) => b === cuoi) || l.find(([, b]) => soXong(b) < Object.keys(troCua(b)).length) || l[0])[1];
-    app.innerHTML = `<div class="ttl"><h2>Game vui</h2><p class="vi">Chọn bài rồi chọn trò để ôn từ đã học.</p></div>
-      ${caps.length > 1 ? `<div class="chips gv-cap" role="group" aria-label="Trình độ">${caps.map((c) => `<button type="button" class="chip" data-cap="${c}" aria-pressed="${c === cap}">${c}</button>`).join('')}</div>` : ''}
-      ${l
+  /* Phân loại Game vui theo trình độ A1–B2 + bộ lọc loại trò chơi */
+  function index(app, chon, loc = 'all') {
+    const bai = Object.entries(BAI).sort((a, b) => +a[0] - +b[0]),
+      caps = [...new Set(bai.map(([n, b]) => capCua(n, b)))].sort((a, b) => CAP_ORD.indexOf(a) - CAP_ORD.indexOf(b)),
+      cuoiEntry = bai.find(([, b]) => b.ma === luu._?.ma),
+      savedLvl = localStorage.getItem('phap-edito-lvl'),
+      cap = chon || (cuoiEntry ? capCua(cuoiEntry[0], cuoiEntry[1]) : caps.includes(savedLvl) ? savedLvl : caps[0]),
+      l = bai.filter(([n, b]) => capCua(n, b) === cap),
+      soXong = (b) => Object.keys(troCua(b)).filter((k) => luu[`${b.ma}-${k}`]?.xong).length,
+      tongTro = l.reduce((s, [, b]) => s + Object.keys(troCua(b)).length, 0) || 1,
+      daXong = l.reduce((s, [, b]) => s + soXong(b), 0),
+      pct = Math.round((daXong / tongTro) * 100),
+      loaiCo = [...new Set(l.flatMap(([, b]) => Object.keys(troCua(b))))];
+    if (loc !== 'all' && !loaiCo.includes(loc)) loc = 'all';
+    const listLoc = l.filter(([, b]) => loc === 'all' || loc in troCua(b));
+    const mo = (listLoc.find(([, b]) => cuoiEntry && b === cuoiEntry[1]) || listLoc.find(([, b]) => soXong(b) < Object.keys(troCua(b)).length) || listLoc[0])?.[1];
+    app.innerHTML = `<div class="ttl"><h2>Game vui · Trình độ ${cap}</h2><p class="vi">Ôn từ vựng và kiến thức ÉDITO qua trò chơi ngắn — chọn trình độ hoặc lọc theo loại trò.</p></div>
+      ${caps.length > 1 ? `<div class="ed-lvl-bar" role="tablist" aria-label="Chọn trình độ Game vui">${caps
+        .map((c) => {
+          const lc = bai.filter(([n, b]) => capCua(n, b) === c),
+            tt = lc.reduce((s, [, b]) => s + Object.keys(troCua(b)).length, 0),
+            dx = lc.reduce((s, [, b]) => s + soXong(b), 0);
+          return `<button type="button" class="ed-lvl-btn${c === cap ? ' on' : ''}" data-cap="${c}" role="tab" aria-selected="${c === cap}"><b>${c}</b><small>${dx}/${tt} trò</small></button>`;
+        })
+        .join('')}</div>` : ''}
+      <div class="prog-bar" style="margin-bottom:12px">
+        <div class="prog-main">
+          <div class="prog-top"><span>Tiến độ Game vui ${cap}: ${daXong} / ${tongTro} trò</span><small>${pct}%</small></div>
+          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+        </div>
+      </div>
+      <div class="chips gv-loc" role="group" aria-label="Lọc theo loại trò" style="margin-bottom:14px">
+        <button type="button" class="chip" data-loc="all" aria-pressed="${loc === 'all'}">Tất cả (${tongTro})</button>
+        ${loaiCo
+          .map((k) => {
+            const [bt, t] = TRO[k],
+              cnt = l.filter(([, b]) => k in troCua(b)).length;
+            return `<button type="button" class="chip" data-loc="${k}" aria-pressed="${loc === k}">${bt} ${t} (${cnt})</button>`;
+          })
+          .join('')}
+      </div>
+      ${listLoc
         .map(([n, b]) => {
-          const tro = Object.entries(troCua(b)),
-            x = soXong(b);
-          return `<details class="gv-bai" name="gv-bai"${b === mo ? ' open' : ''}><summary><b lang="fr">${typo(ten(n))}</b><span class="ed-pill${x === tro.length ? ' ok' : ''}">${x === tro.length ? '✓ ' : ''}${x}/${tro.length} trò</span></summary><div class="gv-tro">${tro
+          const tro = Object.entries(troCua(b)).filter(([k]) => loc === 'all' || k === loc),
+            x = tro.filter(([k]) => luu[`${b.ma}-${k}`]?.xong).length;
+          return `<details class="gv-bai" name="gv-bai"${b === mo || loc !== 'all' ? ' open' : ''}><summary><b lang="fr">${typo(ten(n))}</b><span class="ed-pill${x === tro.length ? ' ok' : ''}">${x === tro.length ? '✓ ' : ''}${x}/${tro.length} trò</span></summary><div class="gv-tro">${tro
             .map(([k, d]) => {
               const [bt, t] = TRO[k],
                 r = luu[`${b.ma}-${k}`] || {};
-              return `<a href="#game-${b.ma}-${k}"${r.xong ? ' class="xong"' : ''}><span aria-hidden="true">${bt}</span><div><b>${t}</b><small>${r.xong ? '✓ ' + esc(r.kq || 'Đã xong') : r.o || r.thay ? 'Đang chơi dở' : k === 'ai' || d.src ? 'Trong sách' : 'Bổ sung'}</small></div></a>`;
+              return `<a href="#game-${b.ma}-${k}"${r.xong ? ' class="xong"' : ''}><span aria-hidden="true">${bt}</span><div><b>${t}</b><small>${r.xong ? '✓ ' + esc(r.kq || 'Đã xong') : r.o || r.thay ? 'Đang chơi dở' : k === 'ai' || d.src ? 'Trong sách' : 'Ôn tập'}</small></div></a>`;
             })
             .join('')}</div></details>`;
         })
         .join('')}`;
-    app.querySelector('.gv-cap')?.addEventListener('click', (e) => {
+    app.querySelector('.ed-lvl-bar')?.addEventListener('click', (e) => {
       const c = e.target.closest('[data-cap]')?.dataset.cap;
-      if (c) index(app, c);
+      if (c) index(app, c, 'all');
+    });
+    app.querySelector('.gv-loc')?.addEventListener('click', (e) => {
+      const f = e.target.closest('[data-loc]')?.dataset.loc;
+      if (f) index(app, cap, f);
     });
   }
 

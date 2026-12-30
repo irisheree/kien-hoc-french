@@ -62,7 +62,7 @@
   }
   async function mountAudioBox(n, el) {
     if (!el) return;
-    el.innerHTML = `<div class="btn-row" style="margin-top:0"><button type="button" class="chip" id="ed-add-aud">＋ Chọn file nghe CD (MP3)</button><a class="chip" href="${EDITO_DRIVE_URL}" target="_blank" rel="noopener">📁 Thư mục sách &amp; CD Drive ↗</a><input type="file" id="ed-aud-in" accept="audio/*,.mp3,.m4a,.wav" multiple hidden></div><p class="note" id="ed-aud-msg" style="margin:6px 0 0"></p><div id="ed-aud-rows" style="margin-top:8px"></div>`;
+    el.innerHTML = `<div class="btn-row" style="margin-top:0"><button type="button" class="chip" id="ed-add-aud">＋ Chọn file nghe CD (MP3)</button><input type="file" id="ed-aud-in" accept="audio/*,.mp3,.m4a,.wav" multiple hidden></div><p class="note" id="ed-aud-msg" style="margin:6px 0 0"></p><div id="ed-aud-rows" style="margin-top:8px"></div>`;
     const rows = document.getElementById('ed-aud-rows'),
       msg = document.getElementById('ed-aud-msg'),
       inp = document.getElementById('ed-aud-in');
@@ -76,7 +76,7 @@
           .sort((a, b) => a[0].name.localeCompare(b[0].name, undefined, { numeric: true }));
         rows.innerHTML = list.length
           ? ''
-          : '<p class="vi" style="margin:0;font-size:13.5px">Tải file Piste MP3 từ thư mục Drive rồi bấm “＋ Chọn file nghe CD” để nghe ngay trong bài học (lưu sẵn trong trình duyệt này).</p>';
+          : '<p class="vi" style="margin:0;font-size:13.5px">Nếu bạn có file MP3 riêng, bấm “＋ Chọn file nghe CD” để nghe ngay trong bài học (lưu sẵn trong trình duyệt này).</p>';
         list.forEach(([x, key]) => {
           const d = document.createElement('div');
           d.className = 'ed-audio-row';
@@ -137,7 +137,6 @@
         <p>${esc(meta.desc)}</p>
         <div class="btn-row">
           ${nx ? `<a class="go" href="#edito-${nx.u.n}${BAI[nx.u.n] ? `-${nx.i}` : ''}" style="margin:0">Học tiếp: ${esc(nx.u.u)} · ${BAI[nx.u.n] ? 'Chặng' : 'Ngày'} ${nx.i}</a>` : `<span class="ed-pill ok">🎉 Đã học xong trọn bộ ÉDITO ${curLvl}!</span>`}
-          <a class="chip" href="${EDITO_DRIVE_URL}" target="_blank" rel="noopener">📁 Sách PDF &amp; CD trên Drive ↗</a>
         </div>
       </div>
       <div class="prog-bar">
@@ -943,12 +942,28 @@
     }
   }
 
-  function getStats() {
+  function setLevel(lv) {
+    if (LEVELS[lv]) {
+      curLvl = lv;
+      try {
+        localStorage.setItem('phap-edito-lvl', curLvl);
+      } catch {}
+    }
+  }
+  function getStats(lvl) {
+    const lv = lvl && LEVELS[lvl] ? lvl : curLvl;
+    const ul = unitsOf(lv);
+    const nx = nextSlot(lv);
     return {
-      done: doneCount('A1'),
-      total: unitsOf('A1').reduce((s, u) => s + unitTotal(u.n), 0),
-      next: nextSlot('A1'),
+      lvl: lv,
+      meta: LEVELS[lv],
+      levels: LEVELS,
+      units: ul,
+      done: doneCount(lv),
+      total: ul.reduce((s, u) => s + unitTotal(u.n), 0),
+      next: nx ? { ...nx, isBai: !!BAI[nx.u.n], stage: BAI[nx.u.n]?.chang[nx.i - 1] || null } : null,
       unitDone: unitDoneCount,
+      unitTotal,
       toggleDay: (uN, dayIdx, val) => {
         done[`${uN}-${dayIdx}`] = val;
         saveDone();
@@ -961,5 +976,5 @@
     };
   }
 
-  window.EDITO_VIEW = { index, unit, getStats };
+  window.EDITO_VIEW = { index, unit, getStats, getLevel: () => curLvl, setLevel };
 })();

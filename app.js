@@ -742,54 +742,159 @@
       (w.say ? `<div class="fact"><b class="h">Ba câu mẫu</b>${w.say.map((x) => lineRow(...x)).join('')}</div>` : '')
     );
   }
+  const LVL_ROADMAP = [
+    { lv: 'A1', badge: 'Giai đoạn 1 · Khởi đầu', time: '14 tuần · ~60 giờ', goal: 'Phát âm chuẩn, chào hỏi, mua sắm, hỏi đường, thì Hiện tại & Passé composé cơ bản.' },
+    { lv: 'A2', badge: 'Giai đoạn 2 · Giao tiếp độc lập', time: '12 bài · ~70 giờ', goal: 'Kể chuyện quá khứ (Imparfait / Passé composé), Tương lai, Điều kiện hiện tại, đại từ COD/COI/y/en.' },
+    { lv: 'B1', badge: 'Giai đoạn 3 · Tự tin tranh luận', time: '12 bài · ~90 giờ', goal: 'Subjonctif, Plus-que-parfait, Câu gián tiếp quá khứ, Bị động, lập luận bảo vệ quan điểm DELF B1.' },
+    { lv: 'B2', badge: 'Giai đoạn 4 · Học thuật & Phản biện', time: '12 bài · ~100 giờ', goal: 'Nhượng bộ & giả thuyết phức hợp, danh từ hóa báo chí, văn phong trang trọng & nghị luận DELF B2.' },
+  ];
+
   function todayView() {
-    const st = window.EDITO_VIEW?.getStats ? window.EDITO_VIEW.getStats() : { done: 0, total: 84, next: null };
-    const pct = Math.round((st.done / st.total) * 100);
+    const ev = window.EDITO_VIEW;
+    const curLv = ev?.getLevel ? ev.getLevel() : 'A1';
+    const st = ev?.getStats ? ev.getStats(curLv) : { lvl: 'A1', done: 0, total: 1, next: null, units: [], levels: {} };
+    const pct = Math.round((st.done / (st.total || 1)) * 100);
     const due = window.LUYEN_MOI?.getDueCount ? window.LUYEN_MOI.getDueCount() : 0;
     const mastered = window.LUYEN_MOI?.getMasteredCount ? window.LUYEN_MOI.getMasteredCount() : 0;
     const nx = st.next;
-    const todayBox = nx
-      ? `<p class="kick">Trục chính ÉDITO A1 · Tuần ${nx.u.n} / 14 · Ngày ${nx.day} / 6</p>
-         <h2>${esc(nx.u.u)}: <span lang="fr">${typo(nx.u.t)}</span></h2>
-         <p style="margin-top:4px">${esc(nx.u.vi)} — ${esc(nx.u.goal[0] || '')}</p>
-         <ul class="do" style="margin:12px 0">
-           <li><span>• 30 phút đầu: ${esc(nx.u.days[nx.day - 1][0])}</span></li>
-           <li><span>• 30 phút sau: ${esc(nx.u.days[nx.day - 1][1])}</span></li>
-         </ul>
-         <div class="btn-row">
-           <a class="go" href="#edito-${nx.u.n}" style="margin:0">Học ngay Tuần ${nx.u.n} · Ngày ${nx.day}</a>
-           <button type="button" class="chip" id="home-done-day">✓ Đánh dấu xong ngày này</button>
-         </div>`
-      : `<h2>🎉 Chúc mừng! Bạn đã hoàn thành trọn 14 tuần ÉDITO A1!</h2>
-         <p>Hãy tiếp tục ôn Flashcard SRS, Nghe hiểu DELF A1 (CO) và Chia động từ để giữ phản xạ chắc chắn.</p>
-         <a class="go" href="#luyen-nghe">Luyện nghe DELF A1 ngay</a>`;
+    const lvlBar = `<div class="ed-lvl-bar" role="tablist" aria-label="Chọn trình độ học hôm nay" style="margin:12px 0">
+      ${LVL_ROADMAP.map(({ lv }) => {
+        const ls = ev?.getStats ? ev.getStats(lv) : { done: 0, total: 1, units: [] };
+        const lp = Math.round((ls.done / (ls.total || 1)) * 100);
+        return `<button type="button" class="ed-lvl-btn${lv === curLv ? ' on' : ''}" data-hlvl="${lv}" role="tab" aria-selected="${lv === curLv}"><b>${lv}</b><small>${lp}% · ${ls.units.length} bài</small></button>`;
+      }).join('')}
+    </div>`;
+
+    let todayBox = '';
+    if (nx) {
+      const unitHref = `#edito-${nx.u.n}${nx.isBai ? `-${nx.i}` : ''}`;
+      const unitTot = st.unitTotal ? st.unitTotal(nx.u.n) : 6;
+      const stageDesc = nx.stage
+        ? `<p style="margin-top:8px"><b>Chặng ${nx.i}/${unitTot}:</b> ${esc(nx.stage.t)}</p>
+           ${nx.stage.noi ? `<div class="row" style="margin-top:8px"><div>${fr(nx.stage.noi)}</div>${say(nx.stage.noi)}</div>` : ''}`
+        : nx.u.days?.[nx.i - 1]
+          ? `<ul class="do" style="margin:10px 0">
+               <li><span>• 30 phút đầu: ${esc(nx.u.days[nx.i - 1][0])}</span></li>
+               <li><span>• 30 phút sau: ${esc(nx.u.days[nx.i - 1][1])}</span></li>
+             </ul>`
+          : '';
+      todayBox = `<p class="kick">Hôm nay · ÉDITO ${curLv} · ${nx.isBai ? `Chặng ${nx.i}/${unitTot}` : `Ngày ${nx.i}/${unitTot}`}</p>
+        <h2>${esc(nx.u.u)}: <span lang="fr">${typo(nx.u.t)}</span></h2>
+        <p class="vi" style="margin-top:4px">${esc(nx.u.vi)}</p>
+        ${stageDesc}
+        <div class="btn-row" style="margin-top:12px">
+          <a class="go" href="${unitHref}" style="margin:0">Học tiếp: ${esc(nx.u.u)} · ${nx.isBai ? 'Chặng' : 'Ngày'} ${nx.i} ›</a>
+          <a class="chip" href="#lo-trinh">🗺️ Xem lộ trình A1–B2</a>
+        </div>`;
+    } else {
+      const nextLv = LVL_ROADMAP[LVL_ROADMAP.findIndex((x) => x.lv === curLv) + 1]?.lv;
+      todayBox = `<h2>🎉 Chúc mừng! Bạn đã hoàn thành trọn bộ ÉDITO ${curLv}!</h2>
+        <p style="margin-top:6px">${nextLv ? `Bạn đã sẵn sàng bước lên trình độ <b>ÉDITO ${nextLv}</b>.` : 'Bạn đã hoàn thành toàn bộ lộ trình tiếng Pháp từ A1 đến B2!'}</p>
+        <div class="btn-row" style="margin-top:12px">
+          ${nextLv ? `<button type="button" class="go" id="home-next-lvl" data-next="${nextLv}" style="margin:0">Lên trình độ ÉDITO ${nextLv} ›</button>` : ''}
+          <a class="chip" href="#luyen-tap">Ôn luyện 4 kỹ năng</a>
+        </div>`;
+    }
+
+    const sk = streak();
+    const totalDaysLearned = Object.keys(P.days || {}).length;
     set(`<div class="hero">${SCENE}<button class="bub" data-say="Bonjour !" lang="fr">Bonjour&nbsp;! ${I.say}</button>${kien()}</div>
+      ${lvlBar}
       <div class="prog-bar">
         <div class="prog-main">
-          <div class="prog-top"><span>Tiến độ Giáo trình ÉDITO A1: ${st.done} / ${st.total} ngày</span><small>${pct}%</small></div>
+          <div class="prog-top">
+            <span>Tiến độ ÉDITO ${curLv}: ${st.done} / ${st.total} phần (${pct}%)</span>
+            <span class="ed-pill${sk.n > 0 ? ' ok' : ''}" title="Số ngày học liên tiếp">🔥 ${sk.n} ngày liên tiếp${totalDaysLearned > sk.n ? ` · ${totalDaysLearned} ngày` : ''}</span>
+          </div>
           <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
         </div>
       </div>
       <section class="card next" id="today">${todayBox}</section>
       ${TIP}
+      <p class="kick" style="margin:18px 0 8px">Ôn nhanh 15 phút mỗi ngày</p>
       <div class="quick-grid">
-        <a class="qtile" href="#the-tu"><span class="qi">🃏</span><b>Flashcard SRS &amp; le/la</b><span>${mastered ? `${mastered} đã thuộc · ` : ''}${due} thẻ chờ ôn</span></a>
-        <a class="qtile" href="#luyen-nghe"><span class="qi">🎧</span><b>Nghe hiểu DELF A1</b><span>8 bài MP3 · 32 câu QCM</span></a>
-        <a class="qtile" href="#chia-dong-tu"><span class="qi">⚡</span><b>Chia động từ A1</b><span>6 nhóm · 72 câu tương tác</span></a>
-        <a class="qtile" href="#phat-am"><span class="qi">🔊</span><b>Phát âm chuẩn Pháp</b><span>231 MP3 · 12 ngày âm</span></a>
+        <a class="qtile" href="#the-tu"><span class="qi">🃏</span><b>Flashcard SRS &amp; le/la</b><span>${mastered ? `${mastered} thuộc · ` : ''}${due} thẻ chờ ôn</span></a>
+        <a class="qtile" href="#luyen-nghe"><span class="qi">🎧</span><b>Nghe hiểu (CO)</b><span>8 bài MP3 · 32 câu QCM</span></a>
+        <a class="qtile" href="#chia-dong-tu"><span class="qi">⚡</span><b>Chia động từ</b><span>6 nhóm · 72 câu phản xạ</span></a>
+        <a class="qtile" href="#game-vui"><span class="qi">🎮</span><b>Game vui A1–B2</b><span>Lật thẻ · Câu đố · Ô chữ</span></a>
       </div>`);
-    const btnDone = $('home-done-day');
-    if (btnDone && nx && window.EDITO_VIEW?.getStats) {
-      btnDone.onclick = () => {
-        window.EDITO_VIEW.getStats().toggleDay(nx.u.n, nx.day - 1, true);
-        P.days[today()] = 1;
-        keep();
+
+    app.querySelectorAll('[data-hlvl]').forEach((btn) => {
+      btn.onclick = () => {
+        ev?.setLevel?.(btn.dataset.hlvl);
+        todayView();
+      };
+    });
+    const nextBtn = $('home-next-lvl');
+    if (nextBtn) {
+      nextBtn.onclick = () => {
+        ev?.setLevel?.(nextBtn.dataset.next);
         todayView();
       };
     }
   }
+
   function roadmapView() {
-    location.hash = 'giao-trinh';
+    const ev = window.EDITO_VIEW;
+    const curLv = ev?.getLevel ? ev.getLevel() : 'A1';
+    const allStats = LVL_ROADMAP.map((r) => ({ ...r, st: ev?.getStats ? ev.getStats(r.lv) : { done: 0, total: 1, units: [], unitDone: () => 0, unitTotal: () => 3 } }));
+    const grandDone = allStats.reduce((s, x) => s + x.st.done, 0);
+    const grandTot = allStats.reduce((s, x) => s + x.st.total, 0) || 1;
+    const grandPct = Math.round((grandDone / grandTot) * 100);
+
+    set(`<div class="ttl">
+        <p class="kick">Lộ trình tự học chuẩn CEFR / DELF · 50 bài học</p>
+        <h2>Lộ trình tiếng Pháp A1 → B2</h2>
+        <p class="vi">Học theo thứ tự từng trình độ ÉDITO, kết hợp ôn từ SRS và Luyện tập mỗi ngày.</p>
+      </div>
+      <div class="prog-bar" style="margin-bottom:14px">
+        <div class="prog-main">
+          <div class="prog-top"><span>Tổng tiến độ toàn lộ trình A1–B2: ${grandDone} / ${grandTot} phần</span><small>${grandPct}%</small></div>
+          <div class="prog-track"><div class="prog-fill" style="width:${grandPct}%"></div></div>
+        </div>
+      </div>
+      ${allStats
+        .map(({ lv, badge, time, goal, st }) => {
+          const lp = Math.round((st.done / (st.total || 1)) * 100);
+          const isCur = lv === curLv;
+          return `<section class="card" style="margin-bottom:12px${isCur ? ';border-color:var(--fill)' : ''}">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+              <div>
+                <p class="kick">${esc(badge)} · ${esc(time)}</p>
+                <h3 style="margin:2px 0 4px">ÉDITO ${lv} (${st.units.length} bài)</h3>
+              </div>
+              <span class="ed-pill${lp === 100 ? ' ok' : ''}">${lp === 100 ? '✓ Hoàn thành' : `${st.done}/${st.total} phần · ${lp}%`}</span>
+            </div>
+            <p class="vi" style="margin:4px 0 10px;font-size:14px">${esc(goal)}</p>
+            <div class="prog-track" style="margin-bottom:12px"><div class="prog-fill" style="width:${lp}%"></div></div>
+            <div class="btn-row" style="margin-top:0">
+              <button type="button" class="${isCur ? 'go' : 'chip'}" data-go-lvl="${lv}" style="margin:0">${isCur ? `Tiếp tục học ÉDITO ${lv} ›` : `Mở ÉDITO ${lv} ›`}</button>
+            </div>
+            <details style="margin-top:10px">
+              <summary style="cursor:pointer;font-size:13.5px;color:var(--ink2)">Xem danh sách ${st.units.length} bài của ${lv}</summary>
+              <div style="display:grid;gap:6px;margin-top:8px">
+                ${st.units
+                  .map((u) => {
+                    const ud = st.unitDone(u.n),
+                      ut = st.unitTotal(u.n);
+                    return `<a href="#edito-${u.n}" style="display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:10px;background:var(--bg2);text-decoration:none;color:inherit;font-size:13.5px">
+                      <span><b>${esc(u.u)}</b>: <span lang="fr">${typo(u.t)}</span></span>
+                      <span class="ed-pill${ud === ut ? ' ok' : ''}" style="flex-shrink:0">${ud === ut ? '✓' : `${ud}/${ut}`}</span>
+                    </a>`;
+                  })
+                  .join('')}
+              </div>
+            </details>
+          </section>`;
+        })
+        .join('')}`);
+
+    app.querySelectorAll('[data-go-lvl]').forEach((b) => {
+      b.onclick = () => {
+        ev?.setLevel?.(b.dataset.goLvl);
+        location.hash = 'giao-trinh';
+      };
+    });
   }
 
   /* ---------- mười hai ngày phát âm ---------- */
@@ -1151,21 +1256,30 @@
       },
     });
   }
-  const practiceBar = (cur) =>
-    `<nav class="subtabs" aria-label="Khu luyện tập">${[
-      ['luyen-tap', 'Tổng quan'],
-      ['phat-am', 'Phát âm'],
+  const PRAC_GROUPS = [
+    [
       ['the-tu', 'Thẻ từ SRS'],
-      ['luyen-nghe', 'Nghe CO'],
       ['chia-dong-tu', 'Chia động từ'],
       ['ngu-phap', 'Ngữ pháp'],
+    ],
+    [
+      ['luyen-nghe', 'Nghe CO'],
+      ['phat-am', 'Phát âm'],
+      ['luyen-so', 'Nghe số'],
+    ],
+    [
       ['doc-hieu', 'Đọc hiểu'],
       ['luyen-noi', 'Luyện nói'],
       ['luyen-viet', 'Luyện viết'],
-      ['luyen-so', 'Nghe số'],
-    ]
+    ],
+  ];
+  const practiceBar = (cur) => {
+    if (cur === 'luyen-tap') return '';
+    const grp = PRAC_GROUPS.find((g) => g.some(([h]) => h === cur)) || PRAC_GROUPS[0];
+    return `<nav class="subtabs" aria-label="Khu luyện tập"><a href="#luyen-tap">‹ Tất cả</a>${grp
       .map(([h, n]) => `<a href="#${h}"${h === cur ? ' aria-current="page"' : ''}>${n}</a>`)
       .join('')}</nav>`;
+  };
   function grammarTab() {
     let q = '',
       vIdx = 0;
@@ -1407,17 +1521,27 @@
     const mastered = window.LUYEN_MOI?.getMasteredCount ? window.LUYEN_MOI.getMasteredCount() : 0;
     const totalVoc = typeof VOCAB_A1 !== 'undefined' ? VOCAB_A1.length : 501;
     set(
-      `${practiceBar('luyen-tap')}<h2>Khu Luyện tập A1 (Đủ 4 kỹ năng)</h2>
-      <p style="margin-top:6px">Mọi công cụ luyện tập đồng hành cùng trục chính <b>Giáo trình ÉDITO A1</b> — dữ liệu tự lưu và đồng bộ qua Google Drive.</p>
-      <div class="quick-grid" style="margin-top:14px">
-        <a class="qtile" href="#the-tu"><span class="qi">🃏</span><b>Flashcard SRS &amp; le/la</b><span>${totalVoc} từ A1 · ${mastered} thuộc · ${due} thẻ chờ ôn</span></a>
-        <a class="qtile" href="#luyen-nghe"><span class="qi">🎧</span><b>Nghe hiểu DELF A1 (CO)</b><span>8 bài MP3 thu sẵn · 32 câu QCM + Transcript</span></a>
-        <a class="qtile" href="#chia-dong-tu"><span class="qi">⚡</span><b>Chia động từ tương tác</b><span>6 nhóm (-er, -ir, bất quy tắc, Passé composé)</span></a>
-        <a class="qtile" href="#phat-am"><span class="qi">🔊</span><b>Phát âm chuẩn Pháp</b><span>26 chữ cái · 21 IPA · 12 ngày âm (231 MP3)</span></a>
-        <a class="qtile" href="#ngu-phap"><span class="qi">📖</span><b>Ngữ pháp ÉDITO A1</b><span>Tra cứu nhanh + 10 động từ cốt lõi</span></a>
-        <a class="qtile" href="#doc-hieu"><span class="qi">📄</span><b>Đọc hiểu DELF A1 (CE)</b><span>20 văn bản thực tế tự chấm + dịch</span></a>
-        <a class="qtile" href="#luyen-noi"><span class="qi">🎙️</span><b>Luyện nói DELF A1 (PO)</b><span>40 đề nói + 24 thẻ đặt câu hỏi P2</span></a>
-        <a class="qtile" href="#luyen-viet"><span class="qi">✍️</span><b>Luyện viết DELF A1 (PE)</b><span>Formulaire + 6 đề viết + thanh dấu Pháp</span></a>
+      `<div class="ttl">
+        <h2>Khu Luyện tập (Đủ 4 kỹ năng)</h2>
+        <p class="vi">Phân theo 3 nhóm kỹ năng gọn gàng — chọn đúng mục cần ôn hôm nay.</p>
+      </div>
+      <p class="kick" style="margin:14px 0 8px">1 · Nền tảng Từ vựng &amp; Ngữ pháp</p>
+      <div class="quick-grid">
+        <a class="qtile" href="#the-tu"><span class="qi">🃏</span><b>Flashcard SRS &amp; le/la</b><span>${totalVoc} từ · ${mastered} thuộc · ${due} chờ ôn</span></a>
+        <a class="qtile" href="#chia-dong-tu"><span class="qi">⚡</span><b>Chia động từ</b><span>6 nhóm · 72 câu phản xạ</span></a>
+        <a class="qtile" href="#ngu-phap"><span class="qi">📖</span><b>Tra nhanh Ngữ pháp</b><span>Toàn bộ ngữ pháp + 10 động từ lõi</span></a>
+      </div>
+      <p class="kick" style="margin:18px 0 8px">2 · Nghe &amp; Phát âm</p>
+      <div class="quick-grid">
+        <a class="qtile" href="#luyen-nghe"><span class="qi">🎧</span><b>Nghe hiểu DELF (CO)</b><span>8 bài MP3 · 32 câu QCM + Transcript</span></a>
+        <a class="qtile" href="#phat-am"><span class="qi">🔊</span><b>Phát âm chuẩn Pháp</b><span>26 chữ cái · 21 IPA · 12 ngày âm</span></a>
+        <a class="qtile" href="#luyen-so"><span class="qi">🔢</span><b>Nghe &amp; đọc số</b><span>Luyện phản xạ số đếm 0–100</span></a>
+      </div>
+      <p class="kick" style="margin:18px 0 8px">3 · Đọc · Nói · Viết (DELF)</p>
+      <div class="quick-grid">
+        <a class="qtile" href="#doc-hieu"><span class="qi">📄</span><b>Đọc hiểu (CE)</b><span>20 văn bản tự chấm + dịch</span></a>
+        <a class="qtile" href="#luyen-noi"><span class="qi">🎙️</span><b>Luyện nói (PO)</b><span>40 đề nói + 24 thẻ đặt câu hỏi</span></a>
+        <a class="qtile" href="#luyen-viet"><span class="qi">✍️</span><b>Luyện viết (PE)</b><span>Formulaire + 6 đề viết + thanh dấu</span></a>
       </div>`,
     );
   }
@@ -2073,12 +2197,17 @@
     let tab = 'hom-nay',
       foot = true;
     const api = { speak, say, iconSay: I.say, slowOn: S.slow };
-    if ((h === 'giao-trinh' || h === 'lo-trinh') && window.EDITO_VIEW) {
+    if (h === 'lo-trinh') {
+      tab = 'lo-trinh';
+      roadmapView();
+    } else if (h === 'giao-trinh' && window.EDITO_VIEW) {
       tab = 'giao-trinh';
       window.EDITO_VIEW.index(app);
     } else if (/^edito-\d+(-\d+)?$/.test(h) && window.EDITO_VIEW) {
       tab = 'giao-trinh';
       foot = false;
+      P.days[today()] = 1;
+      keep();
       const [, tuan, chang] = h.split('-');
       window.EDITO_VIEW.unit(app, +tuan, api, +chang);
     } else if (h === 'game-vui' && window.GAME_VUI) {
@@ -2087,6 +2216,8 @@
     } else if (/^game-\w+-\w+$/.test(h) && window.GAME_VUI) {
       tab = 'game-vui';
       foot = false;
+      P.days[today()] = 1;
+      keep();
       window.GAME_VUI.choi(app, m[1], m[2], { speak });
     } else if (h === 'luyen-tap') {
       tab = 'luyen-tap';
