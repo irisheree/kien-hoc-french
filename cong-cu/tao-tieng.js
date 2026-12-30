@@ -5,10 +5,10 @@ const fs = require('fs'), path = require('path'), os = require('os'), crypto = r
 const { spawn } = require('child_process');
 const root = path.join(__dirname, '..'), read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 const html = read('index.html');
-const data = [...html.matchAll(/<script src="(data-(?!edito-u)[^"?]+)/g)].map((m) => m[1]);
+const data = [...html.matchAll(/<script src="(data-(?!edito-(?:u\d+|(?:a2|b1|b2)-))[^"?]+)/g)].map((m) => m[1]);
 const D = new Function(data.map(read).join('\n') + '\n' + read('audio-map.js') + '\nreturn { WEEKS, PD, SOUNDS, ABC, FRAMES, LESSONS, EDITO_UNITS, AUDIO_MAP };')();
-const box = {};
-[...html.matchAll(/<script src="(data-edito-u\d+\.js)/g)].forEach((m) => new Function('window', read(m[1]))(box));
+const box = { EDITO_UNITS: D.EDITO_UNITS };
+[...html.matchAll(/<script src="(data-edito-(?:u\d+|(?:a2|b1|b2)-\d+)\.js)/g)].forEach((m) => new Function('window', 'EDITO_UNITS', read(m[1]))(box, D.EDITO_UNITS));
 
 /* 1. Gom mọi câu, kèm người nói để chọn giọng nam hay nữ */
 const NAM = /^(Hugo|Un visiteur|Homme|L'homme|Fabien|Luc|Christophe|Jean|Paulo|Robert|Noé|Francesco|Paul|Marc|Thomas|Nicolas|Pierre|Julien|Lucas|Antoine|Karim|Le |Monsieur|M\. )/;

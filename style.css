@@ -2307,6 +2307,38 @@ body.focus main {
 }
 
 /* ---------- Giáo trình tương tác ÉDITO A1 (tích hợp trong Kiến Học French) ---------- */
+.ed-lvl-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.ed-lvl-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 8px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  transition: border-color 0.15s, background 0.15s, transform 0.12s;
+}
+.ed-lvl-btn b { font-size: 15px; }
+.ed-lvl-btn small { font-size: 12px; color: var(--mute); }
+.ed-lvl-btn:hover { border-color: var(--ac); }
+.ed-lvl-btn.on {
+  background: var(--ac);
+  border-color: var(--ac);
+  color: #fff;
+}
+.ed-lvl-btn.on small { color: rgba(255, 255, 255, 0.88); }
+@media (max-width: 560px) {
+  .ed-lvl-bar { grid-template-columns: repeat(2, 1fr); }
+}
 .ed-hero {
   background: var(--card);
   border: 1.5px solid var(--rule);

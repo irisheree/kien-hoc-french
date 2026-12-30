@@ -18,13 +18,24 @@
       localStorage.setItem(STORE_KEY, JSON.stringify(done));
     } catch {}
   }
+  const LEVELS = {
+    A1: { kick: 'GIÁO TRÌNH TƯƠNG TÁC · TRÌNH ĐỘ A1 · 14 TUẦN', title: 'Giáo trình ÉDITO A1 — Song ngữ Pháp – Việt', desc: 'Từ số 0 đến DELF A1: nền tảng phát âm, giao tiếp hằng ngày, ngữ pháp cơ bản, từ vựng kèm ví dụ, bài khóa, bài tập tự chấm và đề kiểm tra.' },
+    A2: { kick: 'GIÁO TRÌNH TƯƠNG TÁC · TRÌNH ĐỘ A2 · 12 UNITÉS', title: 'Giáo trình ÉDITO A2 — Song ngữ Pháp – Việt', desc: 'Củng cố A2 & luyện thi DELF A2: kể chuyện quá khứ (Imparfait / Passé composé), thì Tương lai đơn, Điều kiện hiện tại, đại từ quan hệ và các chủ đề đời sống – xã hội.' },
+    B1: { kick: 'GIÁO TRÌNH TƯƠNG TÁC · TRÌNH ĐỘ B1 · 12 UNITÉS', title: 'Giáo trình ÉDITO B1 — Song ngữ Pháp – Việt', desc: 'Độc lập giao tiếp B1 & luyện thi DELF B1: Subjonctif, Plus-que-parfait, Câu gián tiếp, Bị động, lập luận bảo vệ quan điểm về công việc, truyền thông, du lịch và môi trường.' },
+    B2: { kick: 'GIÁO TRÌNH TƯƠNG TÁC · TRÌNH ĐỘ B2 · 12 UNITÉS', title: 'Giáo trình ÉDITO B2 — Song ngữ Pháp – Việt', desc: 'Tranh luận sắc bén B2 & luyện thi DELF B2: nhượng bộ, giả định phức hợp, văn phong báo chí – học thuật, sắc thái thái độ và phản biện các vấn đề đương đại.' },
+  };
+  let curLvl = localStorage.getItem('phap-edito-lvl') || 'A1';
+  if (!LEVELS[curLvl]) curLvl = 'A1';
+  const lvlOf = (u) => u.lvl || 'A1';
+  const unitsOf = (lvl) => EDITO_UNITS.filter((u) => lvlOf(u) === lvl);
+
   /* bài đã soạn theo chặng thì đếm chặng, bài cũ đếm 6 ngày */
   const unitTotal = (n) => (BAI[n] ? BAI[n].chang.length : 6);
   const partDone = (n, i) => (BAI[n] ? changXong(n, i + 1) : !!done[`${n}-${i}`]);
   const unitDoneCount = (n) => Array.from({ length: unitTotal(n) }, (_, i) => partDone(n, i)).filter(Boolean).length;
-  const doneCount = () => EDITO_UNITS.reduce((s, u) => s + unitDoneCount(u.n), 0);
-  function nextSlot() {
-    for (const u of EDITO_UNITS) for (let i = 0; i < unitTotal(u.n); i++) if (!partDone(u.n, i)) return { u, i: i + 1 };
+  const doneCount = (lvl) => (lvl ? unitsOf(lvl) : EDITO_UNITS).reduce((s, u) => s + unitDoneCount(u.n), 0);
+  function nextSlot(lvl) {
+    for (const u of lvl ? unitsOf(lvl) : EDITO_UNITS) for (let i = 0; i < unitTotal(u.n); i++) if (!partDone(u.n, i)) return { u, i: i + 1 };
     return null;
   }
 
@@ -102,43 +113,63 @@
   const qState = {};
 
   function index(appEl) {
-    const nDone = doneCount(),
-      tong = EDITO_UNITS.reduce((s, u) => s + unitTotal(u.n), 0),
+    const list = unitsOf(curLvl),
+      meta = LEVELS[curLvl],
+      nDone = doneCount(curLvl),
+      tong = list.reduce((s, u) => s + unitTotal(u.n), 0) || 1,
       pct = Math.round((nDone / tong) * 100),
-      nx = nextSlot();
+      nx = nextSlot(curLvl);
     appEl.innerHTML = `
+      <div class="ed-lvl-bar" role="tablist" aria-label="Chọn trình độ ÉDITO">
+        ${Object.keys(LEVELS)
+          .filter((lv) => unitsOf(lv).length)
+          .map((lv) => {
+            const ul = unitsOf(lv),
+              ld = doneCount(lv),
+              lt = ul.reduce((s, u) => s + unitTotal(u.n), 0) || 1;
+            return `<button type="button" class="ed-lvl-btn${lv === curLvl ? ' on' : ''}" data-lvl="${lv}" role="tab" aria-selected="${lv === curLvl}"><b>ÉDITO ${lv}</b><small>${ul.length} bài · ${Math.round((ld / lt) * 100)}%</small></button>`;
+          })
+          .join('')}
+      </div>
       <div class="ed-hero">
-        <p class="kick">GIÁO TRÌNH TƯƠNG TÁC · 14 TUẦN (4/1 – 11/4/2027)</p>
-        <h2>Giáo trình ÉDITO A1 (2016) — Song ngữ Pháp – Việt</h2>
-        <p>Biên soạn theo chuẩn bài giảng <b>sgk-hsk1</b>: từ vựng kèm cách dùng – cụm đi kèm – ví dụ, bài khóa gốc trích từ sách giáo viên ÉDITO A1, ngữ pháp có công thức &amp; thực hành nhanh, bài tập 3 dạng tự chấm và tổng kết L’essentiel.</p>
+        <p class="kick">${esc(meta.kick)}</p>
+        <h2>${esc(meta.title)}</h2>
+        <p>${esc(meta.desc)}</p>
         <div class="btn-row">
-          ${nx ? `<a class="go" href="#edito-${nx.u.n}${BAI[nx.u.n] ? `-${nx.i}` : ''}" style="margin:0">Học tiếp: Tuần ${nx.u.n} · ${BAI[nx.u.n] ? 'Chặng' : 'Ngày'} ${nx.i}</a>` : `<span class="ed-pill ok">🎉 Đã học xong cả 14 tuần!</span>`}
+          ${nx ? `<a class="go" href="#edito-${nx.u.n}${BAI[nx.u.n] ? `-${nx.i}` : ''}" style="margin:0">Học tiếp: ${esc(nx.u.u)} · ${BAI[nx.u.n] ? 'Chặng' : 'Ngày'} ${nx.i}</a>` : `<span class="ed-pill ok">🎉 Đã học xong trọn bộ ÉDITO ${curLvl}!</span>`}
           <a class="chip" href="${EDITO_DRIVE_URL}" target="_blank" rel="noopener">📁 Sách PDF &amp; CD trên Drive ↗</a>
         </div>
       </div>
       <div class="prog-bar">
         <div class="prog-main">
-          <div class="prog-top"><span>Tiến độ ÉDITO A1: ${nDone} / ${tong} phần</span><small>${pct}%</small></div>
+          <div class="prog-top"><span>Tiến độ ÉDITO ${curLvl}: ${nDone} / ${tong} phần</span><small>${pct}%</small></div>
           <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
         </div>
       </div>
       <div class="ed-grid">
-        ${EDITO_UNITS.map((u) => {
+        ${list.map((u, idx) => {
           const ud = unitDoneCount(u.n),
             fin = ud === unitTotal(u.n);
           return `<a class="ed-card${fin ? ' done' : ''}" href="#edito-${u.n}">
-            <span class="ed-num">${u.n}</span>
+            <span class="ed-num">${idx + 1}</span>
             <div class="ed-info">
               <b lang="fr">${esc(u.u)}: ${esc(u.t)}</b>
               <small>${esc(u.vi)}</small>
               <div class="ed-meta">
-                <span class="ed-pill">${BAI[u.n] ? BAI[u.n].vocab.reduce((s, g) => s + g.l.length, BAI[u.n].nuoc?.length || 0) : u.v.length} từ · ${BAI[u.n] ? BAI[u.n].gram.length : u.gr.length} ngữ pháp</span>
+                <span class="ed-pill">${BAI[u.n] ? BAI[u.n].vocab.reduce((s, g) => s + g.l.length, BAI[u.n].nuoc?.length || 0) : (u.v?.length || 0)} từ · ${BAI[u.n] ? BAI[u.n].gram.length : (u.gr?.length || 0)} ngữ pháp</span>
                 <span class="ed-pill${fin ? ' ok' : ''}">${fin ? '✓ Xong' : `${ud}/${unitTotal(u.n)} ${BAI[u.n] ? 'chặng' : 'ngày'}`}</span>
               </div>
             </div>
           </a>`;
         }).join('')}
       </div>`;
+    appEl.querySelectorAll('[data-lvl]').forEach((btn) => {
+      btn.onclick = () => {
+        curLvl = btn.dataset.lvl;
+        try { localStorage.setItem('phap-edito-lvl', curLvl); } catch {}
+        index(appEl);
+      };
+    });
   }
 
   /* ---------- Bài học theo chặng (dữ liệu trong data-edito-u*.js, khoá là số tuần) ---------- */
@@ -174,7 +205,7 @@
       (c.gram || c.gt != null) && ['gram', 'Ngữ pháp'],
       c.phon != null && ['phon', c.vh ? 'Phát âm, văn hóa' : c.ess ? 'Phát âm, ghi nhớ' : 'Phát âm'],
       ['luyen', 'Luyện tập'],
-      ['sach', 'Bài tập sách'],
+      b.qz.some((q) => q.sach && b.chang[q.c - 1] === c) && ['sach', 'Bài tập sách'],
       b.qz.some((q) => q.ktra && b.chang[q.c - 1] === c) && ['ktra', 'Kiểm tra'],
     ].filter(Boolean);
   const cleanW = (w) => w.replace(/\s*\([mf, ]+\)/g, '');
@@ -187,7 +218,7 @@
       luyen = {},
       sach = {},
       ktra = {};
-    c.doc.forEach((id) => b.docs.find((x) => x.id === id).q.forEach((q, i) => (doc[id + i] = { k: 'chon', ...q })));
+    (c.doc || []).forEach((id) => b.docs.find((x) => x.id === id).q.forEach((q, i) => (doc[id + i] = { k: 'chon', ...q })));
     if (tu.length > 5) {
       /* từ ở vị trí chẵn để nối cặp, vị trí lẻ để nghe: đỡ hỏi trùng */
       const sach1 = (x) => cleanW(x[0]),
@@ -226,6 +257,8 @@
   let dangO = '',
     buoc = 0;
   function bai(appEl, u, api, k) {
+    curLvl = lvlOf(u);
+    try { localStorage.setItem('phap-edito-lvl', curLvl); } catch {}
     const b = BAI[u.n],
       { say, slowOn } = api,
       st = (bt[u.n] ||= {}),
@@ -236,7 +269,7 @@
       dangO = '';
       const tiep = b.chang.findIndex((_, i) => !changXong(u.n, i + 1));
       appEl.innerHTML = `
-        <div class="lbar"><a class="link back" href="#giao-trinh">‹ Mục lục ÉDITO A1</a></div>
+        <div class="lbar"><a class="link back" href="#giao-trinh">‹ Mục lục ÉDITO ${esc(curLvl)}</a></div>
         <div class="ttl">
           <h2 lang="fr">${typo(u.u)}: ${typo(u.t)}</h2>
           <p class="vi">${b.mt ? esc(b.mt) + ' ' : ''}Học lần lượt ${b.chang.length} chặng. Xong mỗi chặng bạn nói được thêm một việc.</p>

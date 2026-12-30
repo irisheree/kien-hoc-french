@@ -80,9 +80,9 @@ sounds.forEach(s => [...s.ex, ...(s.p || []).flat()].forEach(x => say.add(x)));
 Object.values(D.FRAMES).forEach(f => f[3].forEach(x => say.add(x[0])));
 const missing = [...say].filter(s => !D.IPA[s] && !D.ABC.includes(s));
 
-/* 4. Bài ÉDITO bản gọn (data-edito-u*.js): đáp án, mảnh xếp câu, bảng và file nghe */
-const box = {};
-[...read('index.html').matchAll(/<script src="(data-edito-u\d+\.js)/g)].forEach(m => new Function('window', read(m[1]))(box));
+/* 4. Bài ÉDITO bản gọn (data-edito-u*.js & a2/b1/b2): đáp án, mảnh xếp câu, bảng và file nghe */
+const box = { EDITO_UNITS: [] };
+[...read('index.html').matchAll(/<script src="(data-edito-(?:u\d+|(?:a2|b1|b2)-\d+)\.js)/g)].forEach(m => new Function('window', 'EDITO_UNITS', read(m[1]))(box, box.EDITO_UNITS));
 const chuan = s => s.toLowerCase().replace(/’/g, "'").replace(/' /g, "'");
 for (const [n, b] of Object.entries(box.EDITO_BAI || {})) {
   const o = `ÉDITO tuần ${n}`;
