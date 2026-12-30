@@ -1288,16 +1288,23 @@
   };
   function grammarTab() {
     let q = '',
-      vIdx = 0;
-    const allG = EDITO_UNITS.flatMap((u) =>
-      (u.gr || []).map((g) => ({
+      vIdx = 0,
+      gLvl = 'ALL';
+    const BAI = window.EDITO_BAI || {};
+    const allG = EDITO_UNITS.flatMap((u) => {
+      const lv = u.lvl || 'A1';
+      const src = BAI[u.n]?.gram?.length
+        ? BAI[u.n].gram.map((g) => ({ n: g.n, fm: g.vi || '', p: (g.p || []).join(' '), ex: g.ex || [] }))
+        : u.gr || [];
+      return src.map((g) => ({
+        lvl: lv,
         uNum: u.n,
-        uCode: u.u,
+        uCode: `${lv} · ${u.u}`,
         uTitle: u.t,
         g,
-        hay: `${u.u} ${u.t} ${u.vi} ${g.n} ${g.fm || ''} ${g.p} ${(g.ex || []).map((x) => x.join(' ')).join(' ')}`.toLowerCase(),
-      })),
-    );
+        hay: `${lv} ${u.u} ${u.t} ${u.vi} ${g.n} ${g.fm || ''} ${g.p} ${(g.ex || []).map((x) => x.join(' ')).join(' ')}`.toLowerCase(),
+      }));
+    });
     const renderVerb = () => {
       const vb = VERBS_A1[vIdx],
         box = $('v-box');
@@ -1308,35 +1315,49 @@
     };
     const renderList = () => {
       const term = q.trim().toLowerCase(),
-        list = term ? allG.filter((x) => x.hay.includes(term)) : allG,
+        base = gLvl === 'ALL' ? allG : allG.filter((x) => x.lvl === gLvl),
+        list = term ? base.filter((x) => x.hay.includes(term)) : base,
         box = $('g-list');
       if (!box) return;
-      $('g-cnt').textContent = `Đang hiện ${list.length} / ${allG.length} điểm ngữ pháp ÉDITO A1`;
+      $('g-cnt').textContent = `Đang hiện ${list.length} / ${base.length} điểm ngữ pháp${gLvl === 'ALL' ? ' (A1–B2)' : ` ÉDITO ${gLvl}`}`;
       box.innerHTML = list.length
         ? list
             .map(
               (x) =>
-                `<details class="g-item"><summary><span class="g-tag">${esc(x.uCode)}</span><span>${typo(x.g.n)}</span></summary><div>${x.g.fm ? `<div class="ed-formula">${esc(x.g.fm)}</div>` : ''}<p>${typo(x.g.p)}</p>${(x.g.ex || []).map((e) => lineRow(...e)).join('')}<p style="margin-top:8px"><a class="link" href="#edito-${x.uNum}">Mở ${esc(x.uCode)} (${esc(x.uTitle)}) ›</a></p></div></details>`,
+                `<details class="g-item"><summary><span class="g-tag">${esc(x.uCode)}</span><span>${typo(x.g.n)}</span></summary><div>${x.g.fm ? `<div class="ed-formula">${esc(x.g.fm)}</div>` : ''}${x.g.p ? `<p>${typo(x.g.p)}</p>` : ''}${(x.g.ex || []).map((e) => lineRow(...e)).join('')}<p style="margin-top:8px"><a class="link" href="#edito-${x.uNum}">Mở ${esc(x.uCode)} (${esc(x.uTitle)}) ›</a></p></div></details>`,
             )
             .join('')
-        : '<p class="vi">Không tìm thấy điểm ngữ pháp nào khớp. Thử từ khác như <em>être, phủ định, passé composé, COD, en…</em></p>';
+        : '<p class="vi">Không tìm thấy điểm ngữ pháp nào khớp. Thử từ khác như <em>être, passé composé, imparfait, subjonctif, dont, avoir beau…</em></p>';
     };
-    set(`${practiceBar('ngu-phap')}<h2>Tra nhanh Ngữ pháp ÉDITO A1</h2>
-    <p style="margin-top:6px">10 động từ cốt lõi cần thuộc lòng và toàn bộ ${allG.length} điểm ngữ pháp xuyên suốt 14 tuần ÉDITO A1. Muốn tập phản xạ chia động từ thì bấm <a href="#chia-dong-tu">Chia động từ tương tác ›</a>.</p>
+    set(`${practiceBar('ngu-phap')}<h2>Tra nhanh Ngữ pháp ÉDITO A1–B2</h2>
+    <p style="margin-top:6px">10 động từ cốt lõi và toàn bộ ${allG.length} điểm ngữ pháp từ A1 đến B2. Muốn tập phản xạ chia động từ thì bấm <a href="#chia-dong-tu">Chia động từ ›</a>.</p>
     <section class="card" style="margin-top:12px">
-      <h3>10 động từ A1 bắt buộc thuộc</h3>
+      <h3>10 động từ cốt lõi bắt buộc thuộc</h3>
       <div class="chips" style="margin-top:10px" id="v-chips">${VERBS_A1.map((vb, i) => `<button class="chip" data-vi="${i}" aria-pressed="${i === vIdx}" lang="fr">${vb.v}</button>`).join('')}</div>
       <div id="v-box"></div>
     </section>
     ${TIP}
     <section class="card">
-      <h3>Tất cả ${allG.length} điểm ngữ pháp ÉDITO A1</h3>
-      <input class="g-search" id="g-q" type="search" placeholder="Tìm nhanh: être, avoir, phủ định, passé composé, COD, en…">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+        <h3 style="margin:0">Kho ngữ pháp (${allG.length} chuyên đề)</h3>
+        <select id="g-lvl" aria-label="Lọc ngữ pháp theo trình độ" style="padding:6px 10px;border-radius:10px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);font:600 14px 'Be Vietnam Pro',sans-serif">
+          <option value="ALL">Tất cả (A1–B2)</option>
+          <option value="A1">ÉDITO A1</option>
+          <option value="A2">ÉDITO A2</option>
+          <option value="B1">ÉDITO B1</option>
+          <option value="B2">ÉDITO B2</option>
+        </select>
+      </div>
+      <input class="g-search" id="g-q" type="search" placeholder="Tìm nhanh: passé composé, imparfait, subjonctif, dont, conditionnel…">
       <p class="vi" id="g-cnt" style="margin-bottom:6px"></p>
       <div id="g-list"></div>
     </section>`);
     renderVerb();
     renderList();
+    $('g-lvl').onchange = (e) => {
+      gLvl = e.target.value;
+      renderList();
+    };
     $('v-chips').onclick = (e) => {
       const b = e.target.closest('[data-vi]');
       if (!b) return;
@@ -2085,7 +2106,12 @@
         }),
     );
     $('expBtn').onclick = () => {
-      const blob = new Blob([JSON.stringify({ app: 'kien-hoc-french', v: 1, at: new Date().toISOString(), P, S }, null, 2)], {
+      const store = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('phap-')) store[k] = localStorage.getItem(k);
+      }
+      const blob = new Blob([JSON.stringify({ app: 'kien-hoc-french', v: 2, at: new Date().toISOString(), P, S, store }, null, 2)], {
         type: 'application/json',
       });
       const a = document.createElement('a');
@@ -2093,7 +2119,7 @@
       a.download = `kien-hoc-french-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(a.href);
-      $('bkMsg').textContent = 'Đã tải file sao lưu về máy.';
+      $('bkMsg').textContent = `Đã tải file sao lưu (${Object.keys(store).length} mục dữ liệu A1–B2).`;
     };
     $('impBtn').onclick = () => $('impFile').click();
     $('impFile').onchange = async (e) => {
@@ -2101,24 +2127,36 @@
       if (!f) return;
       try {
         const j = JSON.parse(await f.text());
-        if (!j || typeof j.P !== 'object') throw new Error('bad');
-        P = mergeP(P, j.P);
+        if (!j || (typeof j.P !== 'object' && typeof j.store !== 'object')) throw new Error('bad');
+        if (j.store && typeof j.store === 'object') {
+          for (const [k, v] of Object.entries(j.store)) if (k.startsWith('phap-') && typeof v === 'string') localStorage.setItem(k, v);
+        }
+        if (j.P) P = mergeP(P, j.P);
         if (j.S) Object.assign(S, j.S);
         keep();
         save();
         applyTheme();
-        $('bkMsg').textContent = `Đã khôi phục tiến độ (${doneDays()}/${TOTAL} ngày).`;
+        $('bkMsg').textContent = 'Đã khôi phục toàn bộ tiến độ. Đang tải lại trang…';
+        setTimeout(() => location.reload(), 700);
       } catch {
         $('bkMsg').textContent = 'File không hợp lệ. Vui lòng chọn đúng file sao lưu .json của Kiến Học French.';
       }
       e.target.value = '';
     };
     $('rstBtn').onclick = () => {
-      if (!confirm('Bạn có chắc muốn xoá toàn bộ tiến độ học trên trình duyệt này không?')) return;
+      if (!confirm('Bạn có chắc muốn xoá toàn bộ tiến độ học (A1–B2, Flashcard SRS, Game vui, chuỗi ngày) trên trình duyệt này không?')) return;
+      const toDel = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('phap-') && k !== 'phap-set') toDel.push(k);
+      }
+      toDel.forEach((k) => localStorage.removeItem(k));
       P = { st: {}, best: {}, know: {}, days: {}, say: {} };
       setAt(null);
       keep();
-      $('bkMsg').textContent = 'Đã đặt lại tiến độ về ngày 1.';
+      window.EDITO_VIEW?.getStats?.().reset?.();
+      $('bkMsg').textContent = 'Đã đặt lại toàn bộ tiến độ. Đang tải lại…';
+      setTimeout(() => location.reload(), 700);
     };
   }
   const flagsPaint = () => {

@@ -677,6 +677,7 @@
   function unit(appEl, n, api, keepStep) {
     const u = EDITO_UNITS.find((x) => x.n === n);
     if (!u) return index(appEl);
+    setLevel(lvlOf(u));
     if (BAI[n]) return bai(appEl, u, api, keepStep || 0);    if (!keepStep) {
       curStep = 'plan';
       fcIdx = 0;
