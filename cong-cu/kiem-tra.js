@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
-const files = [...read('index.html').matchAll(/<script src="(data-[^"]+|ipa\.js)"/g)].map(m => m[1]);
+const files = [...read('index.html').matchAll(/<script src="(data-(?!edito)[^"]+|ipa\.js)"/g)].map(m => m[1]);
 const D = new Function(
   files.map(read).join('\n') +
     '\nreturn { STAGES, WEEKS, PD, DAYS_AM, DAYS_BAI, EXTRA, SOUNDS, ABC, FRAMES, KIND, LESSONS, READINGS, IPA };',
@@ -80,6 +80,85 @@ sounds.forEach(s => [...s.ex, ...(s.p || []).flat()].forEach(x => say.add(x)));
 Object.values(D.FRAMES).forEach(f => f[3].forEach(x => say.add(x[0])));
 const missing = [...say].filter(s => !D.IPA[s] && !D.ABC.includes(s));
 
+/* 4. Bài ÉDITO bản gọn (data-edito-u*.js): đáp án, mảnh xếp câu, bảng và file nghe */
+const box = {};
+[...read('index.html').matchAll(/<script src="(data-edito-u\d+\.js)/g)].forEach(m => new Function('window', read(m[1]))(box));
+const chuan = s => s.toLowerCase().replace(/’/g, "'").replace(/' /g, "'");
+for (const [n, b] of Object.entries(box.EDITO_BAI || {})) {
+  const o = `ÉDITO tuần ${n}`;
+  const nghe = f => fs.existsSync(path.join(root, 'audio/edito', f)) || fail(o, `thiếu file nghe audio/edito/${f}`);
+  const cd = k => nghe(`cd${String(k).padStart(3, '0')}.mp3`);
+  /* mỗi từ, bài, điểm ngữ pháp phải nằm trong đúng một chặng */
+  const dem = (ds, dung, ten) => {
+    ds.forEach(x => dung.filter(y => y === x).length === 1 || fail(o, `${ten} “${x}” phải nằm trong đúng một chặng`));
+    dung.filter(x => !ds.includes(x)).forEach(x => fail(o, `chặng nhắc ${ten} “${x}” không có`));
+  };
+  dem(b.vocab.flatMap(g => g.l.map(v => v[0])), b.chang.flatMap(c => c.tu || []), 'từ');
+  dem(b.docs.map(d => d.id), b.chang.flatMap(c => c.doc || []), 'bài');
+  dem(b.gram.map((_, i) => i), b.chang.flatMap(c => c.gram || []), 'ngữ pháp');
+  if (new Set(b.qz.map(q => q.id)).size !== b.qz.length || b.qz.some(q => !q.id)) fail(o, 'mã id của bài tập bị trùng hoặc thiếu');
+  b.chang.forEach((_, i) => new Set(b.qz.filter(q => q.c === i + 1 && !q.sach && !q.ktra).map(q => q.k)).size < 5 && fail(o, `chặng ${i + 1} cần ít nhất 5 dạng bài`));
+  b.qz.filter(q => !b.chang[q.c - 1]).forEach(q => fail(o, `câu thiếu số chặng: ${q.q}`));
+  b.vocab.forEach(g => g.l.filter(v => v.length < 5 || v.some(x => !x)).forEach(v => fail(o, `từ “${v[0]}” thiếu ô`)));
+  (b.nuoc || []).filter(v => v.length !== 5).forEach(v => fail(o, `nước “${v[0]}” cần 5 ô`));
+  b.gram.forEach(g => g.tb.some(h => h.length !== g.tb[0].length) && fail(o, `bảng “${g.n}” lệch cột`));
+  const anh = f => fs.existsSync(path.join(root, 'anh/edito', `${b.ma}-${f}.jpg`)) || fail(o, `thiếu ảnh anh/edito/${b.ma}-${f}.jpg`);
+  if (b.bia) anh(b.bia[0]);
+  b.docs.forEach(d => {
+    if (d.anh) anh(d.anh);
+    d.l.forEach(x => x[3] && anh(x[3]));
+    d.l.filter(x => x.length !== 3 && x.length !== 4).forEach(x => fail(o, `bài ${d.id}, câu “${x[1]}” cần 3 ô`));
+    if (d.cd || d.ca) d.l.forEach((_, i) => nghe(`${b.ma}-${d.id}-${String(i + 1).padStart(2, '0')}.mp3`));
+  });
+  [...b.docs, ...b.gram, ...b.qz, ...(b.so || [])].forEach(x => x.cd && cd(x.cd));
+  b.phon.forEach(p => p.l.forEach(x => x[2] && cd(x[2])));
+  [...b.docs, ...b.qz].forEach(q => q.ca && nghe(`ca${String(q.ca).padStart(2, '0')}.mp3`));
+  for (const q of [...b.docs.flatMap(d => d.q.map(x => ({ k: 'chon', ...x }))), ...b.qz]) {
+    const ten = q.q || q.sua;
+    if (!q.w && q.k !== 'noi' && q.k !== 'viet') fail(o, `thiếu giải thích: ${ten}`);
+    if (!['chon', 'dien', 'xep', 'ghep', 'nhom', 'loi', 'noi', 'bo', 'viet', 'tim', 'ochu'].includes(q.k)) fail(o, `dạng câu lạ: ${ten}`);
+    if (q.k === 'loi' && (!(q.a >= 0 && q.a < q.o.length) || !q.sua || q.sua === q.o.join(' '))) fail(o, `câu tìm lỗi chưa đúng: ${ten}`);
+    if (q.k === 'ghep' && (q.cap.some(x => x.length !== 2) || new Set(q.cap.map(x => x[1])).size !== q.cap.length)) fail(o, `cặp nối bị trùng hoặc thiếu: ${ten}`);
+    if (q.k === 'nhom' && (q.o.some(x => !q.nhom[x[1]]) || q.nhom.some((_, i) => !q.o.some(x => x[1] === i)))) fail(o, `nhóm chưa khớp: ${ten}`);
+    if (q.anh) anh(q.anh);
+    if ((q.sach || q.ktra) && !q.src) fail(o, `bài tập sách thiếu nguồn: ${ten}`);
+    if (q.k === 'bo') q.d.forEach(x => (!x[0] || !x[1] ? fail(o, `ô điền thiếu dữ liệu: ${ten}`) : x[3] && anh(x[3])));
+    if (q.k === 'tim' && q.luoi.some(x => x.length !== q.luoi[0].length)) fail(o, `lưới chữ lệch: ${ten}`);
+    if ((q.k === 'noi' || q.k === 'viet') && (!q.mau || !q.vi)) fail(o, `thiếu câu mẫu: ${ten}`);
+    if (q.nghe) {
+      const [bd, so] = q.nghe.split('-');
+      if (!b.docs.find(d => d.id === bd)?.l[so - 1]) fail(o, `không có câu nghe ${q.nghe}`);
+      nghe(`${b.ma}-${q.nghe}.mp3`);
+    }
+    if (q.k === 'chon' && !(q.a >= 0 && q.a < q.o.length)) fail(o, `sai số đáp án: ${q.q}`);
+    if (q.k === 'dien' && !q.a) fail(o, `thiếu đáp án: ${q.q}`);
+    if (q.k === 'xep' && !perms(q.o).some(p => chuan(p.join(' ')) === chuan(q.s))) fail(o, `các mảnh không ráp được: ${q.s}`);
+  }
+  /* trò chơi: ô chữ cắt nhau đúng chữ, từ tìm được trong lưới, câu đố đủ ảnh */
+  const ba = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+  for (const d of [b.tro?.ochu, ...b.qz.filter(q => q.k === 'ochu')].filter(Boolean)) {
+    const oo = {};
+    d.t.forEach(([w, x, y, h]) => [...ba(w)].forEach((c, i) => {
+      const k = h === 'n' ? `${x + i},${y}` : `${x},${y + i}`;
+      if (oo[k] && oo[k] !== c) fail(o, `ô chữ: “${w}” cắt sai ở ô ${k}`);
+      oo[k] = c;
+    }));
+    Object.entries(d.cho || {}).forEach(([k, c]) => oo[k] !== c && fail(o, `ô chữ: chữ cho sẵn ${c} sai ở ô ${k}`));
+  }
+  const L = b.tro?.tim;
+  L?.tu.forEach(w => {
+    const c = [...ba(w)];
+    L.luoi.some((r, y) => [...r].some((_, x) => [[0, 1], [1, 0], [1, 1], [-1, 1]].some(([a, e]) => c.every((k, i) => L.luoi[y + a * i]?.[x + e * i] === k)))) || fail(o, `lưới chữ không có “${w}”`);
+  });
+  b.tro?.do?.l.forEach(x => (x[0] && x[1] && x[2] ? x[3] && anh(x[3]) : fail(o, 'câu đố thiếu ô')));
+  if (b.tro?.ai && !b.docs.find(d => d.id === b.tro.ai)?.l.every(x => x[3])) fail(o, 'trò đoán người cần ảnh từng người');
+  console.log(`${o}: ${b.chang.length} chặng, ${b.vocab.reduce((s, g) => s + g.l.length, 0)} từ, ${(b.nuoc || []).length} nước, ${b.docs.length} bài nghe đọc, ${b.gram.length} ngữ pháp, ${b.qz.length} câu bài tập.`);
+}
+/* file tiếng của các câu lẻ */
+const M2 = read('audio-map-2.js');
+Object.values(JSON.parse(M2.slice(M2.indexOf('{'), M2.lastIndexOf('}') + 1))).forEach(f => fs.existsSync(path.join(root, f)) || fail('Tiếng', 'thiếu ' + f));
+const thieu = +(require('child_process').execFileSync('node', [path.join(__dirname, 'tao-tieng.js'), '--dem'], { encoding: 'utf8' }).match(/thiếu (\d+)/) || [])[1];
+if (thieu !== 0) fail('Tiếng', `còn ${thieu} câu chưa có file, chạy node cong-cu/tao-tieng.js`);
 console.log(`${D.LESSONS.length} bài, ${plan.length} ngày, ${plan.length / 6} tuần, ${plan.length / 2} giờ. ${outside} ngày có phần mở trang ngoài.`);
 if (missing.length) console.log(`\nChưa có phiên âm trong ipa.js (${missing.length}):\n- ${missing.join('\n- ')}`);
 if (errors.length) {

@@ -334,7 +334,7 @@
     return bySynth(text, rate, o.who);
   }
   const NOVOICE =
-    'Máy này chưa có giọng đọc tiếng Pháp. Trên iPhone, mở Cài đặt, Trợ năng, Nội dung được đọc, Giọng nói rồi tải một giọng tiếng Pháp.';
+    'Chưa phát được tiếng. Bạn tải lại trang rồi thử lại. Nếu vẫn không được thì máy này chưa có giọng đọc tiếng Pháp: trên iPhone, mở Cài đặt, Trợ năng, Nội dung được đọc, Giọng nói rồi tải một giọng tiếng Pháp.';
   async function sayBtn(b, f) {
     if (b === lastBtn) {
       hush();
@@ -358,7 +358,15 @@
     `<button class="${label ? 'chip say2' : 'say'}" data-say="${esc(t)}"${who ? ` data-who="${esc(who)}"` : ''}${mp3 ? ` data-mp3="${esc(mp3)}"` : ''}${label ? '' : ` aria-label="Nghe: ${esc(t)}"`}>${I.say}${label || ''}</button>`;
   function tip(m) {
     const n = [...document.querySelectorAll('.tipline')].find((x) => x.offsetParent) || $('tip');
-    if (n) n.textContent = m;
+    if (n) return void (n.textContent = m);
+    /* trang không có dòng báo riêng: hiện thông báo nổi vài giây */
+    const p = document.createElement('p');
+    p.className = 'bao-noi';
+    p.setAttribute('role', 'status');
+    p.textContent = m;
+    document.querySelector('.bao-noi')?.remove();
+    document.body.append(p);
+    setTimeout(() => p.remove(), 7000);
   }
   const TIP = '<p class="bad tipline" id="tip" aria-live="polite"></p>';
 
@@ -2096,10 +2104,18 @@
     if (h === 'giao-trinh' && window.EDITO_VIEW) {
       tab = 'giao-trinh';
       window.EDITO_VIEW.index(app);
-    } else if (/^edito-\d+$/.test(h) && window.EDITO_VIEW) {
+    } else if (/^edito-\d+(-\d+)?$/.test(h) && window.EDITO_VIEW) {
       tab = 'giao-trinh';
       foot = false;
-      window.EDITO_VIEW.unit(app, +h.slice(6), { speak, say, iconSay: I.say, slowOn: S.slow });
+      const [, tuan, chang] = h.split('-');
+      window.EDITO_VIEW.unit(app, +tuan, { speak, say, iconSay: I.say, slowOn: S.slow }, +chang);
+    } else if (h === 'game-vui') {
+      tab = 'game-vui';
+      window.GAME_VUI.index(app);
+    } else if (/^game-\w+-\w+$/.test(h)) {
+      tab = 'game-vui';
+      foot = false;
+      window.GAME_VUI.choi(app, m[1], m[2], { speak });
     } else if (h === 'lo-trinh') {
       tab = 'lo-trinh';
       roadmapView();

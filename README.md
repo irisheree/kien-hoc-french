@@ -30,3 +30,5 @@ Mỗi ngày đúng **30 phút**, **100% học trọn trên trang** (ngày nào c
 ```bash
 node cong-cu/kiem-tra.js
 ```
+
+Học thử tự động một bài ÉDITO: xem hướng dẫn ở đầu file `cong-cu/hoc-thu.js`.
