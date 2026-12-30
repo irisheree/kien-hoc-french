@@ -193,7 +193,7 @@ main {
 }
 .tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 4px;
   margin-bottom: 14px;
 }
@@ -2292,8 +2292,8 @@ body.focus main {
     display: none;
   }
   .tabs a {
-    font-size: 13.5px;
-    padding: 6px 4px;
+    font-size: 12.5px;
+    padding: 6px 2px;
     white-space: nowrap;
   }
   .subtabs {
@@ -2305,6 +2305,233 @@ body.focus main {
     padding: 9px 8px;
   }
 }
+
+/* ---------- Giáo trình tương tác ÉDITO A1 (tích hợp trong Kiến Học French) ---------- */
+.ed-hero {
+  background: var(--card);
+  border: 1.5px solid var(--rule);
+  border-radius: 22px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.ed-hero h2 {
+  font-size: 22px;
+  margin-top: 4px;
+}
+.ed-hero p {
+  margin: 6px 0 0;
+  color: var(--soft);
+  font-size: 14.5px;
+}
+.ed-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+@media (min-width: 560px) {
+  .ed-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.ed-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: var(--card);
+  border: 1.5px solid var(--rule);
+  border-radius: 18px;
+  padding: 14px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.15s, transform 0.15s;
+}
+.ed-card:hover {
+  border-color: var(--lav);
+  transform: translateY(-2px);
+}
+.ed-card.done {
+  border-color: var(--ok);
+}
+.ed-num {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--fill);
+  color: #fff;
+  font: 800 19px/1 'Baloo 2', sans-serif;
+  display: grid;
+  place-items: center;
+}
+.ed-card.done .ed-num {
+  background: var(--ok);
+}
+.ed-info {
+  flex: 1;
+  min-width: 0;
+}
+.ed-info b {
+  display: block;
+  font-size: 15.5px;
+  line-height: 1.25;
+}
+.ed-info small {
+  display: block;
+  color: var(--soft);
+  font-size: 13px;
+  margin-top: 2px;
+}
+.ed-meta {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.ed-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--soft);
+}
+.ed-pill.ok {
+  background: var(--okp);
+  color: var(--ok);
+}
+.ed-step-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 14px;
+}
+.ed-step-nav button {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--rule);
+  background: var(--card);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.ed-step-nav button[aria-current='step'] {
+  background: var(--fill);
+  border-color: var(--fill);
+  color: #fff;
+}
+.ed-day {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.ed-day:last-child {
+  border-bottom: 0;
+}
+.ed-day input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--fill);
+  flex: none;
+  cursor: pointer;
+}
+.ed-day b {
+  display: block;
+  font-size: 14.5px;
+}
+.ed-day span {
+  display: block;
+  font-size: 13.5px;
+  color: var(--soft);
+  margin-top: 2px;
+}
+.ed-audio-row {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.ed-audio-row:last-child {
+  border-bottom: 0;
+}
+.ed-audio-row audio {
+  width: 100%;
+  margin-top: 6px;
+}
+.ed-audio-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+}
+.novi .vi-t {
+  display: none;
+}
+.ed-vhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.ed-vuse {
+  margin: 8px 0 4px;
+  font-size: 14px;
+}
+.ed-vcol {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--soft);
+}
+.ed-fm {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--pale);
+  color: var(--lav);
+  font-weight: 700;
+  font-size: 14px;
+}
+.ed-civ {
+  background: var(--gpale);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-top: 10px;
+}
+.ed-fc-wrap {
+  text-align: center;
+}
+.ed-q {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+.ed-q:first-of-type {
+  margin-top: 10px;
+  padding-top: 0;
+  border-top: 0;
+}
+.ed-inp {
+  flex: 1 1 180px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--rule);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+.ed-xep-box {
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1.5px dashed var(--rule);
+  background: var(--panel);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
 
 
 
