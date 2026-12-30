@@ -30,7 +30,7 @@
      1. FLASHCARD SRS + LUYỆN GIỐNG LE/LA (#the-tu)
      ============================================================ */
   const SRS_KEY = 'phap-srs';
-  let srsState = { mode: 'srs', unit: 'all', idx: 0, flip: false, gPick: null, gOk: 0, gTot: 0, gIdx: 0 };
+  let srsState = { mode: 'srs', lvl: localStorage.getItem('phap-edito-lvl') || 'A1', unit: 'all', idx: 0, flip: false, gPick: null, gOk: 0, gTot: 0, gIdx: 0 };
 
   function stripArt(w) {
     return String(w || '')
@@ -39,10 +39,39 @@
       .trim();
   }
 
-  function getDueCount() {
+  let _vocCache = null;
+  function getAllVocab() {
+    if (_vocCache) return _vocCache;
+    const base = (typeof VOCAB_A1 !== 'undefined' ? VOCAB_A1 : []).map((x) => ({ ...x, lvl: 'A1' }));
+    const seen = new Set(base.map((x) => x.w));
+    const BAI = window.EDITO_BAI || {};
+    const units = typeof EDITO_UNITS !== 'undefined' ? EDITO_UNITS : [];
+    for (const u of units) {
+      const lv = u.lvl || 'A1';
+      if (lv === 'A1') continue;
+      const b = BAI[u.n];
+      if (!b || !b.vocab) continue;
+      for (const grp of b.vocab) {
+        for (const v of grp.l) {
+          const raw = v[0];
+          const w = raw.replace(/\s*\([mf, ]+\)/g, '').trim();
+          if (!w || seen.has(w)) continue;
+          seen.add(w);
+          let g = '';
+          if (/\(m\)/i.test(raw) || /^(le|un)\s+/i.test(w)) g = 'm';
+          else if (/\(f\)/i.test(raw) || /^(la|une)\s+/i.test(w)) g = 'f';
+          base.push({ w, vi: v[2] || '', ex: v[3] || '', ev: v[4] || '', g, u: u.n, lvl: lv });
+        }
+      }
+    }
+    _vocCache = base;
+    return base;
+  }
+
+  function getDueCount(lvl) {
     const db = loadJ(SRS_KEY, {});
     const now = Date.now();
-    const list = typeof VOCAB_A1 !== 'undefined' ? VOCAB_A1 : [];
+    const list = getAllVocab().filter((x) => !lvl || x.lvl === lvl);
     return list.filter((x) => {
       const r = db[x.w];
       return !r || r.due <= now;
@@ -54,9 +83,15 @@
     return Object.values(db).filter((r) => r && r.iv >= 5).length;
   }
 
+  function getTotalVocabCount() {
+    return getAllVocab().length;
+  }
+
   function renderFlashcards(appEl, api) {
     const { say, speak } = api;
-    const all = typeof VOCAB_A1 !== 'undefined' ? VOCAB_A1 : [];
+    const allVoc = getAllVocab();
+    const curLv = ['A1', 'A2', 'B1', 'B2'].includes(srsState.lvl) ? srsState.lvl : 'A1';
+    const all = allVoc.filter((x) => x.lvl === curLv);
     const db = loadJ(SRS_KEY, {});
     const now = Date.now();
 
@@ -65,14 +100,13 @@
     const activePool = duePool.length ? duePool : pool;
 
     const nounPool = pool.filter((x) => (x.g === 'm' || x.g === 'f') && /^(un|une|le|la|du|de la|l'|l’)/i.test(x.w));
+    const lvlUnits = (typeof EDITO_UNITS !== 'undefined' ? EDITO_UNITS : []).filter((u) => (u.lvl || 'A1') === curLv);
     const unitOpts = [
-      `<option value="all"${srsState.unit === 'all' ? ' selected' : ''}>Tất cả 14 tuần (${all.length} từ)</option>`,
-      ...(typeof EDITO_UNITS !== 'undefined'
-        ? EDITO_UNITS.map((u) => {
-            const c = all.filter((x) => x.u === u.n).length;
-            return `<option value="${u.n}"${String(srsState.unit) === String(u.n) ? ' selected' : ''}>${esc(u.u)}: ${esc(u.t)} (${c} từ)</option>`;
-          })
-        : []),
+      `<option value="all"${srsState.unit === 'all' ? ' selected' : ''}>Tất cả bài ${curLv} (${all.length} từ)</option>`,
+      ...lvlUnits.map((u) => {
+        const c = all.filter((x) => x.u === u.n).length;
+        return `<option value="${u.n}"${String(srsState.unit) === String(u.n) ? ' selected' : ''}>${esc(u.u)}: ${esc(u.t)} (${c} từ)</option>`;
+      }),
     ].join('');
 
     const mastered = pool.filter((x) => db[x.w] && db[x.w].iv >= 5).length;
@@ -83,10 +117,10 @@
       const rec = card ? db[card.w] : null;
       const gBadge =
         card && card.g === 'm'
-          ? '<span class="g-tag" style="background:var(--pale);color:var(--fill)">♂ Giống đực (le / un)</span>'
+          ? '<span class="g-tag" style="background:var(--pale);color:var(--lav)">♂ Giống đực (le / un)</span>'
           : card && card.g === 'f'
             ? '<span class="g-tag" style="background:#fde8e4;color:var(--act)">♀ Giống cái (la / une)</span>'
-            : '<span class="g-tag">Từ / cụm từ A1</span>';
+            : `<span class="g-tag">Từ / cụm từ ${curLv}</span>`;
       bodyHtml = card
         ? `<section class="card ed-fc-wrap">
             <p class="kick">${duePool.length ? `Cần ôn hôm nay: ${duePool.length} thẻ` : '🎉 Đã ôn hết thẻ đến hạn! Đang ôn lại toàn bộ'} · Đã thuộc: ${mastered}/${pool.length}</p>
@@ -121,7 +155,7 @@
       const isOk = noun && srsState.gPick === noun.g;
       bodyHtml = noun
         ? `<section class="card ed-fc-wrap">
-            <p class="kick">Luyện giống danh từ (le / la · un / une) · Đúng: ${srsState.gOk}/${srsState.gTot} · Kho ${nounPool.length} danh từ</p>
+            <p class="kick">Luyện giống danh từ (le / la · un / une) · Đúng: ${srsState.gOk}/${srsState.gTot} · Kho ${nounPool.length} danh từ ${curLv}</p>
             <div class="fc" style="margin-top:10px">
               <span class="g-tag">Chọn giống đúng cho danh từ sau</span>
               <span class="fr" lang="fr" style="font-size:26px">${answered ? esc(noun.w) : `___ ${esc(bare)}`}</span>
@@ -131,7 +165,7 @@
             ${
               !answered
                 ? `<div class="two" style="margin-top:14px">
-                    <button type="button" class="go" data-gpick="m" style="margin:0;background:var(--fill)">♂ Giống đực (un / le${isVowel ? " · l'" : ''})</button>
+                    <button type="button" class="go" data-gpick="m" style="margin:0;background:var(--lav)">♂ Giống đực (un / le${isVowel ? " · l'" : ''})</button>
                     <button type="button" class="go" data-gpick="f" style="margin:0;background:var(--act)">♀ Giống cái (une / la${isVowel ? " · l'" : ''})</button>
                   </div>`
                 : `<div class="fb ${isOk ? 'ok' : 'no'}" style="margin-top:12px">
@@ -153,18 +187,34 @@
     }
 
     appEl.innerHTML = `
-      <div class="bar"><a class="back" href="#luyen-tap">‹ Luyện tập</a><span class="crumb">Flashcard SRS &amp; Giống le/la</span></div>
+      <div class="bar"><a class="back" href="#luyen-tap">‹ Luyện tập</a><span class="crumb">Flashcard SRS &amp; Giống le/la (${allVoc.length} từ A1–B2)</span></div>
       <section class="card">
         <div class="two" style="margin-bottom:10px">
-          <button type="button" class="chip" id="m-srs" aria-pressed="${srsState.mode === 'srs'}">🃏 Flashcard SRS (${all.length} từ)</button>
-          <button type="button" class="chip" id="m-gen" aria-pressed="${srsState.mode === 'gen'}">♂♀ Luyện giống le/la (${nounPool.length})</button>
+          <button type="button" class="chip" id="m-srs" aria-pressed="${srsState.mode === 'srs'}">🃏 Flashcard SRS (${all.length})</button>
+          <button type="button" class="chip" id="m-gen" aria-pressed="${srsState.mode === 'gen'}">♂♀ Giống le/la (${nounPool.length})</button>
         </div>
-        <label style="display:block;font-size:13.5px;font-weight:600;color:var(--soft)">Lọc theo bài ÉDITO A1:
-          <select id="srs-unit" style="margin-top:6px;width:100%;padding:9px 12px;border:1.5px solid var(--rule);border-radius:10px;background:var(--card);color:var(--ink);font:inherit">${unitOpts}</select>
-        </label>
+        <div class="two">
+          <label style="display:block;font-size:13px;font-weight:600;color:var(--soft)">Trình độ
+            <select id="srs-lvl" style="margin-top:4px;width:100%;padding:8px 10px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);font:600 14px inherit">
+              ${['A1', 'A2', 'B1', 'B2'].map((lv) => `<option value="${lv}"${lv === curLv ? ' selected' : ''}>ÉDITO ${lv} (${allVoc.filter((x) => x.lvl === lv).length} từ)</option>`).join('')}
+            </select>
+          </label>
+          <label style="display:block;font-size:13px;font-weight:600;color:var(--soft)">Bài học
+            <select id="srs-unit" style="margin-top:4px;width:100%;padding:8px 10px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);font:600 14px inherit">${unitOpts}</select>
+          </label>
+        </div>
       </section>
       ${bodyHtml}`;
 
+    document.getElementById('srs-lvl').onchange = (e) => {
+      srsState.lvl = e.target.value;
+      srsState.unit = 'all';
+      srsState.idx = 0;
+      srsState.flip = false;
+      srsState.gIdx = 0;
+      srsState.gPick = null;
+      renderFlashcards(appEl, api);
+    };
     document.getElementById('m-srs').onclick = () => {
       srsState.mode = 'srs';
       srsState.flip = false;
@@ -506,31 +556,61 @@
   /* ============================================================
      4. ĐỌC HIỂU 20 BÀI A1 (#doc-hieu)
      ============================================================ */
-  let docState = { cur: 0, picks: {}, checked: false, showVi: false };
+  let docState = { lvl: localStorage.getItem('phap-edito-lvl') || 'A1', cur: 0, picks: {}, checked: false, showVi: false };
+
+  function getReadingsByLevel(lv) {
+    if (lv === 'A1') {
+      const R = typeof READINGS !== 'undefined' ? READINGS : {};
+      return Object.keys(R).map((k, i) => ({ ...R[k], id: k, label: `Bài ${i + 1}: ${R[k].title || k}` }));
+    }
+    const BAI = window.EDITO_BAI || {};
+    const units = (typeof EDITO_UNITS !== 'undefined' ? EDITO_UNITS : []).filter((u) => (u.lvl || 'A1') === lv);
+    const out = [];
+    for (const u of units) {
+      const b = BAI[u.n];
+      if (!b || !b.docs) continue;
+      for (const d of b.docs) {
+        const text = (d.l || []).map((x) => (x[0] ? `${x[0]} : ${x[1]}` : x[1])).join('\n');
+        const vi = (d.l || []).map((x) => x[2]).filter(Boolean).join('\n');
+        const q = (d.q || []).map((qq) => [qq.q, qq.o, qq.a, qq.w]);
+        out.push({ id: `${u.n}-${d.id}`, kind: `${lv} · ${u.u}`, title: d.t, text, vi, q, label: `${u.u} (${d.id}): ${d.t}` });
+      }
+    }
+    return out;
+  }
 
   function renderReadings(appEl, api) {
     const { say } = api;
-    const keys = typeof READINGS !== 'undefined' ? Object.keys(READINGS) : [];
-    const k = keys[docState.cur] || keys[0];
-    const r = k ? READINGS[k] : null;
-    if (!r) {
+    const curLv = ['A1', 'A2', 'B1', 'B2'].includes(docState.lvl) ? docState.lvl : 'A1';
+    const items = getReadingsByLevel(curLv);
+    if (!items.length) {
       appEl.innerHTML = '<section class="card"><p class="note">Chưa có dữ liệu bài đọc.</p></section>';
       return;
     }
+    const curIdx = docState.cur % items.length;
+    const r = items[curIdx];
     const qs = r.q || [];
     const score = docState.checked ? qs.filter((q, i) => docState.picks[i] === q[2]).length : 0;
 
     appEl.innerHTML = `
-      <div class="bar"><a class="back" href="#luyen-tap">‹ Luyện tập</a><span class="crumb">Đọc hiểu A1 · ${keys.length} văn bản</span></div>
+      <div class="bar"><a class="back" href="#luyen-tap">‹ Luyện tập</a><span class="crumb">Đọc hiểu ${curLv} · ${items.length} văn bản</span></div>
       <section class="card">
-        <p class="kick">Chọn văn bản đọc hiểu (${keys.length} bài chuẩn DELF A1)</p>
-        <div class="chips" style="margin-top:8px">
-          ${keys.map((key, i) => `<button type="button" class="chip" data-dk="${i}" aria-pressed="${i === docState.cur}">Bài ${i + 1}</button>`).join('')}
+        <div class="two">
+          <label style="display:block;font-size:13px;font-weight:600;color:var(--soft)">Trình độ
+            <select id="d-lvl" style="margin-top:4px;width:100%;padding:8px 10px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);font:600 14px inherit">
+              ${['A1', 'A2', 'B1', 'B2'].map((lv) => `<option value="${lv}"${lv === curLv ? ' selected' : ''}>DELF / ÉDITO ${lv} (${getReadingsByLevel(lv).length} bài)</option>`).join('')}
+            </select>
+          </label>
+          <label style="display:block;font-size:13px;font-weight:600;color:var(--soft)">Chọn văn bản
+            <select id="d-sel" style="margin-top:4px;width:100%;padding:8px 10px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);font:600 14px inherit">
+              ${items.map((it, i) => `<option value="${i}"${i === curIdx ? ' selected' : ''}>${esc(it.label)}</option>`).join('')}
+            </select>
+          </label>
         </div>
       </section>
       <section class="card">
-        <p class="kick">${esc(r.kind || 'Văn bản A1')}</p>
-        <h3 style="margin:4px 0 10px">${esc(r.title || `Bài đọc ${docState.cur + 1}`)}</h3>
+        <p class="kick">${esc(r.kind || `Văn bản ${curLv}`)}</p>
+        <h3 style="margin:4px 0 10px">${esc(r.title || `Bài đọc ${curIdx + 1}`)}</h3>
         <div style="padding:14px;border-radius:12px;border:1.5px solid var(--rule);background:var(--bg);margin-bottom:14px">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
             <div lang="fr" style="white-space:pre-line;line-height:1.7;font-size:15.5px">${esc(r.text || '')}</div>
@@ -565,12 +645,14 @@
         </div>
       </section>`;
 
-    appEl.querySelectorAll('[data-dk]').forEach((b) => {
-      b.onclick = () => {
-        docState = { cur: +b.dataset.dk, picks: {}, checked: false, showVi: false };
-        renderReadings(appEl, api);
-      };
-    });
+    document.getElementById('d-lvl').onchange = (e) => {
+      docState = { lvl: e.target.value, cur: 0, picks: {}, checked: false, showVi: false };
+      renderReadings(appEl, api);
+    };
+    document.getElementById('d-sel').onchange = (e) => {
+      docState = { lvl: curLv, cur: +e.target.value, picks: {}, checked: false, showVi: false };
+      renderReadings(appEl, api);
+    };
     appEl.querySelectorAll('[data-dq]').forEach((b) => {
       b.onclick = () => {
         if (docState.checked) return;
@@ -588,7 +670,7 @@
     const dn = document.getElementById('d-next');
     if (dn) {
       dn.onclick = () => {
-        docState = { cur: (docState.cur + 1) % keys.length, picks: {}, checked: false, showVi: false };
+        docState = { lvl: curLv, cur: (curIdx + 1) % items.length, picks: {}, checked: false, showVi: false };
         renderReadings(appEl, api);
       };
     }
@@ -608,5 +690,6 @@
     readings: renderReadings,
     getDueCount,
     getMasteredCount,
+    getTotalVocabCount,
   };
 })();

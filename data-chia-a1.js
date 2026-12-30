@@ -7,13 +7,17 @@
    5. Passé composé với avoir
    6. Passé composé với être (kèm hợp giống & số) */
 const CHIA_GROUPS = [
-  { id: 'all', name: 'Trộn tất cả (6 nhóm)' },
-  { id: 'er', name: 'Nhóm 1 (-er) & Phản thân' },
-  { id: 'ir', name: 'Nhóm 2 (-ir)' },
-  { id: 'irr', name: 'Nhóm 3 cốt lõi (Hiện tại)' },
-  { id: 'proche', name: 'Futur proche · Passé récent · Tiếp diễn' },
-  { id: 'pc_avoir', name: 'Passé composé (avoir)' },
-  { id: 'pc_etre', name: 'Passé composé (être + hợp giống/số)' },
+  { id: 'all', name: 'Trộn tất cả (A1–B2 · 10 nhóm)' },
+  { id: 'er', name: 'A1 · Nhóm 1 (-er) & Phản thân' },
+  { id: 'ir', name: 'A1 · Nhóm 2 (-ir)' },
+  { id: 'irr', name: 'A1 · Nhóm 3 cốt lõi (Hiện tại)' },
+  { id: 'proche', name: 'A1 · Futur proche · Passé récent · Tiếp diễn' },
+  { id: 'pc_avoir', name: 'A1 · Passé composé (avoir)' },
+  { id: 'pc_etre', name: 'A1 · Passé composé (être + hợp giống/số)' },
+  { id: 'imparfait', name: 'A2 · Imparfait (Quá khứ miêu tả)' },
+  { id: 'futur', name: 'A2 · Futur simple (Tương lai đơn)' },
+  { id: 'cond', name: 'A2–B1 · Conditionnel présent (Điều kiện)' },
+  { id: 'subj', name: 'B1–B2 · Subjonctif présent (Giả định)' },
 ];
 
 const CHIA_ITEMS = [
@@ -100,4 +104,45 @@ const CHIA_ITEMS = [
   { g: 'pc_etre', v: 'naître', t: 'Passé composé (nữ)', pre: 'Ma sœur ', post: ' en 2002.', ans: 'est née', o: ['est né', 'est née', 'a né', 'est naît'], tip: 'Naître → né (nữ: est née).' },
   { g: 'pc_etre', v: 'se lever', t: 'Passé composé (nữ)', pre: 'Ce matin, elle ', post: ' à 7 heures.', ans: "s'est levée", o: ["s'a levé", "s'est levé", "s'est levée", 'est se levée'], tip: 'Mọi động từ phản thân đều đi với être → elle s’est levée.' },
   { g: 'pc_etre', v: 'se promener', t: 'Passé composé (số nhiều)', pre: 'Ils ', post: ' dans le parc.', ans: 'se sont promenés', o: ['se sont promené', 'se sont promenés', 'ont se promené', 'sont promenés'], tip: 'Ils se sont promenés (hợp số nhiều -s).' },
+
+  // 7. A2 · Imparfait (8 câu)
+  { g: 'imparfait', v: 'être', t: 'Imparfait (A2)', pre: 'Quand j’', post: ' enfant, je vivais à la campagne.', ans: 'étais', o: ['étais', 'suis', 'serai', 'ai été'], tip: 'Être là ngoại lệ duy nhất ở Imparfait: gốc ét- + -ais/-ait/-ions/-iez/-aient.' },
+  { g: 'imparfait', v: 'avoir', t: 'Imparfait (A2)', pre: 'Nous ', post: ' un petit chien très drôle.', ans: 'avions', o: ['avons', 'avions', 'aurons', 'ayons'], tip: 'Gốc ngôi nous (avons → av-) + -ions → nous avions.' },
+  { g: 'imparfait', v: 'faire', t: 'Imparfait (A2)', pre: 'Il ', post: ' beau quand nous sommes sortis.', ans: 'faisait', o: ['fait', 'faisait', 'fera', 'a fait'], tip: 'Faire → gốc fais- → il faisait (đọc [fəzɛ]).' },
+  { g: 'imparfait', v: 'finir', t: 'Imparfait (A2)', pre: 'Autrefois, ils ', post: ' l’école à 16 heures.', ans: 'finissaient', o: ['finaient', 'finissaient', 'finiront', 'finissent'], tip: 'Nhóm 2 (-ir) giữ -iss- từ nous finissons → ils finissaient.' },
+  { g: 'imparfait', v: 'prendre', t: 'Imparfait (A2)', pre: 'Chaque été, nous ', post: ' le train pour la mer.', ans: 'prenions', o: ['prendions', 'prenions', 'prendrons', 'prenons'], tip: 'Nous prenons → gốc pren- + -ions → nous prenions.' },
+  { g: 'imparfait', v: 'manger', t: 'Imparfait (A2)', pre: 'Tu ', post: ' souvent des crêpes chez ta grand-mère.', ans: 'mangeais', o: ['mangais', 'mangeais', 'mangeras', 'manges'], tip: 'Động từ -ger giữ chữ e trước a: je mangeais, tu mangeais.' },
+  { g: 'imparfait', v: 'voir', t: 'Imparfait (A2)', pre: 'De ma fenêtre, je ', post: ' toute la vallée.', ans: 'voyais', o: ['voiais', 'voyais', 'verrai', 'vois'], tip: 'Nous voyons → gốc voy- → je voyais.' },
+  { g: 'imparfait', v: 'pouvoir', t: 'Imparfait (A2)', pre: 'Avant, on ne ', post: ' pas réserver en ligne.', ans: 'pouvait', o: ['peut', 'pouvait', 'pourra', 'puisse'], tip: 'Nous pouvons → gốc pouv- → on pouvait.' },
+
+  // 8. A2 · Futur simple (8 câu)
+  { g: 'futur', v: 'parler', t: 'Futur simple (A2)', pre: 'Dans un an, je ', post: ' français couramment.', ans: 'parlerai', o: ['parlerai', 'parlerais', 'parlais', 'parle'], tip: 'Futur simple = nguyên mẫu + -ai/-as/-a/-ons/-ez/-ont.' },
+  { g: 'futur', v: 'être', t: 'Futur simple (A2)', pre: 'Demain, nous ', post: ' très occupés.', ans: 'serons', o: ['sommes', 'étions', 'serons', 'serions'], tip: 'Bất quy tắc: être → gốc ser- → nous serons.' },
+  { g: 'futur', v: 'avoir', t: 'Futur simple (A2)', pre: 'Tu ', post: ' vite de ses nouvelles.', ans: 'auras', o: ['as', 'avais', 'auras', 'aurais'], tip: 'Bất quy tắc: avoir → gốc aur- → tu auras.' },
+  { g: 'futur', v: 'aller', t: 'Futur simple (A2)', pre: 'L’été prochain, ils ', post: ' en Bretagne.', ans: 'iront', o: ['vont', 'allaient', 'iront', 'iraient'], tip: 'Bất quy tắc: aller → gốc ir- → ils iront.' },
+  { g: 'futur', v: 'faire', t: 'Futur simple (A2)', pre: 'Qu’est-ce que vous ', post: ' ce week-end ?', ans: 'ferez', o: ['faites', 'ferez', 'feriez', 'faisiez'], tip: 'Bất quy tắc: faire → gốc fer- → vous ferez.' },
+  { g: 'futur', v: 'pouvoir', t: 'Futur simple (A2)', pre: 'Elle ', post: ' venir nous voir samedi.', ans: 'pourra', o: ['peut', 'pouvait', 'pourra', 'pourrait'], tip: 'Pouvoir → gốc pourr- (2 chữ r) → elle pourra.' },
+  { g: 'futur', v: 'venir', t: 'Futur simple (A2)', pre: 'Je te promets que je ', post: ' à ta fête.', ans: 'viendrai', o: ['venirai', 'viendrai', 'viendrais', 'viens'], tip: 'Venir → gốc viendr- → je viendrai.' },
+  { g: 'futur', v: 'voir', t: 'Futur simple (A2)', pre: 'Nous ', post: ' bien ce qui se passera.', ans: 'verrons', o: ['voirons', 'verrons', 'verrions', 'voyons'], tip: 'Voir → gốc verr- (2 chữ r) → nous verrons.' },
+
+  // 9. A2–B1 · Conditionnel présent (8 câu)
+  { g: 'cond', v: 'vouloir', t: 'Conditionnel (A2–B1)', pre: 'Je ', post: ' réserver une table pour deux.', ans: 'voudrais', o: ['veux', 'voudrai', 'voudrais', 'voulais'], tip: 'Gốc Futur (voudr-) + đuôi Imparfait (-ais) → je voudrais.' },
+  { g: 'cond', v: 'pouvoir', t: 'Conditionnel (A2–B1)', pre: '', post: '-vous me renseigner, s’il vous plaît ?', ans: 'Pourriez', o: ['Pouvez', 'Pourrez', 'Pourriez', 'Pouviez'], tip: 'Yêu cầu lịch sự: pouvoir → Pourriez-vous… ?' },
+  { g: 'cond', v: 'devoir', t: 'Conditionnel (A2–B1)', pre: 'À ta place, tu ', post: ' te reposer un peu.', ans: 'devrais', o: ['dois', 'devras', 'devrais', 'devais'], tip: 'Lời khuyên nhẹ nhàng: devoir → tu devrais.' },
+  { g: 'cond', v: 'être', t: 'Conditionnel (A2–B1)', pre: 'Si tu venais samedi, ce ', post: ' génial !', ans: 'serait', o: ['est', 'sera', 'serait', 'soit'], tip: 'Si + Imparfait → Conditionnel présent: ce serait.' },
+  { g: 'cond', v: 'avoir', t: 'Conditionnel (A2–B1)', pre: 'Sans voiture, nous ', post: ' moins de dépenses.', ans: 'aurions', o: ['avons', 'aurons', 'aurions', 'ayons'], tip: 'Avoir → gốc aur- + -ions → nous aurions.' },
+  { g: 'cond', v: 'aimer', t: 'Conditionnel (A2–B1)', pre: 'J’', post: ' découvrir le Québec un jour.', ans: 'aimerais', o: ['aime', 'aimerai', 'aimerais', 'aimais'], tip: 'Ước muốn: j’aimerais (nhớ có chữ -s cuối).' },
+  { g: 'cond', v: 'faire', t: 'Conditionnel (A2–B1)', pre: 'Si j’avais le temps, je ', post: ' du théâtre.', ans: 'ferais', o: ['fais', 'ferai', 'ferais', 'faisais'], tip: 'Si + avais → je ferais.' },
+  { g: 'cond', v: 'aller', t: 'Conditionnel (A2–B1)', pre: 'Au cas où il pleuvrait, nous ', post: ' au musée.', ans: 'irions', o: ['allons', 'irons', 'irions', 'allions'], tip: 'Au cas où + Conditionnel → nous irions.' },
+
+  // 10. B1–B2 · Subjonctif présent (8 câu)
+  { g: 'subj', v: 'être', t: 'Subjonctif (B1–B2)', pre: 'Je suis ravi que vous ', post: ' présents ce soir.', ans: 'soyez', o: ['êtes', 'serez', 'soyez', 'seriez'], tip: 'Être bất quy tắc ở Subjonctif: que je sois, que nous soyons, que vous soyez.' },
+  { g: 'subj', v: 'avoir', t: 'Subjonctif (B1–B2)', pre: 'Bien qu’il ', post: ' peu de temps, il s’engage.', ans: 'ait', o: ['a', 'aura', 'ait', 'avait'], tip: 'Bien que + Subjonctif: avoir → qu’il ait.' },
+  { g: 'subj', v: 'faire', t: 'Subjonctif (B1–B2)', pre: 'Il faut que nous ', post: ' un effort ensemble.', ans: 'fassions', o: ['faisons', 'ferons', 'fassions', 'ferions'], tip: 'Faire ở Subjonctif gốc fass- → que nous fassions.' },
+  { g: 'subj', v: 'pouvoir', t: 'Subjonctif (B1–B2)', pre: 'Je doute qu’ils ', post: ' tout finir avant midi.', ans: 'puissent', o: ['peuvent', 'pourront', 'puissent', 'pouvaient'], tip: 'Douter que + Subjonctif: pouvoir → qu’ils puissent.' },
+  { g: 'subj', v: 'aller', t: 'Subjonctif (B1–B2)', pre: 'Il est urgent que tu ', post: ' voir un médecin.', ans: 'ailles', o: ['vas', 'iras', 'ailles', 'allais'], tip: 'Aller ở Subjonctif: que j’aille, que tu ailles, qu’il aille (nhưng que nous allions).' },
+  { g: 'subj', v: 'savoir', t: 'Subjonctif (B1–B2)', pre: 'Je te préviens pour que tu ', post: ' la vérité.', ans: 'saches', o: ['sais', 'sauras', 'saches', 'savais'], tip: 'Pour que + Subjonctif: savoir → gốc sach- → que tu saches.' },
+  { g: 'subj', v: 'venir', t: 'Subjonctif (B1–B2)', pre: 'Nous souhaitons qu’elle ', post: ' à la réunion.', ans: 'vienne', o: ['vient', 'viendra', 'vienne', 'venait'], tip: 'Gốc ils viennent → qu’elle vienne.' },
+  { g: 'subj', v: 'prendre', t: 'Subjonctif (B1–B2)', pre: 'Avant que nous ', post: ' une décision, discutons-en.', ans: 'prenions', o: ['prenons', 'prendrons', 'prenions', 'prennions'], tip: 'Avant que + Subjonctif: ngôi nous/vous giống Imparfait → que nous prenions.' },
 ];
+

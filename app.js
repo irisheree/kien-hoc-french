@@ -743,20 +743,83 @@
     );
   }
   const LVL_ROADMAP = [
-    { lv: 'A1', badge: 'Giai đoạn 1 · Khởi đầu', time: '14 tuần · ~60 giờ', goal: 'Phát âm chuẩn, chào hỏi, mua sắm, hỏi đường, thì Hiện tại & Passé composé cơ bản.' },
-    { lv: 'A2', badge: 'Giai đoạn 2 · Giao tiếp độc lập', time: '12 bài · ~70 giờ', goal: 'Kể chuyện quá khứ (Imparfait / Passé composé), Tương lai, Điều kiện hiện tại, đại từ COD/COI/y/en.' },
-    { lv: 'B1', badge: 'Giai đoạn 3 · Tự tin tranh luận', time: '12 bài · ~90 giờ', goal: 'Subjonctif, Plus-que-parfait, Câu gián tiếp quá khứ, Bị động, lập luận bảo vệ quan điểm DELF B1.' },
-    { lv: 'B2', badge: 'Giai đoạn 4 · Học thuật & Phản biện', time: '12 bài · ~100 giờ', goal: 'Nhượng bộ & giả thuyết phức hợp, danh từ hóa báo chí, văn phong trang trọng & nghị luận DELF B2.' },
+    { lv: 'A1', badge: 'Giai đoạn 1 · Khởi đầu', time: '14 bài · ~60 giờ', goal: 'Phát âm chuẩn, chào hỏi, đời sống hằng ngày, Hiện tại & Passé composé.' },
+    { lv: 'A2', badge: 'Giai đoạn 2 · Giao tiếp độc lập', time: '12 bài · ~70 giờ', goal: 'Imparfait / Passé composé, Tương lai, Điều kiện hiện tại, đại từ COD/COI/y/en.' },
+    { lv: 'B1', badge: 'Giai đoạn 3 · Tự tin tranh luận', time: '12 bài · ~90 giờ', goal: 'Subjonctif, Plus-que-parfait, Câu gián tiếp quá khứ, Bị động & lập luận DELF B1.' },
+    { lv: 'B2', badge: 'Giai đoạn 4 · Học thuật & Phản biện', time: '12 bài · ~100 giờ', goal: 'Nhượng bộ & giả thuyết phức hợp, danh từ hóa báo chí & nghị luận DELF B2.' },
   ];
+
+  const PRAC_CYCLE = [
+    ['the-tu', '🃏 Thẻ từ SRS'],
+    ['chia-dong-tu', '⚡ Chia động từ'],
+    ['doc-hieu', '📄 Đọc hiểu'],
+    ['luyen-viet', '✍️ Luyện viết'],
+    ['luyen-noi', '🎙️ Luyện nói'],
+  ];
+
+  function readJsonLS(k, d) {
+    try {
+      return JSON.parse(localStorage.getItem(k) || '') || d;
+    } catch {
+      return d;
+    }
+  }
+
+  function unitFlow(u, idx, st) {
+    const BAI = window.EDITO_BAI || {};
+    const gv = readJsonLS('phap-game-vui', {});
+    const srs = readJsonLS('phap-srs', {});
+    const b = BAI[u.n];
+    const ud = st.unitDone(u.n);
+    const ut = st.unitTotal(u.n);
+    const lesDone = ud >= ut;
+    const gameKeys = b ? Object.keys({ ...b.tro, the: {} }) : [];
+    const gameDoneCount = b ? gameKeys.filter((k) => gv[`${b.ma}-${k}`]?.xong).length : 0;
+    const gameDone = b ? gameDoneCount > 0 : lesDone;
+    const gameHref = b ? `#game-${b.ma}-${gameKeys.find((k) => !gv[`${b.ma}-${k}`]?.xong) || gameKeys[0]}` : '#game-vui';
+    const [pHash, pLabel] = (u.lvl || 'A1') === 'A1' && idx % 4 === 1 ? ['luyen-nghe', '🎧 Nghe CO'] : PRAC_CYCLE[idx % PRAC_CYCLE.length];
+    const vocWords = b ? b.vocab.flatMap((g) => g.l.map((x) => x[0].replace(/\s*\([mf, ]+\)/g, '').trim())) : (u.v || []).map((x) => x.w);
+    const srsTouched = vocWords.filter((w) => srs[w]).length;
+    const pracDone = srsTouched >= 3 || (lesDone && gameDone);
+    const allDone = lesDone && gameDone;
+    return { b, ud, ut, lesDone, gameDone, gameDoneCount, gameTotal: gameKeys.length, gameHref, pHash, pLabel, pracDone, allDone };
+  }
+
+  function nextRoadmapStep(lv) {
+    const ev = window.EDITO_VIEW;
+    const st = ev?.getStats ? ev.getStats(lv) : null;
+    if (!st) return null;
+    for (let idx = 0; idx < st.units.length; idx++) {
+      const u = st.units[idx];
+      const f = unitFlow(u, idx, st);
+      if (!f.lesDone) {
+        const nextStage = f.ud + 1;
+        return {
+          type: 'lesson',
+          u,
+          idx,
+          i: nextStage,
+          isBai: !!f.b,
+          stage: f.b?.chang?.[nextStage - 1] || null,
+          ut: f.ut,
+          flow: f,
+        };
+      }
+      if (!f.gameDone && f.b) {
+        return { type: 'game', u, idx, flow: f };
+      }
+    }
+    return null;
+  }
 
   function todayView() {
     const ev = window.EDITO_VIEW;
     const curLv = ev?.getLevel ? ev.getLevel() : 'A1';
     const st = ev?.getStats ? ev.getStats(curLv) : { lvl: 'A1', done: 0, total: 1, next: null, units: [], levels: {} };
     const pct = Math.round((st.done / (st.total || 1)) * 100);
-    const due = window.LUYEN_MOI?.getDueCount ? window.LUYEN_MOI.getDueCount() : 0;
+    const due = window.LUYEN_MOI?.getDueCount ? window.LUYEN_MOI.getDueCount(curLv) : 0;
     const mastered = window.LUYEN_MOI?.getMasteredCount ? window.LUYEN_MOI.getMasteredCount() : 0;
-    const nx = st.next;
+    const step = nextRoadmapStep(curLv);
     const lvlBar = `<div class="ed-lvl-pick" style="margin:12px 0">
       <label>
         <span>Trình độ</span>
@@ -771,29 +834,38 @@
     </div>`;
 
     let todayBox = '';
-    if (nx) {
-      const unitHref = `#edito-${nx.u.n}${nx.isBai ? `-${nx.i}` : ''}`;
-      const unitTot = st.unitTotal ? st.unitTotal(nx.u.n) : 6;
-      const stageDesc = nx.stage
-        ? `<p style="margin-top:8px"><b>Chặng ${nx.i}/${unitTot}:</b> ${esc(nx.stage.t)}</p>
-           ${nx.stage.noi ? `<div class="row" style="margin-top:8px"><div>${fr(nx.stage.noi)}</div>${say(nx.stage.noi)}</div>` : ''}`
-        : nx.u.days?.[nx.i - 1]
+    if (step && step.type === 'lesson') {
+      const unitHref = `#edito-${step.u.n}${step.isBai ? `-${step.i}` : ''}`;
+      const stageDesc = step.stage
+        ? `<p style="margin-top:8px"><b>Chặng ${step.i}/${step.ut}:</b> ${esc(step.stage.t)}</p>
+           ${step.stage.noi ? `<div class="row" style="margin-top:8px"><div>${fr(step.stage.noi)}</div>${say(step.stage.noi)}</div>` : ''}`
+        : step.u.days?.[step.i - 1]
           ? `<ul class="do" style="margin:10px 0">
-               <li><span>• 30 phút đầu: ${esc(nx.u.days[nx.i - 1][0])}</span></li>
-               <li><span>• 30 phút sau: ${esc(nx.u.days[nx.i - 1][1])}</span></li>
+               <li><span>• 30 phút đầu: ${esc(step.u.days[step.i - 1][0])}</span></li>
+               <li><span>• 30 phút sau: ${esc(step.u.days[step.i - 1][1])}</span></li>
              </ul>`
           : '';
-      todayBox = `<p class="kick">Hôm nay · ÉDITO ${curLv} · ${nx.isBai ? `Chặng ${nx.i}/${unitTot}` : `Ngày ${nx.i}/${unitTot}`}</p>
-        <h2>${esc(nx.u.u)}: <span lang="fr">${typo(nx.u.t)}</span></h2>
-        <p class="vi" style="margin-top:4px">${esc(nx.u.vi)}</p>
+      todayBox = `<p class="kick">Tiếp theo trên Lộ trình · ÉDITO ${curLv} · ${step.isBai ? `Chặng ${step.i}/${step.ut}` : `Ngày ${step.i}/${step.ut}`}</p>
+        <h2>${esc(step.u.u)}: <span lang="fr">${typo(step.u.t)}</span></h2>
+        <p class="vi" style="margin-top:4px">${esc(step.u.vi)}</p>
         ${stageDesc}
         <div class="btn-row" style="margin-top:12px">
-          <a class="go" href="${unitHref}" style="margin:0">Học tiếp: ${esc(nx.u.u)} · ${nx.isBai ? 'Chặng' : 'Ngày'} ${nx.i} ›</a>
-          <a class="chip" href="#lo-trinh">🗺️ Xem lộ trình A1–B2</a>
+          <a class="go" href="${unitHref}" style="margin:0">Học tiếp: ${esc(step.u.u)} · ${step.isBai ? 'Chặng' : 'Ngày'} ${step.i} ›</a>
+          <a class="chip" href="#lo-trinh">🗺️ Lộ trình ${curLv}</a>
+        </div>`;
+    } else if (step && step.type === 'game') {
+      const nextU = st.units[step.idx + 1];
+      todayBox = `<p class="kick">✓ Đã xong bài học · Bước tiếp theo: Ôn bằng Game vui</p>
+        <h2>🎮 Chơi Game ôn ${esc(step.u.u)}: <span lang="fr">${typo(step.u.t)}</span></h2>
+        <p class="vi" style="margin-top:4px">Hoàn thành 1 trò chơi ngắn để tự động đánh dấu ✓ xong trọn bài trên Lộ trình rồi sang bài kế tiếp.</p>
+        <div class="btn-row" style="margin-top:12px">
+          <a class="go" href="${step.flow.gameHref}" style="margin:0">Chơi Game ôn ${esc(step.u.u)} ›</a>
+          <a class="chip" href="#${step.flow.pHash}">${step.flow.pLabel}</a>
+          ${nextU ? `<a class="chip" href="#edito-${nextU.n}">Sang ${esc(nextU.u)} ›</a>` : ''}
         </div>`;
     } else {
       const nextLv = LVL_ROADMAP[LVL_ROADMAP.findIndex((x) => x.lv === curLv) + 1]?.lv;
-      todayBox = `<h2>🎉 Chúc mừng! Bạn đã hoàn thành trọn bộ ÉDITO ${curLv}!</h2>
+      todayBox = `<h2>🎉 Chúc mừng! Bạn đã hoàn thành trọn lộ trình ÉDITO ${curLv}!</h2>
         <p style="margin-top:6px">${nextLv ? `Bạn đã sẵn sàng bước lên trình độ <b>ÉDITO ${nextLv}</b>.` : 'Bạn đã hoàn thành toàn bộ lộ trình tiếng Pháp từ A1 đến B2!'}</p>
         <div class="btn-row" style="margin-top:12px">
           ${nextLv ? `<button type="button" class="go" id="home-next-lvl" data-next="${nextLv}" style="margin:0">Lên trình độ ÉDITO ${nextLv} ›</button>` : ''}
@@ -818,9 +890,9 @@
       ${TIP}
       <p class="kick" style="margin:18px 0 8px">Ôn nhanh 15 phút mỗi ngày</p>
       <div class="quick-grid">
-        <a class="qtile" href="#the-tu"><span class="qi">🃏</span><b>Flashcard SRS &amp; le/la</b><span>${mastered ? `${mastered} thuộc · ` : ''}${due} thẻ chờ ôn</span></a>
-        <a class="qtile" href="#luyen-nghe"><span class="qi">🎧</span><b>Nghe hiểu (CO)</b><span>8 bài MP3 · 32 câu QCM</span></a>
-        <a class="qtile" href="#chia-dong-tu"><span class="qi">⚡</span><b>Chia động từ</b><span>6 nhóm · 72 câu phản xạ</span></a>
+        <a class="qtile" href="#the-tu"><span class="qi">🃏</span><b>Flashcard SRS (${curLv})</b><span>${due} thẻ chờ ôn · ${mastered} đã thuộc</span></a>
+        <a class="qtile" href="#chia-dong-tu"><span class="qi">⚡</span><b>Chia động từ A1–B2</b><span>10 nhóm · 104 câu phản xạ</span></a>
+        <a class="qtile" href="#doc-hieu"><span class="qi">📄</span><b>Đọc hiểu A1–B2</b><span>128 văn bản tự chấm</span></a>
         <a class="qtile" href="#game-vui"><span class="qi">🎮</span><b>Game vui A1–B2</b><span>Lật thẻ · Câu đố · Ô chữ</span></a>
       </div>`);
 
@@ -843,64 +915,88 @@
   function roadmapView() {
     const ev = window.EDITO_VIEW;
     const curLv = ev?.getLevel ? ev.getLevel() : 'A1';
-    const allStats = LVL_ROADMAP.map((r) => ({ ...r, st: ev?.getStats ? ev.getStats(r.lv) : { done: 0, total: 1, units: [], unitDone: () => 0, unitTotal: () => 3 } }));
-    const grandDone = allStats.reduce((s, x) => s + x.st.done, 0);
-    const grandTot = allStats.reduce((s, x) => s + x.st.total, 0) || 1;
+    const meta = LVL_ROADMAP.find((r) => r.lv === curLv) || LVL_ROADMAP[0];
+    const st = ev?.getStats ? ev.getStats(curLv) : { done: 0, total: 1, units: [], unitDone: () => 0, unitTotal: () => 3 };
+    const allStats = LVL_ROADMAP.map((r) => ev?.getStats ? ev.getStats(r.lv) : { done: 0, total: 1 });
+    const grandDone = allStats.reduce((s, x) => s + x.done, 0);
+    const grandTot = allStats.reduce((s, x) => s + x.total, 0) || 1;
     const grandPct = Math.round((grandDone / grandTot) * 100);
+    const curPct = Math.round((st.done / (st.total || 1)) * 100);
+    const sk = streak();
+    const activeStep = nextRoadmapStep(curLv);
+    const pronDone = PD.filter((_, i) => P.st[`p${i + 1}-do`] || P.st[`p${i + 1}-am`]).length;
+
+    const step0 = curLv === 'A1'
+      ? `<div class="rm-card${pronDone >= 6 ? ' done' : ''}" style="margin-bottom:10px">
+          <div class="rm-head">
+            <div>
+              <p class="kick">Bước 0 · Khởi động trước khi vào A1</p>
+              <b>🔊 Phát âm chuẩn Pháp &amp; Bảng chữ cái (12 ngày âm)</b>
+            </div>
+            <span class="ed-pill${pronDone >= 6 ? ' ok' : ''}">${pronDone >= 6 ? '✓ Đã luyện' : `${pronDone}/12 ngày`}</span>
+          </div>
+          <div class="rm-pills">
+            <a class="rm-pill${pronDone >= 6 ? ' ok' : ' now'}" href="#phat-am">${pronDone >= 6 ? '✓ ' : ''}🔊 Luyện phát âm &amp; IPA</a>
+            <a class="rm-pill" href="#luyen-so">🔢 Nghe số 0–100</a>
+          </div>
+        </div>`
+      : '';
 
     set(`<div class="ttl">
-        <p class="kick">Lộ trình tự học chuẩn CEFR / DELF · 50 bài học</p>
-        <h2>Lộ trình tiếng Pháp A1 → B2</h2>
-        <p class="vi">Học theo thứ tự từng trình độ ÉDITO, kết hợp ôn từ SRS và Luyện tập mỗi ngày.</p>
+        <h2>Lộ trình học A1 → B2</h2>
+        <p class="vi">Học xong mỗi bài → chơi Game vui → ôn Luyện tập. Hoàn thành bước nào hệ thống <b>tự động tick ✓</b> và cập nhật sang <b>Hôm nay</b>.</p>
       </div>
-      <div class="prog-bar" style="margin-bottom:14px">
+      <div class="ed-lvl-pick">
+        <label>
+          <span>Trình độ</span>
+          <select id="rm-lvl-sel" aria-label="Chọn trình độ Lộ trình">
+            ${LVL_ROADMAP.map((r) => {
+              const ls = ev?.getStats ? ev.getStats(r.lv) : { done: 0, total: 1, units: [] };
+              return `<option value="${r.lv}"${r.lv === curLv ? ' selected' : ''}>${r.lv} · ${r.badge.split('·')[1]?.trim() || r.lv} (${Math.round((ls.done / (ls.total || 1)) * 100)}%)</option>`;
+            }).join('')}
+          </select>
+        </label>
+        <span class="ed-pill${sk.n > 0 ? ' ok' : ''}">🔥 ${sk.n} ngày</span>
+      </div>
+      <div class="prog-bar" style="margin-bottom:12px">
         <div class="prog-main">
-          <div class="prog-top"><span>Tổng tiến độ toàn lộ trình A1–B2: ${grandDone} / ${grandTot} phần</span><small>${grandPct}%</small></div>
-          <div class="prog-track"><div class="prog-fill" style="width:${grandPct}%"></div></div>
+          <div class="prog-top"><span>ÉDITO ${curLv}: ${st.done}/${st.total} phần (${curPct}%) · Toàn A1–B2: ${grandPct}%</span><small>${esc(meta.time)}</small></div>
+          <div class="prog-track"><div class="prog-fill" style="width:${curPct}%"></div></div>
         </div>
       </div>
-      ${allStats
-        .map(({ lv, badge, time, goal, st }) => {
-          const lp = Math.round((st.done / (st.total || 1)) * 100);
-          const isCur = lv === curLv;
-          return `<section class="card" style="margin-bottom:12px${isCur ? ';border-color:var(--fill)' : ''}">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
-              <div>
-                <p class="kick">${esc(badge)} · ${esc(time)}</p>
-                <h3 style="margin:2px 0 4px">ÉDITO ${lv} (${st.units.length} bài)</h3>
+      <p class="vi" style="margin:0 0 12px;font-size:14px"><b>Mục tiêu ${curLv}:</b> ${esc(meta.goal)}</p>
+      ${step0}
+      <div class="rm-list">
+        ${st.units
+          .map((u, idx) => {
+            const f = unitFlow(u, idx, st);
+            const isNow = activeStep && activeStep.u.n === u.n;
+            const lesHref = `#edito-${u.n}${f.b && !f.lesDone ? `-${f.ud + 1}` : ''}`;
+            return `<div class="rm-card${f.allDone ? ' done' : isNow ? ' now' : ''}">
+              <div class="rm-head">
+                <div>
+                  <b>${idx + 1}. ${esc(u.u)}: <span lang="fr">${typo(u.t)}</span></b>
+                  <div class="vi" style="font-size:13px;margin-top:2px">${esc(u.vi)}</div>
+                </div>
+                <span class="ed-pill${f.allDone ? ' ok' : ''}" style="flex-shrink:0">${f.allDone ? '✓ Xong bài' : isNow ? 'Đang học' : `${f.ud}/${f.ut}`}</span>
               </div>
-              <span class="ed-pill${lp === 100 ? ' ok' : ''}">${lp === 100 ? '✓ Hoàn thành' : `${st.done}/${st.total} phần · ${lp}%`}</span>
-            </div>
-            <p class="vi" style="margin:4px 0 10px;font-size:14px">${esc(goal)}</p>
-            <div class="prog-track" style="margin-bottom:12px"><div class="prog-fill" style="width:${lp}%"></div></div>
-            <div class="btn-row" style="margin-top:0">
-              <button type="button" class="${isCur ? 'go' : 'chip'}" data-go-lvl="${lv}" style="margin:0">${isCur ? `Tiếp tục học ÉDITO ${lv} ›` : `Mở ÉDITO ${lv} ›`}</button>
-            </div>
-            <details style="margin-top:10px">
-              <summary style="cursor:pointer;font-size:13.5px;color:var(--ink2)">Xem danh sách ${st.units.length} bài của ${lv}</summary>
-              <div style="display:grid;gap:6px;margin-top:8px">
-                ${st.units
-                  .map((u) => {
-                    const ud = st.unitDone(u.n),
-                      ut = st.unitTotal(u.n);
-                    return `<a href="#edito-${u.n}" style="display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:10px;background:var(--bg2);text-decoration:none;color:inherit;font-size:13.5px">
-                      <span><b>${esc(u.u)}</b>: <span lang="fr">${typo(u.t)}</span></span>
-                      <span class="ed-pill${ud === ut ? ' ok' : ''}" style="flex-shrink:0">${ud === ut ? '✓' : `${ud}/${ut}`}</span>
-                    </a>`;
-                  })
-                  .join('')}
+              <div class="rm-pills">
+                <a class="rm-pill${f.lesDone ? ' ok' : isNow && activeStep.type === 'lesson' ? ' now' : ''}" href="${lesHref}">${f.lesDone ? '✓ Học bài' : `📖 Học (${f.ud}/${f.ut})`}</a>
+                <a class="rm-pill${f.gameDone ? ' ok' : isNow && activeStep.type === 'game' ? ' now' : ''}" href="${f.gameHref}">${f.gameDone ? `✓ Game (${f.gameDoneCount}/${f.gameTotal || 1})` : '🎮 Chơi Game'}</a>
+                <a class="rm-pill${f.pracDone ? ' ok' : ''}" href="#${f.pHash}">${f.pracDone ? '✓ ' : ''}${f.pLabel}</a>
               </div>
-            </details>
-          </section>`;
-        })
-        .join('')}`);
+            </div>`;
+          })
+          .join('')}
+      </div>`);
 
-    app.querySelectorAll('[data-go-lvl]').forEach((b) => {
-      b.onclick = () => {
-        ev?.setLevel?.(b.dataset.goLvl);
-        location.hash = 'giao-trinh';
+    const sel = $('rm-lvl-sel');
+    if (sel) {
+      sel.onchange = () => {
+        ev?.setLevel?.(sel.value);
+        roadmapView();
       };
-    });
+    }
   }
 
   /* ---------- mười hai ngày phát âm ---------- */
@@ -1373,7 +1469,8 @@
     };
   }
   function writingTab() {
-    let part = mem.get('viet-part', 'msg'),
+    let lvl = mem.get('viet-lvl', 'A1'),
+      part = mem.get('viet-part', 'msg'),
       wId = mem.get('viet-id', WRITE_A1[0].id),
       showHints = true;
     const drafts = mem.get('viet', {}),
@@ -1390,11 +1487,43 @@
       ['prof', 'Profession', 'Nghề nghiệp', 'Étudiante'],
     ];
     const ACC = ['é', 'è', 'ê', 'à', 'ù', 'ç', 'ô', 'î', 'û', 'œ', '’'];
+    const TARGETS = { A1: [40, 65, '40–50 từ'], A2: [50, 90, '50–80 từ'], B1: [80, 140, '80–120 từ'], B2: [120, 220, '120–180 từ'] };
     const countWords = (s) => (s.trim() ? s.trim().split(/[\s'’]+/).filter(Boolean).length : 0);
+    const getPrompts = (lv) => {
+      if (lv === 'A1') return WRITE_A1;
+      const units = (window.EDITO_UNITS_BY_LEVEL && window.EDITO_UNITS_BY_LEVEL[lv]) || [];
+      const out = [];
+      units.forEach((u) => {
+        const bai = window.EDITO_BAI && window.EDITO_BAI[u.n];
+        const q = bai && bai.qz && bai.qz.find((x) => x.k === 'viet');
+        if (q) {
+          out.push({
+            id: `${lv.toLowerCase()}-u${u.n}`,
+            t: `${u.u} · ${u.t}`,
+            fr: q.q,
+            vi: `Đề viết tổng hợp ${lv} — ${u.u}: ${u.t}`,
+            tips: [
+              `Áp dụng từ vựng & ngữ pháp trọng tâm của ${u.u} (${lv}).`,
+              `Độ dài mục tiêu: ${(TARGETS[lv] || TARGETS.A2)[2]}.`,
+            ],
+            sample: q.mau || '',
+            sampleVi: q.vi || '',
+          });
+        }
+      });
+      return out.length ? out : WRITE_A1;
+    };
+    const lvlBar = () =>
+      `<div class="g-pick" style="margin:10px 0 12px"><label for="v-lvl">Trình độ:</label><select id="v-lvl" class="ed-sel">
+        <option value="A1"${lvl === 'A1' ? ' selected' : ''}>DELF A1 (Tờ khai + 6 đề)</option>
+        <option value="A2"${lvl === 'A2' ? ' selected' : ''}>DELF A2 (12 đề ÉDITO A2)</option>
+        <option value="B1"${lvl === 'B1' ? ' selected' : ''}>DELF B1 (12 đề ÉDITO B1)</option>
+        <option value="B2"${lvl === 'B2' ? ' selected' : ''}>DELF B2 (12 đề ÉDITO B2)</option>
+      </select></div>`;
     const render = () => {
-      if (part === 'form') {
-        set(`${practiceBar('luyen-viet')}<h2>Luyện viết DELF A1</h2>
-        <div class="chips" style="margin:10px 0 14px">
+      if (lvl === 'A1' && part === 'form') {
+        set(`${practiceBar('luyen-viet')}<h2>Luyện viết DELF A1–B2</h2>${lvlBar()}
+        <div class="chips" style="margin:0 0 14px">
           <button class="chip" data-vp="form" aria-pressed="true">Phần 1: Điền tờ khai (Formulaire)</button>
           <button class="chip" data-vp="msg" aria-pressed="false">Phần 2: Viết 40–50 từ (6 đề)</button>
         </div>
@@ -1441,40 +1570,39 @@
             : '✅ Tuyệt vời! Bạn đã điền đủ 9/9 mục của tờ khai DELF A1.';
         };
       } else {
-        const w = WRITE_A1.find((x) => x.id === wId) || WRITE_A1[0],
+        const list = getPrompts(lvl),
+          w = list.find((x) => x.id === wId) || list[0],
+          [minW, maxW, labelW] = TARGETS[lvl] || TARGETS.A1,
           txt = drafts[w.id] || '',
           wc = countWords(txt);
-        set(`${practiceBar('luyen-viet')}<h2>Luyện viết DELF A1</h2>
-        <div class="chips" style="margin:10px 0 14px">
-          <button class="chip" data-vp="form" aria-pressed="false">Phần 1: Điền tờ khai (Formulaire)</button>
-          <button class="chip" data-vp="msg" aria-pressed="true">Phần 2: Viết 40–50 từ (6 đề)</button>
-        </div>
-        <div class="chips" style="margin-bottom:12px">${WRITE_A1.map((x, i) => `<button class="chip" data-wid="${x.id}" aria-pressed="${x.id === w.id}">${i + 1}. ${x.t}</button>`).join('')}</div>
+        wId = w.id;
+        set(`${practiceBar('luyen-viet')}<h2>Luyện viết DELF A1–B2</h2>${lvlBar()}
+        ${lvl === 'A1' ? `<div class="chips" style="margin:0 0 12px"><button class="chip" data-vp="form" aria-pressed="false">Phần 1: Điền tờ khai (Formulaire)</button><button class="chip" data-vp="msg" aria-pressed="true">Phần 2: Viết 40–50 từ (6 đề)</button></div>` : ''}
+        <div class="g-pick" style="margin:0 0 14px"><label for="v-sel">Chọn đề:</label><select id="v-sel" class="ed-sel">${list
+          .map((x, i) => `<option value="${esc(x.id)}"${x.id === w.id ? ' selected' : ''}>${i + 1}. ${esc(x.t)}${drafts[x.id] && drafts[x.id].trim() ? ' ✓' : ''}</option>`)
+          .join('')}</select></div>
         <section class="card">
-          <p class="kick">Đề viết DELF A1 · 40–50 từ (15/25 điểm)</p>
-          <p class="fr" lang="fr" style="margin-top:6px">${typo(w.fr)}</p>
-          <p class="vi">${esc(w.vi)}</p>
+          <p class="kick">Đề viết DELF ${lvl} · Mục tiêu ${labelW}</p>
+          <p class="${lvl === 'A1' ? 'fr' : ''}"${lvl === 'A1' ? ' lang="fr"' : ''} style="margin-top:6px;font-weight:600">${lvl === 'A1' ? typo(w.fr) : esc(w.fr)}</p>
+          ${w.vi ? `<p class="vi">${esc(w.vi)}</p>` : ''}
           <ul style="margin:8px 0 10px;font-size:14px">${w.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
           <div class="acc-bar" aria-label="Chèn nhanh chữ có dấu tiếng Pháp">${ACC.map((c) => `<button type="button" data-ac="${c}">${c}</button>`).join('')}</div>
           <textarea class="w-area" id="w-in" lang="fr" placeholder="Viết bài tiếng Pháp của bạn tại đây…">${esc(txt)}</textarea>
           <div class="w-meta">
-            <span class="w-cnt${wc >= 40 && wc <= 65 ? ' ok' : ''}" id="w-cnt">${wc} từ ${wc >= 40 && wc <= 65 ? '✓ Đạt chuẩn 40–50 từ' : '(mục tiêu: 40–50 từ)'}</span>
+            <span class="w-cnt${wc >= minW && wc <= maxW ? ' ok' : ''}" id="w-cnt">${wc} từ ${wc >= minW && wc <= maxW ? `✓ Đạt chuẩn ${labelW}` : `(mục tiêu: ${labelW})`}</span>
             <small>Tự động lưu nháp</small>
           </div>
         </section>
         ${TIP}
-        <section class="card">${fold(
-          'Xem bài mẫu tham khảo & nghe đọc',
-          `<div class="read-paper" lang="fr">${esc(w.sample)}<div class="read-vi" lang="vi">${esc(w.sampleVi)}</div></div><div class="chips">${say(w.sample.replace(/\n/g, '. '), 'Nghe bài mẫu')}</div>`,
-        )}</section>`);
+        ${w.sample ? `<section class="card">${fold('Xem bài mẫu tham khảo & nghe đọc', `<div class="read-paper" lang="fr">${esc(w.sample)}<div class="read-vi" lang="vi">${esc(w.sampleVi)}</div></div><div class="chips">${say(w.sample.replace(/\n/g, '. '), 'Nghe bài mẫu')}</div>`)}</section>` : ''}`);
         const ta = $('w-in');
         const upd = () => {
           drafts[w.id] = ta.value;
           mem.set('viet', drafts);
           const n = countWords(ta.value),
             el = $('w-cnt');
-          el.textContent = `${n} từ ${n >= 40 && n <= 65 ? '✓ Đạt chuẩn 40–50 từ' : '(mục tiêu: 40–50 từ)'}`;
-          el.classList.toggle('ok', n >= 40 && n <= 65);
+          el.textContent = `${n} từ ${n >= minW && n <= maxW ? `✓ Đạt chuẩn ${labelW}` : `(mục tiêu: ${labelW})`}`;
+          el.classList.toggle('ok', n >= minW && n <= maxW);
         };
         ta.oninput = upd;
         document.querySelectorAll('[data-ac]').forEach(
@@ -1488,15 +1616,23 @@
               upd();
             }),
         );
-        document.querySelectorAll('[data-wid]').forEach(
-          (b) =>
-            (b.onclick = () => {
-              wId = b.dataset.wid;
-              mem.set('viet-id', wId);
-              render();
-            }),
-        );
+        $('v-sel').onchange = (e) => {
+          wId = e.target.value;
+          mem.set('viet-id', wId);
+          render();
+        };
       }
+      $('v-lvl').onchange = (e) => {
+        lvl = e.target.value;
+        mem.set('viet-lvl', lvl);
+        if (lvl !== 'A1') part = 'msg';
+        const first = getPrompts(lvl)[0];
+        if (first) {
+          wId = first.id;
+          mem.set('viet-id', wId);
+        }
+        render();
+      };
       document.querySelectorAll('[data-vp]').forEach(
         (b) =>
           (b.onclick = () => {
@@ -1512,7 +1648,7 @@
     `<section class="card"><h3>Bảng chữ cái</h3><p class="vi" style="margin:6px 0 10px">Chạm vào chữ để nghe tên chữ. Để ý E, G, J, H, R, U, W, Y vì khác tiếng Việt và tiếng Anh.</p><div class="abc">${ABC.map((a, i) => `<button data-say="${a}"><b>${a}</b><span class="ipa">${ABCI[i]}</span></button>`).join('')}</div></section>`;
   function sounds() {
     set(
-      `${practiceBar('phat-am')}<h2>Phát âm cho người Việt</h2><p style="margin-top:8px">Ký hiệu trong ngoặc là phiên âm quốc tế (IPA). Mỗi ký hiệu là đúng một âm. Dấu ‿ là chỗ nối âm giữa hai từ.</p><div class="tip"><b>Trước hết:</b> tiếng Pháp không có thanh điệu. Giữ giọng gần như bằng, rồi kéo dài nhẹ ở âm tiết cuối của cụm.</div><section class="card"><h3>12 ngày phát âm</h3><p class="vi" style="margin:6px 0 10px">Hai tuần đầu của lộ trình, bấm ngày nào tập ngay ngày đó.</p><div class="chips">${PD.map((x, i) => `<a class="chip" href="#p${i + 1}-am">${i + 1}. ${x.n}</a>`).join('')}</div></section>${TIP}${SOUNDS.map((g) => `<h2 style="margin:24px 0 12px">${g.g}</h2>${g.l.map(soundCard).join('')}`).join('')}<h2 style="margin:24px 0 12px">Bảng chữ cái</h2>${abcCard()}`,
+      `${practiceBar('phat-am')}<h2>Phát âm &amp; Nghe số</h2><p style="margin-top:8px">Ký hiệu trong ngoặc là phiên âm quốc tế (IPA). Mỗi ký hiệu là đúng một âm. Dấu ‿ là chỗ nối âm giữa hai từ.</p><div class="tip"><b>Trước hết:</b> tiếng Pháp không có thanh điệu. Giữ giọng gần như bằng, rồi kéo dài nhẹ ở âm tiết cuối của cụm.</div><section class="card"><h3>12 ngày phát âm &amp; Nghe số</h3><p class="vi" style="margin:6px 0 10px">Hai tuần đầu của lộ trình + phản xạ nghe số đếm 0–100.</p><div class="chips">${PD.map((x, i) => `<a class="chip" href="#p${i + 1}-am">${i + 1}. ${x.n}</a>`).join('')}<a class="chip" href="#luyen-so" aria-pressed="true">🔢 Luyện nghe số 0–100 →</a></div></section>${TIP}${SOUNDS.map((g) => `<h2 style="margin:24px 0 12px">${g.g}</h2>${g.l.map(soundCard).join('')}`).join('')}<h2 style="margin:24px 0 12px">Bảng chữ cái</h2>${abcCard()}`,
     );
     bindPairs(SOUNDS.flatMap((g) => g.l));
   }
@@ -1546,30 +1682,36 @@
   function reviewHub() {
     const due = window.LUYEN_MOI?.getDueCount ? window.LUYEN_MOI.getDueCount() : 0;
     const mastered = window.LUYEN_MOI?.getMasteredCount ? window.LUYEN_MOI.getMasteredCount() : 0;
-    const totalVoc = typeof VOCAB_A1 !== 'undefined' ? VOCAB_A1.length : 501;
+    const totalVoc = window.LUYEN_MOI?.getTotalVocabCount
+      ? window.LUYEN_MOI.getTotalVocabCount()
+      : typeof VOCAB_A1 !== 'undefined'
+        ? VOCAB_A1.length
+        : 501;
+    const chiaG = typeof CHIA_GROUPS !== 'undefined' ? CHIA_GROUPS.length : 10;
+    const chiaN = typeof CHIA_ITEMS !== 'undefined' ? CHIA_ITEMS.length : 104;
     set(
       `<div class="ttl">
-        <h2>Khu Luyện tập (Đủ 4 kỹ năng)</h2>
-        <p class="vi">Phân theo 3 nhóm kỹ năng gọn gàng — chọn đúng mục cần ôn hôm nay.</p>
+        <h2>Khu Luyện tập (A1–B2)</h2>
+        <p class="vi">Gọn gàng trong 2 nhóm: Nền tảng &amp; 4 kỹ năng DELF — mở vào chọn thẳng trình độ A1–B2.</p>
       </div>
-      <p class="kick" style="margin:14px 0 8px">1 · Nền tảng Từ vựng &amp; Ngữ pháp</p>
-      <div class="quick-grid">
-        <a class="qtile" href="#the-tu"><span class="qi">🃏</span><b>Flashcard SRS &amp; le/la</b><span>${totalVoc} từ · ${mastered} thuộc · ${due} chờ ôn</span></a>
-        <a class="qtile" href="#chia-dong-tu"><span class="qi">⚡</span><b>Chia động từ</b><span>6 nhóm · 72 câu phản xạ</span></a>
-        <a class="qtile" href="#ngu-phap"><span class="qi">📖</span><b>Tra nhanh Ngữ pháp</b><span>Toàn bộ ngữ pháp + 10 động từ lõi</span></a>
-      </div>
-      <p class="kick" style="margin:18px 0 8px">2 · Nghe &amp; Phát âm</p>
-      <div class="quick-grid">
-        <a class="qtile" href="#luyen-nghe"><span class="qi">🎧</span><b>Nghe hiểu DELF (CO)</b><span>8 bài MP3 · 32 câu QCM + Transcript</span></a>
-        <a class="qtile" href="#phat-am"><span class="qi">🔊</span><b>Phát âm chuẩn Pháp</b><span>26 chữ cái · 21 IPA · 12 ngày âm</span></a>
-        <a class="qtile" href="#luyen-so"><span class="qi">🔢</span><b>Nghe &amp; đọc số</b><span>Luyện phản xạ số đếm 0–100</span></a>
-      </div>
-      <p class="kick" style="margin:18px 0 8px">3 · Đọc · Nói · Viết (DELF)</p>
-      <div class="quick-grid">
-        <a class="qtile" href="#doc-hieu"><span class="qi">📄</span><b>Đọc hiểu (CE)</b><span>20 văn bản tự chấm + dịch</span></a>
-        <a class="qtile" href="#luyen-noi"><span class="qi">🎙️</span><b>Luyện nói (PO)</b><span>40 đề nói + 24 thẻ đặt câu hỏi</span></a>
-        <a class="qtile" href="#luyen-viet"><span class="qi">✍️</span><b>Luyện viết (PE)</b><span>Formulaire + 6 đề viết + thanh dấu</span></a>
-      </div>`,
+      <section class="lt-sec">
+        <p class="kick">1 · Nền tảng Từ vựng · Ngữ pháp · Phát âm</p>
+        <div class="quick-grid">
+          <a class="qtile" href="#the-tu"><span class="qi">🃏</span><b>Flashcard SRS &amp; le/la <span class="lt-badge">A1–B2</span></b><span>${totalVoc} từ · ${mastered} thuộc · ${due} chờ ôn</span></a>
+          <a class="qtile" href="#chia-dong-tu"><span class="qi">⚡</span><b>Chia động từ <span class="lt-badge">A1–B2</span></b><span>${chiaG} nhóm thì · ${chiaN} câu phản xạ</span></a>
+          <a class="qtile" href="#ngu-phap"><span class="qi">📖</span><b>Tra cứu Ngữ pháp <span class="lt-badge">A1–B2</span></b><span>Toàn bộ chuyên đề + 10 động từ lõi</span></a>
+          <a class="qtile" href="#phat-am"><span class="qi">🔊</span><b>Phát âm &amp; Nghe số <span class="lt-badge">A1</span></b><span>26 chữ · 22 IPA · 12 ngày âm · Số 0–100</span></a>
+        </div>
+      </section>
+      <section class="lt-sec">
+        <p class="kick">2 · Luyện 4 kỹ năng DELF</p>
+        <div class="quick-grid">
+          <a class="qtile" href="#luyen-nghe"><span class="qi">🎧</span><b>Nghe hiểu (CO) <span class="lt-badge">DELF A1</span></b><span>8 bài MP3 · 32 câu QCM + Transcript</span></a>
+          <a class="qtile" href="#doc-hieu"><span class="qi">📄</span><b>Đọc hiểu (CE) <span class="lt-badge">A1–B2</span></b><span>128 văn bản tự chấm + dịch nghĩa</span></a>
+          <a class="qtile" href="#luyen-noi"><span class="qi">🎙️</span><b>Luyện nói (PO) <span class="lt-badge">A1–B2</span></b><span>76 đề nói + 24 thẻ đặt câu hỏi</span></a>
+          <a class="qtile" href="#luyen-viet"><span class="qi">✍️</span><b>Luyện viết (PE) <span class="lt-badge">A1–B2</span></b><span>42 đề viết + Tờ khai + Thanh dấu</span></a>
+        </div>
+      </section>`,
     );
   }
 
@@ -1934,10 +2076,86 @@
   const nhaiChip = (u) => `<a class="chip" href="#e${u.n}-nhai-0">${esc(u.u)}: ${esc(u.t)}</a>`;
   function talkTab() {
     let busy = false;
+    let tLvl = mem.get('noi-lvl', 'A1');
+    const lvlBar = `<div class="g-pick" style="margin:10px 0 12px"><label for="noi-lvl">Trình độ:</label><select id="noi-lvl" class="ed-sel">
+      <option value="A1"${tLvl === 'A1' ? ' selected' : ''}>DELF A1 (${PR.length} đề quay + 24 thẻ hỏi)</option>
+      <option value="A2"${tLvl === 'A2' ? ' selected' : ''}>DELF A2 (12 đề nói ÉDITO A2)</option>
+      <option value="B1"${tLvl === 'B1' ? ' selected' : ''}>DELF B1 (12 đề nói ÉDITO B1)</option>
+      <option value="B2"${tLvl === 'B2' ? ' selected' : ''}>DELF B2 (12 đề nói ÉDITO B2)</option>
+    </select></div>`;
+    if (tLvl !== 'A1') {
+      const units = (window.EDITO_UNITS_BY_LEVEL && window.EDITO_UNITS_BY_LEVEL[tLvl]) || [];
+      const items = [];
+      units.forEach((u) => {
+        const bai = window.EDITO_BAI && window.EDITO_BAI[u.n];
+        const q = bai && bai.qz && bai.qz.find((x) => x.k === 'noi');
+        if (q) {
+          items.push({
+            id: `noi-${tLvl.toLowerCase()}-u${u.n}`,
+            n: u.n,
+            t: `${u.u} · ${u.t}`,
+            q: q.q,
+            mau: q.mau || '',
+            vi: q.vi || '',
+          });
+        }
+      });
+      let curId = mem.get(`noi-id-${tLvl}`, items[0] ? items[0].id : '');
+      const renderUpper = () => {
+        const cur = items.find((x) => x.id === curId) || items[0];
+        if (!cur) {
+          mem.set('noi-lvl', 'A1');
+          return talkTab();
+        }
+        curId = cur.id;
+        const doneCount = items.filter((x) => P.say[x.id]).length;
+        const isDone = !!P.say[cur.id];
+        set(`${practiceBar('luyen-noi')}<h2>Luyện nói DELF ${tLvl}</h2>${lvlBar}
+        <p class="vi" style="margin-bottom:10px">${items.length} tình huống nói theo giáo trình ÉDITO ${tLvl} · Đã luyện ${doneCount}/${items.length} đề.</p>
+        <div class="g-pick" style="margin:0 0 14px"><label for="noi-sel">Chọn đề:</label><select id="noi-sel" class="ed-sel">${items
+          .map((x, i) => `<option value="${esc(x.id)}"${x.id === cur.id ? ' selected' : ''}>${i + 1}. ${esc(x.t)}${P.say[x.id] ? ' ✓' : ''}</option>`)
+          .join('')}</select></div>
+        <section class="card">
+          <p class="kick">Đề nói ${tLvl} · ${esc(cur.t)}</p>
+          <p style="margin-top:8px;font-weight:600;font-size:17px">${esc(cur.q)}</p>
+          <p class="vi" style="margin-top:8px">Thử tự nói thành tiếng khoảng 1–2 phút, sau đó mở bài mẫu để đối chiếu cách diễn đạt và phát âm.</p>
+          <div class="btn-row" style="margin-top:12px">
+            <button class="chip" id="noi-done" aria-pressed="${isDone}">${isDone ? '✓ Đã luyện nói đề này' : 'Đánh dấu đã nói'}</button>
+            <button class="chip" id="noi-rand">🎲 Đề ngẫu nhiên</button>
+            <a class="chip" href="#bai-${cur.n}">Mở bài ${esc(cur.t.split(' · ')[0])}</a>
+          </div>
+        </section>
+        ${TIP}
+        ${cur.mau ? `<section class="card">${fold('Xem bài mẫu & nghe phát âm chuẩn', `<div class="read-paper" lang="fr">${esc(cur.mau)}<div class="read-vi" lang="vi">${esc(cur.vi)}</div></div><div class="chips" style="margin-top:10px">${say(cur.mau, 'Nghe bài mẫu')}</div>`)}</section>` : ''}`);
+        $('noi-lvl').onchange = (e) => {
+          mem.set('noi-lvl', e.target.value);
+          talkTab();
+        };
+        $('noi-sel').onchange = (e) => {
+          curId = e.target.value;
+          mem.set(`noi-id-${tLvl}`, curId);
+          renderUpper();
+        };
+        $('noi-done').onclick = () => {
+          if (P.say[cur.id]) delete P.say[cur.id];
+          else P.say[cur.id] = 1;
+          save();
+          renderUpper();
+        };
+        $('noi-rand').onclick = () => {
+          const other = items.filter((x) => x.id !== cur.id);
+          const pick = one(other.length ? other : items);
+          curId = pick.id;
+          mem.set(`noi-id-${tLvl}`, curId);
+          renderUpper();
+        };
+      };
+      return renderUpper();
+    }
     const said = PR.filter((p) => P.say[p.id]).length;
     let hand = shuf(ASK_CARDS).slice(0, 6),
       openCard = -1;
-    set(`${practiceBar('luyen-noi')}<h2>Quay một đề rồi nói</h2><p style="margin-top:8px">${PR.length} đề luyện nói DELF A1, nói ${Math.min(...PR.map((p) => p.sec))} đến ${Math.max(...PR.map((p) => p.sec))} giây. ${said ? `Bạn đã nói ${said} đề.` : 'Đề nào cũng có gợi ý ba bước và bài mẫu.'}</p><div class="chips" style="margin:12px 0">${[['all', 'Tất cả'], ...Object.entries(KIND)].map(([k, n]) => `<button class="chip" data-kind="${k}" aria-pressed="${k === kind}">${n}</button>`).join('')}</div><div class="card stagebox"><div class="drum"><u></u><ol>${shuf(
+    set(`${practiceBar('luyen-noi')}<h2>Luyện nói DELF A1–B2</h2>${lvlBar}<p style="margin-top:6px">${PR.length} đề luyện nói DELF A1, nói ${Math.min(...PR.map((p) => p.sec))} đến ${Math.max(...PR.map((p) => p.sec))} giây. ${said ? `Bạn đã nói ${said} đề.` : 'Đề nào cũng có gợi ý ba bước và bài mẫu.'}</p><div class="chips" style="margin:12px 0">${[['all', 'Tất cả'], ...Object.entries(KIND)].map(([k, n]) => `<button class="chip" data-kind="${k}" aria-pressed="${k === kind}">${n}</button>`).join('')}</div><div class="card stagebox"><div class="drum"><u></u><ol>${shuf(
       pool(),
     )
       .slice(0, 3)
@@ -1963,6 +2181,10 @@
       .map((x) => lineRow(...x))
       .join(''),
   )}</section>`);
+    $('noi-lvl').onchange = (e) => {
+      mem.set('noi-lvl', e.target.value);
+      talkTab();
+    };
     const drawAsk6 = () => {
       $('ask6').innerHTML = hand
         .map(
