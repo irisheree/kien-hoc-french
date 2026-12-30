@@ -8,61 +8,160 @@ const VERBS_A1 = [
     v: 'être',
     vi: 'là, ở (trạng thái, nghề, quốc tịch)',
     c: ['je suis', 'tu es', 'il / elle est', 'nous sommes', 'vous êtes', 'ils / elles sont'],
+    tenses: {
+      pc: ["j'ai été", 'tu as été', 'il / elle a été', 'nous avons été', 'vous avez été', 'ils / elles ont été'],
+      imp: ["j'étais", 'tu étais', 'il / elle était', 'nous étions', 'vous étiez', 'ils / elles étaient'],
+      fut: ['je serai', 'tu seras', 'il / elle sera', 'nous serons', 'vous serez', 'ils / elles seront'],
+      subj: ['que je sois', 'que tu sois', "qu'il / elle soit", 'que nous soyons', 'que vous soyez', "qu'ils / elles soient"],
+    },
     ex: ['Je suis vietnamien.', 'Nous sommes à Paris.'],
   },
   {
     v: 'avoir',
     vi: 'có (tuổi, sở hữu, đau ở đâu)',
     c: ["j'ai", 'tu as', 'il / elle a', 'nous avons', 'vous avez', 'ils / elles ont'],
+    tenses: {
+      pc: ["j'ai eu", 'tu as eu', 'il / elle a eu', 'nous avons eu', 'vous avez eu', 'ils / elles ont eu'],
+      imp: ["j'avais", 'tu avais', 'il / elle avait', 'nous avions', 'vous aviez', 'ils / elles avaient'],
+      fut: ["j'aurai", 'tu auras', 'il / elle aura', 'nous aurons', 'vous aurez', 'ils / elles auront'],
+      subj: ["que j'aie", 'que tu aies', "qu'il / elle ait", 'que nous ayons', 'que vous ayez', "qu'ils / elles aient"],
+    },
     ex: ["J'ai vingt-cinq ans.", "J'ai mal à la tête."],
   },
   {
     v: 'aller',
     vi: 'đi (địa điểm, hỏi thăm, tương lai gần)',
     c: ['je vais', 'tu vas', 'il / elle va', 'nous allons', 'vous allez', 'ils / elles vont'],
+    tenses: {
+      pc: ['je suis allé(e)', 'tu es allé(e)', 'il est allé / elle est allée', 'nous sommes allé(e)s', 'vous êtes allé(e)(s)', 'ils sont allés / elles sont allées'],
+      imp: ["j'allais", 'tu allais', 'il / elle allait', 'nous allions', 'vous alliez', 'ils / elles allaient'],
+      fut: ["j'irai", 'tu iras', 'il / elle ira', 'nous irons', 'vous irez', 'ils / elles iront'],
+      subj: ["que j'aille", 'que tu ailles', "qu'il / elle aille", 'que nous allions', 'que vous alliez', "qu'ils / elles aillent"],
+    },
     ex: ['Je vais au travail.', 'Demain, je vais visiter un musée.'],
   },
   {
     v: 'faire',
     vi: 'làm (hoạt động, thể thao, thời tiết)',
     c: ['je fais', 'tu fais', 'il / elle fait', 'nous faisons', 'vous faites', 'ils / elles font'],
+    tenses: {
+      pc: ["j'ai fait", 'tu as fait', 'il / elle a fait', 'nous avons fait', 'vous avez fait', 'ils / elles ont fait'],
+      imp: ['je faisais', 'tu faisais', 'il / elle faisait', 'nous faisions', 'vous faisiez', 'ils / elles faisaient'],
+      fut: ['je ferai', 'tu feras', 'il / elle fera', 'nous ferons', 'vous ferez', 'ils / elles feront'],
+      subj: ['que je fasse', 'que tu fasses', "qu'il / elle fasse", 'que nous fassions', 'que vous fassiez', "qu'ils / elles fassent"],
+    },
     ex: ['Il fait beau.', 'Je fais du sport le dimanche.'],
   },
   {
     v: 'vouloir',
     vi: 'muốn (lịch sự: je voudrais)',
     c: ['je veux', 'tu veux', 'il / elle veut', 'nous voulons', 'vous voulez', 'ils / elles veulent'],
+    tenses: {
+      pc: ["j'ai voulu", 'tu as voulu', 'il / elle a voulu', 'nous avons voulu', 'vous avez voulu', 'ils / elles ont voulu'],
+      imp: ['je voulais', 'tu voulais', 'il / elle voulait', 'nous voulions', 'vous vouliez', 'ils / elles voulaient'],
+      fut: ['je voudrai', 'tu voudras', 'il / elle voudra', 'nous voudrons', 'vous voudrez', 'ils / elles voudront'],
+      subj: ['que je veuille', 'que tu veuilles', "qu'il / elle veuille", 'que nous voulions', 'que vous vouliez', "qu'ils / elles veuillent"],
+    },
     ex: ["Je voudrais un café, s'il vous plaît.", 'Tu veux venir ?'],
   },
   {
     v: 'pouvoir',
     vi: 'có thể (xin phép, hỏi khả năng)',
     c: ['je peux', 'tu peux', 'il / elle peut', 'nous pouvons', 'vous pouvez', 'ils / elles peuvent'],
+    tenses: {
+      pc: ["j'ai pu", 'tu as pu', 'il / elle a pu', 'nous avons pu', 'vous avez pu', 'ils / elles ont pu'],
+      imp: ['je pouvais', 'tu pouvais', 'il / elle pouvait', 'nous pouvions', 'vous pouviez', 'ils / elles pouvaient'],
+      fut: ['je pourrai', 'tu pourras', 'il / elle pourra', 'nous pourrons', 'vous pourrez', 'ils / elles pourront'],
+      subj: ['que je puisse', 'que tu puisses', "qu'il / elle puisse", 'que nous puissions', 'que vous puissiez', "qu'ils / elles puissent"],
+    },
     ex: ["Vous pouvez répéter, s'il vous plaît ?", 'Désolé, je ne peux pas.'],
   },
   {
     v: 'devoir',
     vi: 'phải (nghĩa vụ, lý do từ chối)',
     c: ['je dois', 'tu dois', 'il / elle doit', 'nous devons', 'vous devez', 'ils / elles doivent'],
+    tenses: {
+      pc: ["j'ai dû", 'tu as dû', 'il / elle a dû', 'nous avons dû', 'vous avez dû', 'ils / elles ont dû'],
+      imp: ['je devais', 'tu devais', 'il / elle devait', 'nous devions', 'vous deviez', 'ils / elles devaient'],
+      fut: ['je devrai', 'tu devras', 'il / elle devra', 'nous devrons', 'vous devrez', 'ils / elles devront'],
+      subj: ['que je doive', 'que tu doives', "qu'il / elle doive", 'que nous devions', 'que vous deviez', "qu'ils / elles doivent"],
+    },
     ex: ['Je dois travailler samedi.', 'Nous devons partir tôt.'],
   },
   {
     v: 'prendre',
     vi: 'lấy, dùng món, đi phương tiện',
     c: ['je prends', 'tu prends', 'il / elle prend', 'nous prenons', 'vous prenez', 'ils / elles prennent'],
+    tenses: {
+      pc: ["j'ai pris", 'tu as pris', 'il / elle a pris', 'nous avons pris', 'vous avez pris', 'ils / elles ont pris'],
+      imp: ['je prenais', 'tu prenais', 'il / elle prenait', 'nous prenions', 'vous preniez', 'ils / elles prenaient'],
+      fut: ['je prendrai', 'tu prendras', 'il / elle prendra', 'nous prendrons', 'vous prendrez', 'ils / elles prendront'],
+      subj: ['que je prenne', 'que tu prennes', "qu'il / elle prenne", 'que nous prenions', 'que vous preniez', "qu'ils / elles prennent"],
+    },
     ex: ['Je prends le métro.', 'Vous prenez un dessert ?'],
   },
   {
     v: 'venir',
     vi: 'đến, từ đâu tới',
     c: ['je viens', 'tu viens', 'il / elle vient', 'nous venons', 'vous venez', 'ils / elles viennent'],
+    tenses: {
+      pc: ['je suis venu(e)', 'tu es venu(e)', 'il est venu / elle est venue', 'nous sommes venu(e)s', 'vous êtes venu(e)(s)', 'ils sont venus / elles sont venues'],
+      imp: ['je venais', 'tu venais', 'il / elle venait', 'nous venions', 'vous veniez', 'ils / elles venaient'],
+      fut: ['je viendrai', 'tu viendras', 'il / elle viendra', 'nous viendrons', 'vous viendrez', 'ils / elles viendront'],
+      subj: ['que je vienne', 'que tu viennes', "qu'il / elle vienne", 'que nous venions', 'que vous veniez', "qu'ils / elles viennent"],
+    },
     ex: ['Je viens du Vietnam.', 'Tu viens chez moi ?'],
   },
   {
     v: 'partir',
     vi: 'rời đi, khởi hành',
     c: ['je pars', 'tu pars', 'il / elle part', 'nous partons', 'vous partez', 'ils / elles partent'],
+    tenses: {
+      pc: ['je suis parti(e)', 'tu es parti(e)', 'il est parti / elle est partie', 'nous sommes parti(e)s', 'vous êtes parti(e)(s)', 'ils sont partis / elles sont parties'],
+      imp: ['je partais', 'tu partais', 'il / elle partait', 'nous partions', 'vous partiez', 'ils / elles partaient'],
+      fut: ['je partirai', 'tu partiras', 'il / elle partira', 'nous partirons', 'vous partirez', 'ils / elles partiront'],
+      subj: ['que je parte', 'que tu partes', "qu'il / elle parte", 'que nous partions', 'que vous partiez', "qu'ils / elles partent"],
+    },
     ex: ['Le train part à dix heures.', 'Je pars en vacances demain.'],
+  },
+];
+
+const CONNECTORS_B1_B2 = [
+  {
+    cat: 'Mở đầu & Trình tự ý',
+    items: [
+      ['Tout d’abord, …', 'Trước hết, …'],
+      ['En premier lieu, …', 'Đầu tiên là, …'],
+      ['Ensuite / De plus, …', 'Tiếp theo / Hơn nữa, …'],
+      ['Par ailleurs, …', 'Mặt khác / Ngoài ra, …'],
+    ],
+  },
+  {
+    cat: 'Nêu quan điểm & Ví dụ',
+    items: [
+      ['À mon avis / Selon moi, …', 'Theo ý kiến tôi, …'],
+      ['Je suis convaincu(e) que …', 'Tôi tin chắc rằng …'],
+      ['Par exemple / Notamment …', 'Ví dụ / Đặc biệt là …'],
+      ['En effet, …', 'Quả thực là, …'],
+    ],
+  },
+  {
+    cat: 'Đối lập & Nhượng bộ (ăn điểm B1–B2)',
+    items: [
+      ['Cependant / Toutefois, …', 'Tuy nhiên, …'],
+      ['En revanche, …', 'Ngược lại, …'],
+      ['Bien que + Subjonctif', 'Mặc dù …'],
+      ['Malgré + danh từ', 'Bất chấp …'],
+    ],
+  },
+  {
+    cat: 'Nguyên nhân · Hệ quả · Kết luận',
+    items: [
+      ['Grâce à / À cause de …', 'Nhờ vào / Do bởi …'],
+      ['Par conséquent / Donc, …', 'Do đó / Vì vậy, …'],
+      ['En conclusion / Pour conclure, …', 'Tóm lại / Để kết luận, …'],
+      ['Il conviendrait de + V', 'Cần thiết phải … (trang trọng)'],
+    ],
   },
 ];
 

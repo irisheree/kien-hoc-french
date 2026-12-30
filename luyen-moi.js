@@ -277,33 +277,56 @@
   }
 
   /* ============================================================
-     2. NGHE HIỂU DELF A1 — CO (#luyen-nghe)
+     2. NGHE HIỂU DELF A1–B2 — CO (#luyen-nghe)
      ============================================================ */
   const CO_KEY = 'phap-nghe';
-  let coState = { cur: 0, picks: {}, checked: false, showTr: false, plays: 0, slow: false };
+  let coState = { lvl: localStorage.getItem('phap-edito-lvl') || 'A1', cur: 0, picks: {}, checked: false, showTr: false, plays: 0, slow: false };
+
+  function getAllListening() {
+    const a1 = (typeof NGHE_CO_A1 !== 'undefined' ? NGHE_CO_A1 : []).map((x) => ({ ...x, lvl: x.lvl || 'A1' }));
+    const ext = (typeof NGHE_CO_MO_RONG !== 'undefined' ? NGHE_CO_MO_RONG : []).map((x) => ({ ...x, lvl: x.lvl || 'A2' }));
+    return [...a1, ...ext];
+  }
 
   function renderListening(appEl) {
-    const items = typeof NGHE_CO_A1 !== 'undefined' ? NGHE_CO_A1 : [];
+    const allItems = getAllListening();
+    const curLv = ['A1', 'A2', 'B1', 'B2'].includes(coState.lvl) ? coState.lvl : 'A1';
+    const items = allItems.filter((x) => x.lvl === curLv);
     const saved = loadJ(CO_KEY, {});
-    const item = items[coState.cur] || items[0];
+    const curIdx = items.length ? coState.cur % items.length : 0;
+    const item = items[curIdx] || allItems[0];
     if (!item) {
       appEl.innerHTML = '<section class="card"><p class="note">Chưa có dữ liệu bài nghe.</p></section>';
       return;
     }
-    const doneNum = Object.keys(saved).length;
+    const doneLvl = items.filter((x) => saved[x.id] != null).length;
+    const doneAll = allItems.filter((x) => saved[x.id] != null).length;
     const score = coState.checked ? item.qs.filter((q, i) => coState.picks[i] === q.a).length : 0;
 
     appEl.innerHTML = `
-      <div class="bar"><a class="back" href="#luyen-tap">‹ Luyện tập</a><span class="crumb">Nghe hiểu DELF A1 (CO) · ${doneNum}/${items.length} bài</span></div>
+      <div class="bar"><a class="back" href="#luyen-tap">‹ Luyện tập</a><span class="crumb">Nghe hiểu DELF ${curLv} (CO) · ${doneLvl}/${items.length} bài (Tổng ${doneAll}/${allItems.length})</span></div>
       <section class="card">
-        <p class="kick">Chọn bài nghe (MP3 giọng Pháp thu sẵn — chuẩn 4 dạng DELF A1)</p>
-        <div class="chips" style="margin-top:8px">
-          ${items
-            .map((x, i) => {
-              const sc = saved[x.id];
-              return `<button type="button" class="chip" data-co="${i}" aria-pressed="${i === coState.cur}">Bài ${i + 1}${sc != null ? ` (${sc}/${x.qs.length})` : ''}</button>`;
-            })
-            .join('')}
+        <div class="two">
+          <label style="display:block;font-size:13px;font-weight:600;color:var(--soft)">Trình độ
+            <select id="co-lvl" style="margin-top:4px;width:100%;padding:8px 10px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);font:600 14px inherit">
+              ${['A1', 'A2', 'B1', 'B2']
+                .map((lv) => {
+                  const cnt = allItems.filter((x) => x.lvl === lv).length;
+                  return `<option value="${lv}"${lv === curLv ? ' selected' : ''}>DELF ${lv} (${cnt} bài MP3)</option>`;
+                })
+                .join('')}
+            </select>
+          </label>
+          <label style="display:block;font-size:13px;font-weight:600;color:var(--soft)">Chọn bài nghe
+            <select id="co-sel" style="margin-top:4px;width:100%;padding:8px 10px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);font:600 14px inherit">
+              ${items
+                .map((x, i) => {
+                  const sc = saved[x.id];
+                  return `<option value="${i}"${i === curIdx ? ' selected' : ''}>Bài ${i + 1}: ${esc(x.title)}${sc != null ? ` (${sc}/${x.qs.length} ✓)` : ''}</option>`;
+                })
+                .join('')}
+            </select>
+          </label>
         </div>
       </section>
       <section class="card">
@@ -313,7 +336,7 @@
           <audio id="co-audio" controls preload="metadata" src="${esc(item.audio)}" style="width:100%"></audio>
           <div class="btn-row" style="margin-top:8px;align-items:center">
             <button type="button" class="chip" id="co-slow" aria-pressed="${coState.slow}">${coState.slow ? '🐢 Đang chậm 0.8×' : '⚡ Tốc độ chuẩn 1.0×'}</button>
-            <span class="note" id="co-plays" style="margin:0">Số lần nghe: <b>${coState.plays}</b> / 2 (chuẩn DELF A1 nghe 2 lần)</span>
+            <span class="note" id="co-plays" style="margin:0">Số lần nghe: <b>${coState.plays}</b> / 2 (chuẩn DELF nghe 2 lần)</span>
           </div>
         </div>
         ${item.qs
@@ -338,7 +361,7 @@
           })
           .join('')}
         <div class="btn-row">
-          ${!coState.checked ? `<button type="button" class="go" id="co-check" style="margin:0">Chấm điểm (${Object.keys(coState.picks).length}/${item.qs.length})</button>` : `<span class="ed-pill ${score >= 3 ? 'ok' : ''}">Kết quả: ${score} / ${item.qs.length} câu đúng</span><button type="button" class="chip" id="co-retry">Làm lại bài này</button>`}
+          ${!coState.checked ? `<button type="button" class="go" id="co-check" style="margin:0">Chấm điểm (${Object.keys(coState.picks).length}/${item.qs.length})</button>` : `<span class="ed-pill ${score >= 3 ? 'ok' : ''}">Kết quả: ${score} / ${item.qs.length} câu đúng</span><button type="button" class="chip" id="co-retry">Làm lại bài này</button>${curIdx + 1 < items.length ? `<button type="button" class="chip" id="co-next">Bài tiếp ›</button>` : ''}`}
           <button type="button" class="chip" id="co-tr">${coState.showTr ? 'Ẩn lời thoại (Transcript)' : '📄 Hiện lời thoại Pháp – Việt'}</button>
         </div>
         ${
@@ -358,7 +381,7 @@
       aud.onended = () => {
         coState.plays++;
         const el = document.getElementById('co-plays');
-        if (el) el.innerHTML = `Số lần nghe: <b>${coState.plays}</b> / 2 (chuẩn DELF A1 nghe 2 lần)`;
+        if (el) el.innerHTML = `Số lần nghe: <b>${coState.plays}</b> / 2 (chuẩn DELF nghe 2 lần)`;
       };
     }
     document.getElementById('co-slow').onclick = () => {
@@ -368,12 +391,14 @@
       b.setAttribute('aria-pressed', String(coState.slow));
       b.textContent = coState.slow ? '🐢 Đang chậm 0.8×' : '⚡ Tốc độ chuẩn 1.0×';
     };
-    appEl.querySelectorAll('[data-co]').forEach((b) => {
-      b.onclick = () => {
-        coState = { cur: +b.dataset.co, picks: {}, checked: false, showTr: false, plays: 0, slow: coState.slow };
-        renderListening(appEl);
-      };
-    });
+    document.getElementById('co-lvl').onchange = (e) => {
+      coState = { lvl: e.target.value, cur: 0, picks: {}, checked: false, showTr: false, plays: 0, slow: coState.slow };
+      renderListening(appEl);
+    };
+    document.getElementById('co-sel').onchange = (e) => {
+      coState = { lvl: curLv, cur: +e.target.value, picks: {}, checked: false, showTr: false, plays: 0, slow: coState.slow };
+      renderListening(appEl);
+    };
     appEl.querySelectorAll('[data-cq]').forEach((b) => {
       b.onclick = () => {
         if (coState.checked) return;
@@ -396,6 +421,13 @@
       ret.onclick = () => {
         coState.picks = {};
         coState.checked = false;
+        renderListening(appEl);
+      };
+    }
+    const nxt = document.getElementById('co-next');
+    if (nxt) {
+      nxt.onclick = () => {
+        coState = { lvl: curLv, cur: (curIdx + 1) % items.length, picks: {}, checked: false, showTr: false, plays: 0, slow: coState.slow };
         renderListening(appEl);
       };
     }
@@ -554,8 +586,9 @@
   }
 
   /* ============================================================
-     4. ĐỌC HIỂU 20 BÀI A1 (#doc-hieu)
+     4. ĐỌC HIỂU A1–B2 (#doc-hieu)
      ============================================================ */
+  const DOC_KEY = 'phap-doc';
   let docState = { lvl: localStorage.getItem('phap-edito-lvl') || 'A1', cur: 0, picks: {}, checked: false, showVi: false };
 
   function getReadingsByLevel(lv) {
@@ -587,13 +620,15 @@
       appEl.innerHTML = '<section class="card"><p class="note">Chưa có dữ liệu bài đọc.</p></section>';
       return;
     }
+    const savedDoc = loadJ(DOC_KEY, {});
+    const doneLvl = items.filter((x) => savedDoc[x.id] != null).length;
     const curIdx = docState.cur % items.length;
     const r = items[curIdx];
     const qs = r.q || [];
     const score = docState.checked ? qs.filter((q, i) => docState.picks[i] === q[2]).length : 0;
 
     appEl.innerHTML = `
-      <div class="bar"><a class="back" href="#luyen-tap">‹ Luyện tập</a><span class="crumb">Đọc hiểu ${curLv} · ${items.length} văn bản</span></div>
+      <div class="bar"><a class="back" href="#luyen-tap">‹ Luyện tập</a><span class="crumb">Đọc hiểu ${curLv} · Đã làm ${doneLvl}/${items.length} bài</span></div>
       <section class="card">
         <div class="two">
           <label style="display:block;font-size:13px;font-weight:600;color:var(--soft)">Trình độ
@@ -603,7 +638,7 @@
           </label>
           <label style="display:block;font-size:13px;font-weight:600;color:var(--soft)">Chọn văn bản
             <select id="d-sel" style="margin-top:4px;width:100%;padding:8px 10px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);font:600 14px inherit">
-              ${items.map((it, i) => `<option value="${i}"${i === curIdx ? ' selected' : ''}>${esc(it.label)}</option>`).join('')}
+              ${items.map((it, i) => `<option value="${i}"${i === curIdx ? ' selected' : ''}>${esc(it.label)}${savedDoc[it.id] != null ? ' ✓' : ''}</option>`).join('')}
             </select>
           </label>
         </div>
@@ -664,6 +699,9 @@
     if (dc) {
       dc.onclick = () => {
         docState.checked = true;
+        const sc = qs.filter((q, i) => docState.picks[i] === q[2]).length;
+        savedDoc[r.id] = Math.max(savedDoc[r.id] || 0, sc);
+        saveJ(DOC_KEY, savedDoc);
         renderReadings(appEl, api);
       };
     }
@@ -691,5 +729,6 @@
     getDueCount,
     getMasteredCount,
     getTotalVocabCount,
+    getListeningCount: () => getAllListening().length,
   };
 })();

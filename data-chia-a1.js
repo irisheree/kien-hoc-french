@@ -7,7 +7,7 @@
    5. Passé composé với avoir
    6. Passé composé với être (kèm hợp giống & số) */
 const CHIA_GROUPS = [
-  { id: 'all', name: 'Trộn tất cả (A1–B2 · 10 nhóm)' },
+  { id: 'all', name: 'Trộn tất cả (A1–B2 · 13 nhóm)' },
   { id: 'er', name: 'A1 · Nhóm 1 (-er) & Phản thân' },
   { id: 'ir', name: 'A1 · Nhóm 2 (-ir)' },
   { id: 'irr', name: 'A1 · Nhóm 3 cốt lõi (Hiện tại)' },
@@ -18,6 +18,9 @@ const CHIA_GROUPS = [
   { id: 'futur', name: 'A2 · Futur simple (Tương lai đơn)' },
   { id: 'cond', name: 'A2–B1 · Conditionnel présent (Điều kiện)' },
   { id: 'subj', name: 'B1–B2 · Subjonctif présent (Giả định)' },
+  { id: 'pqp', name: 'B1 · Plus-que-parfait (Quá khứ hoàn thành)' },
+  { id: 'gerondif', name: 'B1 · Gérondif (en + -ant) & Hiện tại phân từ' },
+  { id: 'passif', name: 'B1–B2 · Thể bị động (Voix passive) & Giả định quá khứ' },
 ];
 
 const CHIA_ITEMS = [
@@ -144,5 +147,35 @@ const CHIA_ITEMS = [
   { g: 'subj', v: 'savoir', t: 'Subjonctif (B1–B2)', pre: 'Je te préviens pour que tu ', post: ' la vérité.', ans: 'saches', o: ['sais', 'sauras', 'saches', 'savais'], tip: 'Pour que + Subjonctif: savoir → gốc sach- → que tu saches.' },
   { g: 'subj', v: 'venir', t: 'Subjonctif (B1–B2)', pre: 'Nous souhaitons qu’elle ', post: ' à la réunion.', ans: 'vienne', o: ['vient', 'viendra', 'vienne', 'venait'], tip: 'Gốc ils viennent → qu’elle vienne.' },
   { g: 'subj', v: 'prendre', t: 'Subjonctif (B1–B2)', pre: 'Avant que nous ', post: ' une décision, discutons-en.', ans: 'prenions', o: ['prenons', 'prendrons', 'prenions', 'prennions'], tip: 'Avant que + Subjonctif: ngôi nous/vous giống Imparfait → que nous prenions.' },
+
+  // 11. B1 · Plus-que-parfait (8 câu)
+  { g: 'pqp', v: 'finir', t: 'Plus-que-parfait (B1)', pre: 'Quand il est arrivé, j’', post: ' déjà mon travail.', ans: 'avais fini', o: ['ai fini', 'avais fini', 'finissais', 'aurais fini'], tip: 'Plus-que-parfait = Imparfait của avoir/être + phân từ quá khứ: j’avais fini.' },
+  { g: 'pqp', v: 'partir', t: 'Plus-que-parfait (B1)', pre: 'Le train ', post: ' avant notre arrivée à la gare.', ans: 'était parti', o: ['est parti', 'était parti', 'avait parti', 'partait'], tip: 'Partir chia với être → il était parti (diễn tả hành động xảy ra trước một mốc quá khứ).' },
+  { g: 'pqp', v: 'oublier', t: 'Plus-que-parfait (B1)', pre: 'Elle a réalisé qu’elle ', post: ' ses clés au bureau.', ans: 'avait oublié', o: ['a oublié', 'avait oublié', 'oubliait', 'était oubliée'], tip: 'Oublier chia với avoir → elle avait oublié.' },
+  { g: 'pqp', v: 'se lever', t: 'Plus-que-parfait (B1)', pre: 'Nous ', post: ' très tôt ce matin-là.', ans: 'nous étions levés', o: ['nous sommes levés', 'nous étions levés', 'avions levé', 'nous levions'], tip: 'Động từ phản thân chia với être ở Imparfait + hợp giống số.' },
+  { g: 'pqp', v: 'prendre', t: 'Plus-que-parfait (B1)', pre: 'Si tu ', post: ' un parapluie, tu ne serais pas mouillé.', ans: 'avais pris', o: ['as pris', 'avais pris', 'prendrais', 'prenais'], tip: 'Câu điều kiện loại 3: Si + Plus-que-parfait → Conditionnel passé.' },
+  { g: 'pqp', v: 'venir', t: 'Plus-que-parfait (B1)', pre: 'Elles ', post: ' nous voir l’année précédente.', ans: 'étaient venues', o: ['sont venues', 'étaient venues', 'avaient venu', 'venaient'], tip: 'Venir chia với être + hợp giống cái số nhiều → elles étaient venues.' },
+  { g: 'pqp', v: 'lire', t: 'Plus-que-parfait (B1)', pre: 'Vous ', post: ' déjà ce roman avant de voir le film ?', ans: 'aviez lu', o: ['avez lu', 'aviez lu', 'lisiez', 'auriez lu'], tip: 'Lire → phân từ quá khứ lu → vous aviez lu.' },
+  { g: 'pqp', v: 'faire', t: 'Plus-que-parfait (B1)', pre: 'Ils ont regretté ce qu’ils ', post: '.', ans: 'avaient fait', o: ['ont fait', 'avaient fait', 'faisaient', 'auraient fait'], tip: 'Faire → phân từ quá khứ fait → ils avaient fait.' },
+
+  // 12. B1 · Gérondif (en + -ant) & Hiện tại phân từ (8 câu)
+  { g: 'gerondif', v: 'écouter', t: 'Gérondif (B1)', pre: 'Je fais la cuisine ', post: ' la radio.', ans: 'en écoutant', o: ['en écouter', 'en écoutant', 'en écouté', 'écoutant'], tip: 'Gérondif = en + gốc ngôi nous (écoutons → écout-) + -ant.' },
+  { g: 'gerondif', v: 'finir', t: 'Gérondif (B1)', pre: 'Il s’est reposé ', post: ' son projet plus tôt.', ans: 'en finissant', o: ['en finant', 'en finissant', 'en fini', 'finissant'], tip: 'Nhóm 2: nous finissons → en finissant.' },
+  { g: 'gerondif', v: 'faire', t: 'Gérondif (B1)', pre: 'On progresse ', post: ' des erreurs.', ans: 'en faisant', o: ['en fairant', 'en faisant', 'en fait', 'en fasant'], tip: 'Nous faisons → en faisant (đọc [ɑ̃ fəzɑ̃]).' },
+  { g: 'gerondif', v: 'être', t: 'Gérondif (B1)', pre: '', post: ' attentif, on comprend tout de suite.', ans: 'En étant', o: ['En sont', 'En étant', 'En soyant', 'Été'], tip: '3 động từ bất quy tắc ở Gérondif: être → en étant, avoir → en ayant, savoir → en sachant.' },
+  { g: 'gerondif', v: 'avoir', t: 'Gérondif (B1)', pre: '', post: ' plus d’expérience, tu trouveras vite un poste.', ans: 'En ayant', o: ['En avant', 'En ayant', 'En eu', 'En aie'], tip: 'Bất quy tắc: avoir → en ayant.' },
+  { g: 'gerondif', v: 'savoir', t: 'Gérondif (B1)', pre: '', post: ' parler français, elle a obtenu cette bourse.', ans: 'En sachant', o: ['En savant', 'En sachant', 'En su', 'Saché'], tip: 'Bất quy tắc: savoir → en sachant.' },
+  { g: 'gerondif', v: 'prendre', t: 'Gérondif (B1)', pre: 'Tu gagneras du temps ', post: ' le métro.', ans: 'en prenant', o: ['en prendant', 'en prenant', 'en pris', 'en prenons'], tip: 'Nous prenons → en prenant (chỉ phương tiện / cách thức).' },
+  { g: 'gerondif', v: 'manger', t: 'Gérondif (B1)', pre: 'Il lit le journal ', post: ' son croissant.', ans: 'en mangeant', o: ['en mangant', 'en mangeant', 'en mangé', 'en mange'], tip: 'Động từ -ger giữ chữ e trước -ant: en mangeant.' },
+
+  // 13. B1–B2 · Thể bị động (Voix passive) & Giả định quá khứ (8 câu)
+  { g: 'passif', v: 'construire', t: 'Voix passive (B1–B2)', pre: 'La tour Eiffel ', post: ' en 1889.', ans: 'a été construite', o: ['est construit', 'a été construite', 'a construit', 'était construire'], tip: 'Thể bị động ở Passé composé: a été + phân từ hợp giống cái theo la tour Eiffel.' },
+  { g: 'passif', v: 'traduire', t: 'Voix passive (B1–B2)', pre: 'Ce roman ', post: ' en trente langues.', ans: 'est traduit', o: ['est traduit', 'a traduit', 'est traduire', 'sont traduits'], tip: 'Bị động hiện tại: être (présent) + phân từ quá khứ.' },
+  { g: 'passif', v: 'inviter', t: 'Voix passive (B1–B2)', pre: 'Les candidats ', post: ' à un entretien la semaine prochaine.', ans: 'seront invités', o: ['sont invités', 'seront invités', 'auront invités', 'seraient invité'], tip: 'Bị động tương lai: seront + phân từ hợp giống số (invités).' },
+  { g: 'passif', v: 'adopter', t: 'Voix passive (B1–B2)', pre: 'Cette loi ', post: ' par le Parlement hier.', ans: 'a été adoptée', o: ['a adopté', 'a été adoptée', 'est adopté', 'avait adoptée'], tip: 'Chủ ngữ nữ (cette loi) → a été adoptée.' },
+  { g: 'passif', v: 'partir', t: 'Subjonctif passé (B2)', pre: 'Je regrette qu’elle ', post: ' sans dire au revoir.', ans: 'soit partie', o: ['est partie', 'soit partie', 'ait parti', 'fût parti'], tip: 'Subjonctif passé = Subjonctif của avoir/être + phân từ: qu’elle soit partie.' },
+  { g: 'passif', v: 'réussir', t: 'Subjonctif passé (B2)', pre: 'Nous sommes fiers que tu ', post: ' cet examen.', ans: 'aies réussi', o: ['as réussi', 'aies réussi', 'sois réussi', 'aurais réussi'], tip: 'Être fier que + Subjonctif passé: que tu aies réussi.' },
+  { g: 'passif', v: 'comprendre', t: 'Conditionnel passé (B2)', pre: 'À ma place, vous ', post: ' sa réaction.', ans: 'auriez compris', o: ['avez compris', 'auriez compris', 'comprendriez', 'aviez compris'], tip: 'Conditionnel passé = Conditionnel của avoir/être + phân từ: vous auriez compris.' },
+  { g: 'passif', v: 'devoir', t: 'Conditionnel passé (B2)', pre: 'Tu ', post: ' me prévenir plus tôt !', ans: 'aurais dû', o: ['as dû', 'aurais dû', 'devrais', 'avais dû'], tip: 'Diễn tả sự tiếc nuối / trách nhẹ: tu aurais dû + nguyên mẫu.' },
 ];
 

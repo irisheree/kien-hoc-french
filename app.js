@@ -523,18 +523,27 @@
         ' ',
       ),
     N10 = ['', '', 'vingt', 'trente', 'quarante', 'cinquante', 'soixante'];
-  const numFr = (n) =>
-    n === 100
-      ? 'cent'
-      : n > 80
-        ? 'quatre-vingt-' + N0[n - 80]
-        : n === 80
-          ? 'quatre-vingts'
-          : n > 69
-            ? 'soixante' + (n === 71 ? ' et onze' : '-' + N0[n - 60])
-            : n < 20
-              ? N0[n]
-              : N10[(n / 10) | 0] + (n % 10 === 1 ? ' et un' : n % 10 ? '-' + N0[n % 10] : '');
+  const numFr = (n) => {
+    if (n >= 1000) {
+      const m = (n / 1000) | 0,
+        r = n % 1000;
+      return (m === 1 ? 'mille' : numFr(m) + ' mille') + (r ? ' ' + numFr(r) : '');
+    }
+    if (n >= 100) {
+      const c = (n / 100) | 0,
+        r = n % 100;
+      return (c === 1 ? 'cent' : N0[c] + (r ? ' cent' : ' cents')) + (r ? ' ' + numFr(r) : '');
+    }
+    return n > 80
+      ? 'quatre-vingt-' + N0[n - 80]
+      : n === 80
+        ? 'quatre-vingts'
+        : n > 69
+          ? 'soixante' + (n === 71 ? ' et onze' : '-' + N0[n - 60])
+          : n < 20
+            ? N0[n]
+            : N10[(n / 10) | 0] + (n % 10 === 1 ? ' et un' : n % 10 ? '-' + N0[n % 10] : '');
+  };
   const key = (w) => {
     w = w
       .toLowerCase()
@@ -1322,7 +1331,15 @@
   function grammarTab() {
     let q = '',
       vIdx = 0,
+      vTense = 'pres',
       gLvl = 'ALL';
+    const VTENSES = [
+      ['pres', 'Présent'],
+      ['pc', 'Passé composé'],
+      ['imp', 'Imparfait'],
+      ['fut', 'Futur simple'],
+      ['subj', 'Subjonctif'],
+    ];
     const BAI = window.EDITO_BAI || {};
     const allG = EDITO_UNITS.flatMap((u) => {
       const lv = u.lvl || 'A1';
@@ -1342,9 +1359,18 @@
       const vb = VERBS_A1[vIdx],
         box = $('v-box');
       if (!box || !vb) return;
-      box.innerHTML = `<p class="vi" style="margin:8px 0">${esc(vb.vi)}</p><table class="tb">${vb.c
-        .map((c) => `<tr><td class="fr" lang="fr">${typo(c)}</td><td style="width:44px;padding-right:0">${say(c)}</td></tr>`)
-        .join('')}</table>${vb.ex.map((e) => `<div class="row"><div>${fr(e)}</div>${say(e)}</div>`).join('')}`;
+      const rows = vTense === 'pres' ? vb.c : (vb.tenses && vb.tenses[vTense]) || vb.c;
+      box.innerHTML = `<p class="vi" style="margin:8px 0">${esc(vb.vi)}</p>
+        <div class="chips" style="margin:6px 0 10px" id="vt-chips">${VTENSES.map(([k, lb]) => `<button class="chip" data-vt="${k}" aria-pressed="${k === vTense}">${lb}</button>`).join('')}</div>
+        <table class="tb">${rows
+          .map((c) => `<tr><td class="fr" lang="fr">${typo(c)}</td><td style="width:44px;padding-right:0">${say(c)}</td></tr>`)
+          .join('')}</table>${vb.ex.map((e) => `<div class="row"><div>${fr(e)}</div>${say(e)}</div>`).join('')}`;
+      $('vt-chips').onclick = (e) => {
+        const b = e.target.closest('[data-vt]');
+        if (!b) return;
+        vTense = b.dataset.vt;
+        renderVerb();
+      };
     };
     const renderList = () => {
       const term = q.trim().toLowerCase(),
@@ -1524,6 +1550,20 @@
           ${w.vi ? `<p class="vi">${esc(w.vi)}</p>` : ''}
           <ul style="margin:8px 0 10px;font-size:14px">${w.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
           <div class="acc-bar" aria-label="Chèn nhanh chữ có dấu tiếng Pháp">${ACC.map((c) => `<button type="button" data-ac="${c}">${c}</button>`).join('')}</div>
+          ${
+            lvl !== 'A1'
+              ? `<div class="chips" style="margin:6px 0 8px" aria-label="Chèn nhanh liên từ nối câu">${[
+                  "Tout d'abord, ",
+                  'Ensuite, ',
+                  'Cependant, ',
+                  'En revanche, ',
+                  'Par conséquent, ',
+                  'En conclusion, ',
+                ]
+                  .map((c) => `<button type="button" class="chip" data-ac="${esc(c)}" style="padding:4px 9px;font-size:12.5px">+ ${esc(c.trim())}</button>`)
+                  .join('')}</div>`
+              : ''
+          }
           <textarea class="w-area" id="w-in" lang="fr" placeholder="Viết bài tiếng Pháp của bạn tại đây…">${esc(txt)}</textarea>
           <div class="w-meta">
             <span class="w-cnt${wc >= minW && wc <= maxW ? ' ok' : ''}" id="w-cnt">${wc} từ ${wc >= minW && wc <= maxW ? `✓ Đạt chuẩn ${labelW}` : `(mục tiêu: ${labelW})`}</span>
@@ -1531,6 +1571,26 @@
           </div>
         </section>
         ${TIP}
+        ${
+          lvl !== 'A1'
+            ? `<section class="card">${fold(
+                '✉️ Khung mẫu Thư trang trọng (Lettre formelle B1–B2) & Kho liên từ',
+                `<div class="read-paper" style="font-size:14px;line-height:1.65">
+                  <p style="margin:0 0 6px"><b>1. Mở thư trang trọng:</b> <span lang="fr">Madame, Monsieur, / Monsieur le Maire, / Madame la Directrice,</span></p>
+                  <p style="margin:0 0 6px"><b>2. Nêu lý do viết:</b> <span lang="fr">Je me permets de vous écrire afin de vous faire part de… / Suite à votre annonce…</span></p>
+                  <p style="margin:0 0 6px"><b>3. Trình bày luận điểm:</b> <span lang="fr">Tout d’abord… De plus… Cependant, il convient de souligner que…</span></p>
+                  <p style="margin:0 0 6px"><b>4. Đề xuất giải pháp:</b> <span lang="fr">C’est pourquoi je vous propose de… / Il serait souhaitable que (+ Subjonctif)…</span></p>
+                  <p style="margin:0"><b>5. Kết thư chuẩn DELF:</b> <span lang="fr">Dans l’attente de votre réponse, je vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées.</span></p>
+                </div>
+                ${(typeof CONNECTORS_B1_B2 !== 'undefined' ? CONNECTORS_B1_B2 : [])
+                  .map(
+                    (g) =>
+                      `<p class="kick" style="margin:12px 0 4px">${esc(g.cat)}</p>${g.items.map(([f, v]) => lineRow(f, v)).join('')}`,
+                  )
+                  .join('')}`,
+              )}</section>`
+            : ''
+        }
         ${w.sample ? `<section class="card">${fold('Xem bài mẫu tham khảo & nghe đọc', `<div class="read-paper" lang="fr">${esc(w.sample)}<div class="read-vi" lang="vi">${esc(w.sampleVi)}</div></div><div class="chips">${say(w.sample.replace(/\n/g, '. '), 'Nghe bài mẫu')}</div>`)}</section>` : ''}`);
         const ta = $('w-in');
         const upd = () => {
@@ -1545,11 +1605,12 @@
         document.querySelectorAll('[data-ac]').forEach(
           (b) =>
             (b.onclick = () => {
-              const s = ta.selectionStart ?? ta.value.length,
+              const ins = b.dataset.ac,
+                s = ta.selectionStart ?? ta.value.length,
                 e = ta.selectionEnd ?? ta.value.length;
-              ta.value = ta.value.slice(0, s) + b.dataset.ac + ta.value.slice(e);
+              ta.value = ta.value.slice(0, s) + ins + ta.value.slice(e);
               ta.focus();
-              ta.setSelectionRange(s + 1, s + 1);
+              ta.setSelectionRange(s + ins.length, s + ins.length);
               upd();
             }),
         );
@@ -1585,7 +1646,7 @@
     `<section class="card"><h3>Bảng chữ cái</h3><p class="vi" style="margin:6px 0 10px">Chạm vào chữ để nghe tên chữ. Để ý E, G, J, H, R, U, W, Y vì khác tiếng Việt và tiếng Anh.</p><div class="abc">${ABC.map((a, i) => `<button data-say="${a}"><b>${a}</b><span class="ipa">${ABCI[i]}</span></button>`).join('')}</div></section>`;
   function sounds() {
     set(
-      `${practiceBar('phat-am')}<h2>Phát âm &amp; Nghe số</h2><p style="margin-top:8px">Ký hiệu trong ngoặc là phiên âm quốc tế (IPA). Mỗi ký hiệu là đúng một âm. Dấu ‿ là chỗ nối âm giữa hai từ.</p><div class="tip"><b>Trước hết:</b> tiếng Pháp không có thanh điệu. Giữ giọng gần như bằng, rồi kéo dài nhẹ ở âm tiết cuối của cụm.</div><section class="card"><h3>12 ngày phát âm &amp; Nghe số</h3><p class="vi" style="margin:6px 0 10px">Hai tuần đầu của lộ trình + phản xạ nghe số đếm 0–100.</p><div class="chips">${PD.map((x, i) => `<a class="chip" href="#p${i + 1}-am">${i + 1}. ${x.n}</a>`).join('')}<a class="chip" href="#luyen-so" aria-pressed="true">🔢 Luyện nghe số 0–100 →</a></div></section>${TIP}${SOUNDS.map((g) => `<h2 style="margin:24px 0 12px">${g.g}</h2>${g.l.map(soundCard).join('')}`).join('')}<h2 style="margin:24px 0 12px">Bảng chữ cái</h2>${abcCard()}`,
+      `${practiceBar('phat-am')}<h2>Phát âm &amp; Nghe số</h2><p style="margin-top:8px">Ký hiệu trong ngoặc là phiên âm quốc tế (IPA). Mỗi ký hiệu là đúng một âm. Dấu ‿ là chỗ nối âm giữa hai từ.</p><div class="tip"><b>Trước hết:</b> tiếng Pháp không có thanh điệu. Giữ giọng gần như bằng, rồi kéo dài nhẹ ở âm tiết cuối của cụm.</div><section class="card"><h3>12 ngày phát âm &amp; Nghe số · Giờ · Giá tiền</h3><p class="vi" style="margin:6px 0 10px">Hai tuần đầu của lộ trình + phản xạ nghe số đếm, số lớn, giờ giấc và giá tiền DELF.</p><div class="chips">${PD.map((x, i) => `<a class="chip" href="#p${i + 1}-am">${i + 1}. ${x.n}</a>`).join('')}<a class="chip" href="#luyen-so" aria-pressed="true">🔢 Nghe số · Giờ · Giá € →</a></div></section>${TIP}${SOUNDS.map((g) => `<h2 style="margin:24px 0 12px">${g.g}</h2>${g.l.map(soundCard).join('')}`).join('')}<h2 style="margin:24px 0 12px">Bảng chữ cái</h2>${abcCard()}`,
     );
     bindPairs(SOUNDS.flatMap((g) => g.l));
   }
@@ -1593,14 +1654,17 @@
     let mode = mem.get('num-mode', '0-100');
     const MODES = {
       '0-20': [0, 20, '0–20 (cơ bản)'],
-      '0-69': [0, 69, '0–69 (tuổi, giờ)'],
+      '0-69': [0, 69, '0–69 (tuổi, ngày)'],
       '70-99': [70, 99, '70–99 (dễ nhầm)'],
       '0-100': [0, 100, '0–100 (tổng hợp)'],
+      '100-9999': [100, 9999, '100–9.999 (số lớn)'],
+      time: [0, 0, '🕐 Giờ giấc (DELF)'],
+      price: [0, 0, '💶 Giá tiền (€)'],
     };
     const render = () => {
       const [lo, hi] = MODES[mode] || [0, 100];
       set(
-        `${practiceBar('luyen-so')}<h2>Luyện nghe số tiếng Pháp</h2><p style="margin-top:6px">Số 70–99 tiếng Pháp rất dễ nhầm (<em>soixante-dix = 60+10</em>, <em>quatre-vingts = 4×20</em>). Chọn dải số để luyện phản xạ nghe.</p><div class="chips" style="margin:12px 0">${Object.entries(MODES)
+        `${practiceBar('luyen-so')}<h2>Luyện nghe số · Giờ · Giá tiền</h2><p style="margin-top:6px">Số 70–99 (<em>soixante-dix</em>, <em>quatre-vingts</em>), số lớn, giờ giấc và giá tiền là những bẫy nghe kinh điển trong bài thi DELF.</p><div class="chips" style="margin:12px 0">${Object.entries(MODES)
           .map(([k, v]) => `<button class="chip" data-nm="${k}" aria-pressed="${k === mode}">${v[2]}</button>`)
           .join('')}</div>${TIP}<section class="card" id="numbox"></section>`,
       );
@@ -1612,7 +1676,87 @@
             render();
           }),
       );
-      numGame($('numbox'), hi, lo);
+      const box = $('numbox');
+      if (mode === '100-9999') {
+        const POOL = [
+          105, 120, 150, 185, 200, 240, 315, 375, 450, 520, 680, 790, 840, 950, 1000, 1250, 1480, 1789, 1995, 2024, 2026,
+          2450, 3600, 4850, 5200, 7500, 8900, 9999,
+        ];
+        const NUM = {};
+        POOL.forEach((n) => (NUM[numFr(n)] = n.toLocaleString('vi-VN')));
+        game(box, {
+          name: 'Nghe số lớn (100–9.999)',
+          sub: 'Luyện nghe năm sinh, dân số, khoảng cách và số tiền lớn.',
+          num: NUM,
+          make() {
+            const a = one(POOL),
+              o = [a, ...shuf(POOL.filter((x) => x !== a)).slice(0, 3)];
+            return { a: numFr(a), o: shuf(o).map(numFr) };
+          },
+        });
+      } else if (mode === 'time') {
+        const TIMES = [
+          ['Il est huit heures.', '08h00'],
+          ['Il est huit heures et quart.', '08h15'],
+          ['Il est neuf heures et demie.', '09h30'],
+          ['Il est dix heures moins le quart.', '09h45'],
+          ['Il est midi.', '12h00 (trưa)'],
+          ['Il est midi et demi.', '12h30'],
+          ['Il est quatorze heures quinze.', '14h15'],
+          ['Il est quatorze heures trente.', '14h30'],
+          ['Il est quinze heures quarante-cinq.', '15h45'],
+          ['Il est seize heures vingt.', '16h20'],
+          ['Il est dix-sept heures dix.', '17h10'],
+          ['Il est dix-huit heures cinquante.', '18h50'],
+          ['Il est dix-neuf heures trente.', '19h30'],
+          ['Il est vingt heures quinze.', '20h15'],
+          ['Il est vingt et une heures quarante.', '21h40'],
+          ['Il est minuit.', '00h00 (đêm)'],
+        ];
+        const NUM = Object.fromEntries(TIMES);
+        game(box, {
+          name: 'Nghe giờ giấc chuẩn DELF',
+          sub: 'Phân biệt giờ 12h (et quart, et demie, moins le quart) và giờ 24h (nhà ga, sân bay).',
+          num: NUM,
+          make() {
+            const pick = one(TIMES)[0],
+              o = [pick, ...shuf(TIMES.map((x) => x[0]).filter((x) => x !== pick)).slice(0, 3)];
+            return { a: pick, o: shuf(o) };
+          },
+        });
+      } else if (mode === 'price') {
+        const PRICES = [
+          ['trois euros cinquante', '3,50 €'],
+          ['quatre euros vingt', '4,20 €'],
+          ['sept euros quatre-vingts', '7,80 €'],
+          ['douze euros cinquante', '12,50 €'],
+          ['quinze euros quatre-vingt-dix', '15,90 €'],
+          ['dix-neuf euros cinquante', '19,50 €'],
+          ['vingt-quatre euros', '24,00 €'],
+          ['trente-huit euros cinquante', '38,50 €'],
+          ['quarante-neuf euros quatre-vingt-dix', '49,90 €'],
+          ['soixante-quinze euros', '75,00 €'],
+          ['quatre-vingt-cinq euros', '85,00 €'],
+          ['quatre-vingt-dix-neuf euros', '99,00 €'],
+          ['cent vingt euros', '120,00 €'],
+          ['deux cent quarante euros', '240,00 €'],
+          ['quatre cent vingt euros', '420,00 €'],
+          ['huit cent quarante euros', '840,00 €'],
+        ];
+        const NUM = Object.fromEntries(PRICES);
+        game(box, {
+          name: 'Nghe giá tiền (€)',
+          sub: 'Rất thường gặp khi mua hàng, đặt vé tàu và bài nghe DELF A1–A2.',
+          num: NUM,
+          make() {
+            const pick = one(PRICES)[0],
+              o = [pick, ...shuf(PRICES.map((x) => x[0]).filter((x) => x !== pick)).slice(0, 3)];
+            return { a: pick, o: shuf(o) };
+          },
+        });
+      } else {
+        numGame(box, hi, lo);
+      }
     };
     render();
   }
@@ -1624,8 +1768,9 @@
       : typeof VOCAB_A1 !== 'undefined'
         ? VOCAB_A1.length
         : 501;
-    const chiaG = typeof CHIA_GROUPS !== 'undefined' ? CHIA_GROUPS.length : 10;
-    const chiaN = typeof CHIA_ITEMS !== 'undefined' ? CHIA_ITEMS.length : 104;
+    const chiaG = typeof CHIA_GROUPS !== 'undefined' ? CHIA_GROUPS.length : 13;
+    const chiaN = typeof CHIA_ITEMS !== 'undefined' ? CHIA_ITEMS.length : 128;
+    const coN = window.LUYEN_MOI?.getListeningCount ? window.LUYEN_MOI.getListeningCount() : 20;
     set(
       `<div class="ttl">
         <h2>Khu Luyện tập (A1–B2)</h2>
@@ -1636,17 +1781,17 @@
         <div class="quick-grid">
           <a class="qtile" href="#the-tu"><span class="qi">🃏</span><b>Flashcard SRS &amp; le/la <span class="lt-badge">A1–B2</span></b><span>${totalVoc} từ · ${mastered} thuộc · ${due} chờ ôn</span></a>
           <a class="qtile" href="#chia-dong-tu"><span class="qi">⚡</span><b>Chia động từ <span class="lt-badge">A1–B2</span></b><span>${chiaG} nhóm thì · ${chiaN} câu phản xạ</span></a>
-          <a class="qtile" href="#ngu-phap"><span class="qi">📖</span><b>Tra cứu Ngữ pháp <span class="lt-badge">A1–B2</span></b><span>Toàn bộ chuyên đề + 10 động từ lõi</span></a>
-          <a class="qtile" href="#phat-am"><span class="qi">🔊</span><b>Phát âm &amp; Nghe số <span class="lt-badge">A1</span></b><span>26 chữ · 22 IPA · 12 ngày âm · Số 0–100</span></a>
+          <a class="qtile" href="#ngu-phap"><span class="qi">📖</span><b>Tra cứu Ngữ pháp <span class="lt-badge">A1–B2</span></b><span>Toàn bộ chuyên đề + 10 động từ 5 thì</span></a>
+          <a class="qtile" href="#phat-am"><span class="qi">🔊</span><b>Phát âm &amp; Nghe số <span class="lt-badge">A1–A2</span></b><span>22 IPA · 12 ngày âm · Số lớn · Giờ · Giá €</span></a>
         </div>
       </section>
       <section class="lt-sec">
         <p class="kick">2 · Luyện 4 kỹ năng DELF</p>
         <div class="quick-grid">
-          <a class="qtile" href="#luyen-nghe"><span class="qi">🎧</span><b>Nghe hiểu (CO) <span class="lt-badge">DELF A1</span></b><span>8 bài MP3 · 32 câu QCM + Transcript</span></a>
-          <a class="qtile" href="#doc-hieu"><span class="qi">📄</span><b>Đọc hiểu (CE) <span class="lt-badge">A1–B2</span></b><span>128 văn bản tự chấm + dịch nghĩa</span></a>
-          <a class="qtile" href="#luyen-noi"><span class="qi">🎙️</span><b>Luyện nói (PO) <span class="lt-badge">A1–B2</span></b><span>76 đề nói + 24 thẻ đặt câu hỏi</span></a>
-          <a class="qtile" href="#luyen-viet"><span class="qi">✍️</span><b>Luyện viết (PE) <span class="lt-badge">A1–B2</span></b><span>42 đề viết + Tờ khai + Thanh dấu</span></a>
+          <a class="qtile" href="#luyen-nghe"><span class="qi">🎧</span><b>Nghe hiểu (CO) <span class="lt-badge">A1–B2</span></b><span>${coN} bài MP3 · ${coN * 4} câu QCM + Transcript</span></a>
+          <a class="qtile" href="#doc-hieu"><span class="qi">📄</span><b>Đọc hiểu (CE) <span class="lt-badge">A1–B2</span></b><span>128 văn bản tự chấm + lưu tiến độ ✓</span></a>
+          <a class="qtile" href="#luyen-noi"><span class="qi">🎙️</span><b>Luyện nói (PO) <span class="lt-badge">A1–B2</span></b><span>76 đề nói + 24 thẻ hỏi + Liên từ</span></a>
+          <a class="qtile" href="#luyen-viet"><span class="qi">✍️</span><b>Luyện viết (PE) <span class="lt-badge">A1–B2</span></b><span>42 đề viết + Thư trang trọng + Liên từ</span></a>
         </div>
       </section>`,
     );
@@ -2063,6 +2208,12 @@
           </div>
         </section>
         ${TIP}
+        <section class="card">${fold(
+          '🔗 Kho liên từ & cấu trúc lập luận nói (A2–B2)',
+          (typeof CONNECTORS_B1_B2 !== 'undefined' ? CONNECTORS_B1_B2 : [])
+            .map((g) => `<p class="kick" style="margin:10px 0 4px">${esc(g.cat)}</p>${g.items.map(([f, v]) => lineRow(f, v)).join('')}`)
+            .join(''),
+        )}</section>
         ${cur.mau ? `<section class="card">${fold('Xem bài mẫu & nghe phát âm chuẩn', `<div class="read-paper" lang="fr">${esc(cur.mau)}<div class="read-vi" lang="vi">${esc(cur.vi)}</div></div><div class="chips" style="margin-top:10px">${say(cur.mau, 'Nghe bài mẫu')}</div>`)}</section>` : ''}`);
         $('noi-lvl').onchange = (e) => {
           mem.set('noi-lvl', e.target.value);

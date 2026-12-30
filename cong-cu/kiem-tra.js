@@ -14,13 +14,14 @@ const files = [
   'data-edito-a1.js',
   'data-tu-vung-a1.js',
   'data-nghe-a1.js',
+  'data-nghe-mo-rong.js',
   'data-chia-a1.js',
   'ipa.js',
   'audio-map.js',
 ];
 const code =
   files.map(read).join('\n') +
-  '\n;globalThis.__D = { PD, SOUNDS, ABC, FRAMES, READINGS, VERBS_A1, WRITE_A1, ASK_CARDS, SPEAK_A1, EDITO_UNITS, VOCAB_A1, NGHE_CO_A1, CHIA_GROUPS, CHIA_ITEMS, AUDIO_MAP };';
+  '\n;globalThis.__D = { PD, SOUNDS, ABC, FRAMES, READINGS, VERBS_A1, WRITE_A1, ASK_CARDS, SPEAK_A1, EDITO_UNITS, VOCAB_A1, NGHE_CO_A1, NGHE_CO_MO_RONG, CHIA_GROUPS, CHIA_ITEMS, AUDIO_MAP };';
 
 const ctx = { globalThis: {} };
 vm.runInNewContext(code, ctx);
@@ -37,7 +38,8 @@ const chk = (ok, msg) => {
 chk(d.EDITO_UNITS.length === 14, 'Cần đủ 14 tuần ÉDITO A1 trong data-edito-a1.js');
 chk(d.VOCAB_A1.length >= 500, `Cần ≥ 500 từ vựng A1 (hiện có ${d.VOCAB_A1.length})`);
 chk(d.NGHE_CO_A1.length === 8, 'Cần đủ 8 bài Nghe hiểu DELF A1');
-for (const x of d.NGHE_CO_A1) {
+chk(d.NGHE_CO_MO_RONG.length === 12, 'Cần đủ 12 bài Nghe hiểu DELF A2–B2');
+for (const x of [...d.NGHE_CO_A1, ...d.NGHE_CO_MO_RONG]) {
   chk(fs.existsSync(path.join(root, x.audio)), `Thiếu file MP3: ${x.audio}`);
   chk(x.qs.length === 4, `${x.id} cần 4 câu QCM`);
 }
