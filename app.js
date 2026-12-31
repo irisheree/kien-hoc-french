@@ -839,29 +839,36 @@
     let nextCard = '';
     if (activeStep && activeStep.type === 'lesson') {
       const unitHref = `#edito-${activeStep.u.n}${activeStep.isBai ? `-${activeStep.i}` : ''}`;
-      nextCard = `<section class="card next" style="margin-bottom:14px">
-        <p class="kick">Bước tiếp theo · ÉDITO ${curLv} · ${activeStep.isBai ? `Chặng ${activeStep.i}/${activeStep.ut}` : `Ngày ${activeStep.i}/${activeStep.ut}`}</p>
-        <h3 style="margin:4px 0">${esc(activeStep.u.u)}: <span lang="fr">${typo(activeStep.u.t)}</span></h3>
-        <p class="vi" style="margin:0 0 10px">${activeStep.stage ? esc(activeStep.stage.t) : esc(activeStep.u.vi)}</p>
-        <a class="go" href="${unitHref}" style="margin:0">Học tiếp ngay ›</a>
+      nextCard = `<section class="rm-next">
+        <div class="rm-next-info">
+          <p class="kick" style="margin:0 0 2px">Tiếp theo · ÉDITO ${curLv} · ${activeStep.isBai ? `Chặng ${activeStep.i}/${activeStep.ut}` : `Ngày ${activeStep.i}/${activeStep.ut}`}</p>
+          <b style="font-size:16.5px">${esc(activeStep.u.u)}: <span lang="fr">${typo(activeStep.u.t)}</span></b>
+          <div class="vi" style="font-size:13.5px;margin-top:2px">${activeStep.stage ? esc(activeStep.stage.t) : esc(activeStep.u.vi)}</div>
+        </div>
+        <div class="rm-next-act">
+          <a class="go" href="${unitHref}">Học tiếp ›</a>
+        </div>
       </section>`;
     } else if (activeStep && activeStep.type === 'game') {
-      nextCard = `<section class="card next" style="margin-bottom:14px">
-        <p class="kick">✓ Đã xong bài học · Tiếp theo: Chơi Game ôn bài</p>
-        <h3 style="margin:4px 0">🎮 Game vui ${esc(activeStep.u.u)}: <span lang="fr">${typo(activeStep.u.t)}</span></h3>
-        <p class="vi" style="margin:0 0 10px">Chơi xong 1 trò chơi để tự động đánh dấu ✓ trọn bài trên Lộ trình.</p>
-        <div class="btn-row">
-          <a class="go" href="${activeStep.flow.gameHref}" style="margin:0">Chơi Game ôn bài ›</a>
+      nextCard = `<section class="rm-next">
+        <div class="rm-next-info">
+          <p class="kick" style="margin:0 0 2px">✓ Đã xong bài · Bước tiếp theo: Chơi Game ôn bài</p>
+          <b style="font-size:16.5px">🎮 ${esc(activeStep.u.u)}: <span lang="fr">${typo(activeStep.u.t)}</span></b>
+        </div>
+        <div class="rm-next-act">
+          <a class="go" href="${activeStep.flow.gameHref}">Chơi Game ›</a>
           <a class="chip" href="#${activeStep.flow.pHash}">${activeStep.flow.pLabel}</a>
         </div>
       </section>`;
     } else {
       const nextLv = LVL_ROADMAP[LVL_ROADMAP.findIndex((x) => x.lv === curLv) + 1]?.lv;
-      nextCard = `<section class="card next" style="margin-bottom:14px">
-        <h3 style="margin:0 0 6px">🎉 Hoàn thành trọn lộ trình ÉDITO ${curLv}!</h3>
-        <div class="btn-row">
-          ${nextLv ? `<button type="button" class="go" id="rm-next-lvl" data-next="${nextLv}" style="margin:0">Lên trình độ ÉDITO ${nextLv} ›</button>` : ''}
-          <a class="chip" href="#luyen-tap">Ôn luyện 4 kỹ năng</a>
+      nextCard = `<section class="rm-next">
+        <div class="rm-next-info">
+          <b style="font-size:16.5px">🎉 Đã hoàn thành trọn lộ trình ÉDITO ${curLv}!</b>
+        </div>
+        <div class="rm-next-act">
+          ${nextLv ? `<button type="button" class="go" id="rm-next-lvl" data-next="${nextLv}">Lên ÉDITO ${nextLv} ›</button>` : ''}
+          <a class="chip" href="#luyen-tap">Luyện 4 kỹ năng</a>
         </div>
       </section>`;
     }
@@ -870,42 +877,33 @@
       ? `<div class="rm-card${pronDone >= 6 ? ' done' : ''}" style="margin-bottom:10px">
           <div class="rm-head">
             <div>
-              <p class="kick">Bước 0 · Khởi động trước khi vào A1</p>
+              <p class="kick" style="margin:0 0 2px">Bước 0 · Khởi động trước khi vào A1</p>
               <b>🔊 Phát âm chuẩn Pháp &amp; Bảng chữ cái (12 ngày âm)</b>
             </div>
             <span class="ed-pill${pronDone >= 6 ? ' ok' : ''}">${pronDone >= 6 ? '✓ Đã luyện' : `${pronDone}/12 ngày`}</span>
           </div>
           <div class="rm-pills">
             <a class="rm-pill${pronDone >= 6 ? ' ok' : ' now'}" href="#phat-am">${pronDone >= 6 ? '✓ ' : ''}🔊 Luyện phát âm &amp; IPA</a>
-            <a class="rm-pill" href="#luyen-so">🔢 Nghe số 0–100</a>
+            <a class="rm-pill" href="#luyen-so">🔢 Nghe số · Giờ · Giá €</a>
           </div>
         </div>`
       : '';
 
-    set(`<div class="ttl">
-        <h2>Lộ trình học A1 → B2</h2>
-        <p class="vi">Học xong mỗi bài → chơi Game vui → ôn Luyện tập. Hoàn thành bước nào hệ thống <b>tự động tick ✓</b>.</p>
-      </div>
-      <div class="ed-lvl-pick">
-        <label>
-          <span>Trình độ</span>
+    set(`<section class="rm-top">
+        <div class="rm-top-row">
           <select id="rm-lvl-sel" aria-label="Chọn trình độ Lộ trình">
             ${LVL_ROADMAP.map((r) => {
               const ls = ev?.getStats ? ev.getStats(r.lv) : { done: 0, total: 1, units: [] };
-              return `<option value="${r.lv}"${r.lv === curLv ? ' selected' : ''}>${r.lv} · ${r.badge.split('·')[1]?.trim() || r.lv} (${Math.round((ls.done / (ls.total || 1)) * 100)}%)</option>`;
+              return `<option value="${r.lv}"${r.lv === curLv ? ' selected' : ''}>Lộ trình ${r.lv} · ${r.badge.split('·')[1]?.trim() || r.lv} (${Math.round((ls.done / (ls.total || 1)) * 100)}%)</option>`;
             }).join('')}
           </select>
-        </label>
-        <span class="ed-pill${sk.n > 0 ? ' ok' : ''}" title="Số ngày học liên tiếp">🔥 ${sk.n} ngày${totalDaysLearned > sk.n ? ` · ${totalDaysLearned} ngày` : ''}</span>
-      </div>
-      <div class="prog-bar" style="margin-bottom:12px">
-        <div class="prog-main">
-          <div class="prog-top"><span>ÉDITO ${curLv}: ${st.done}/${st.total} phần (${curPct}%) · Toàn A1–B2: ${grandPct}%</span><small>${esc(meta.time)}</small></div>
-          <div class="prog-track"><div class="prog-fill" style="width:${curPct}%"></div></div>
+          <span class="ed-pill${sk.n > 0 ? ' ok' : ''}" title="Số ngày học liên tiếp">🔥 ${sk.n} ngày${totalDaysLearned > sk.n ? ` · ${totalDaysLearned} ngày` : ''}</span>
         </div>
-      </div>
+        <div class="prog-top"><span>ÉDITO ${curLv}: ${st.done}/${st.total} phần (${curPct}%) · Toàn A1–B2: ${grandPct}%</span><small>${esc(meta.time)}</small></div>
+        <div class="prog-track"><div class="prog-fill" style="width:${curPct}%"></div></div>
+        <p class="vi" style="margin:8px 0 0;font-size:13.5px">${esc(meta.goal)}</p>
+      </section>
       ${nextCard}
-      <p class="vi" style="margin:0 0 12px;font-size:14px"><b>Mục tiêu ${curLv}:</b> ${esc(meta.goal)}</p>
       ${step0}
       <div class="rm-list">
         ${st.units
@@ -1772,26 +1770,22 @@
     const chiaN = typeof CHIA_ITEMS !== 'undefined' ? CHIA_ITEMS.length : 128;
     const coN = window.LUYEN_MOI?.getListeningCount ? window.LUYEN_MOI.getListeningCount() : 20;
     set(
-      `<div class="ttl">
-        <h2>Khu Luyện tập (A1–B2)</h2>
-        <p class="vi">Gọn gàng trong 2 nhóm: Nền tảng &amp; 4 kỹ năng DELF — mở vào chọn thẳng trình độ A1–B2.</p>
-      </div>
-      <section class="lt-sec">
+      `<section class="lt-sec" style="margin-top:4px">
         <p class="kick">1 · Nền tảng Từ vựng · Ngữ pháp · Phát âm</p>
         <div class="quick-grid">
-          <a class="qtile" href="#the-tu"><span class="qi">🃏</span><b>Flashcard SRS &amp; le/la <span class="lt-badge">A1–B2</span></b><span>${totalVoc} từ · ${mastered} thuộc · ${due} chờ ôn</span></a>
-          <a class="qtile" href="#chia-dong-tu"><span class="qi">⚡</span><b>Chia động từ <span class="lt-badge">A1–B2</span></b><span>${chiaG} nhóm thì · ${chiaN} câu phản xạ</span></a>
-          <a class="qtile" href="#ngu-phap"><span class="qi">📖</span><b>Tra cứu Ngữ pháp <span class="lt-badge">A1–B2</span></b><span>Toàn bộ chuyên đề + 10 động từ 5 thì</span></a>
-          <a class="qtile" href="#phat-am"><span class="qi">🔊</span><b>Phát âm &amp; Nghe số <span class="lt-badge">A1–A2</span></b><span>22 IPA · 12 ngày âm · Số lớn · Giờ · Giá €</span></a>
+          <a class="qtile" href="#the-tu"><span class="qi">🃏</span><div class="qt-body"><b>Flashcard SRS &amp; le/la <span class="lt-badge">A1–B2</span></b><span>${totalVoc} từ · ${mastered} thuộc · ${due} chờ ôn</span></div></a>
+          <a class="qtile" href="#chia-dong-tu"><span class="qi">⚡</span><div class="qt-body"><b>Chia động từ <span class="lt-badge">A1–B2</span></b><span>${chiaG} nhóm thì · ${chiaN} câu phản xạ</span></div></a>
+          <a class="qtile" href="#ngu-phap"><span class="qi">📖</span><div class="qt-body"><b>Tra cứu Ngữ pháp <span class="lt-badge">A1–B2</span></b><span>Toàn bộ chuyên đề + 10 động từ 5 thì</span></div></a>
+          <a class="qtile" href="#phat-am"><span class="qi">🔊</span><div class="qt-body"><b>Phát âm &amp; Nghe số <span class="lt-badge">A1–A2</span></b><span>22 IPA · 12 ngày âm · Số lớn · Giờ · Giá €</span></div></a>
         </div>
       </section>
       <section class="lt-sec">
         <p class="kick">2 · Luyện 4 kỹ năng DELF</p>
         <div class="quick-grid">
-          <a class="qtile" href="#luyen-nghe"><span class="qi">🎧</span><b>Nghe hiểu (CO) <span class="lt-badge">A1–B2</span></b><span>${coN} bài MP3 · ${coN * 4} câu QCM + Transcript</span></a>
-          <a class="qtile" href="#doc-hieu"><span class="qi">📄</span><b>Đọc hiểu (CE) <span class="lt-badge">A1–B2</span></b><span>128 văn bản tự chấm + lưu tiến độ ✓</span></a>
-          <a class="qtile" href="#luyen-noi"><span class="qi">🎙️</span><b>Luyện nói (PO) <span class="lt-badge">A1–B2</span></b><span>76 đề nói + 24 thẻ hỏi + Liên từ</span></a>
-          <a class="qtile" href="#luyen-viet"><span class="qi">✍️</span><b>Luyện viết (PE) <span class="lt-badge">A1–B2</span></b><span>42 đề viết + Thư trang trọng + Liên từ</span></a>
+          <a class="qtile" href="#luyen-nghe"><span class="qi">🎧</span><div class="qt-body"><b>Nghe hiểu (CO) <span class="lt-badge">A1–B2</span></b><span>${coN} bài MP3 · ${coN * 4} câu QCM + Transcript</span></div></a>
+          <a class="qtile" href="#doc-hieu"><span class="qi">📄</span><div class="qt-body"><b>Đọc hiểu (CE) <span class="lt-badge">A1–B2</span></b><span>128 văn bản tự chấm + lưu tiến độ ✓</span></div></a>
+          <a class="qtile" href="#luyen-noi"><span class="qi">🎙️</span><div class="qt-body"><b>Luyện nói (PO) <span class="lt-badge">A1–B2</span></b><span>76 đề nói + 24 thẻ hỏi + Liên từ</span></div></a>
+          <a class="qtile" href="#luyen-viet"><span class="qi">✍️</span><div class="qt-body"><b>Luyện viết (PE) <span class="lt-badge">A1–B2</span></b><span>42 đề viết + Thư trang trọng + Liên từ</span></div></a>
         </div>
       </section>`,
     );
