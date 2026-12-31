@@ -1449,21 +1449,22 @@
       ['prof', 'Profession', 'Nghề nghiệp', 'Étudiante'],
     ];
     const ACC = ['é', 'è', 'ê', 'à', 'ù', 'ç', 'ô', 'î', 'û', 'œ', '’'];
-    const TARGETS = { A1: [40, 65, '40–50 từ'], A2: [50, 90, '50–80 từ'], B1: [80, 140, '80–120 từ'], B2: [120, 220, '120–180 từ'] };
+    const TARGETS = { A1: [40, 65, '40–50 từ'], A2: [60, 95, '60–80 từ'], B1: [140, 210, '160–180 từ'], B2: [210, 300, '230–260 từ'] };
     const countWords = (s) => (s.trim() ? s.trim().split(/[\s'’]+/).filter(Boolean).length : 0);
     const getPrompts = (lv) => {
       if (lv === 'A1') return WRITE_A1;
+      const delf = (typeof DELF_WRITE_EXT !== 'undefined' && DELF_WRITE_EXT[lv]) || [];
       const units = (typeof EDITO_UNITS !== 'undefined' ? EDITO_UNITS : []).filter((u) => (u.lvl || 'A1') === lv);
-      const out = [];
+      const out = [...delf];
       units.forEach((u) => {
         const bai = window.EDITO_BAI && window.EDITO_BAI[u.n];
         const q = bai && bai.qz && bai.qz.find((x) => x.k === 'viet');
         if (q) {
           out.push({
             id: `${lv.toLowerCase()}-u${u.n}`,
-            t: `${u.u} · ${u.t}`,
+            t: `${u.u}${u.t ? ` · ${u.t}` : ''}`,
             fr: q.q,
-            vi: `Đề viết tổng hợp ${lv} — ${u.u}: ${u.t}`,
+            vi: `Đề viết tổng hợp ${lv} — ${u.u}${u.t ? `: ${u.t}` : ''}`,
             tips: [
               `Áp dụng từ vựng & ngữ pháp trọng tâm của ${u.u} (${lv}).`,
               `Độ dài mục tiêu: ${(TARGETS[lv] || TARGETS.A2)[2]}.`,
@@ -1478,9 +1479,9 @@
     const lvlBar = () =>
       `<div class="g-pick" style="margin:10px 0 12px"><label for="v-lvl">Trình độ:</label><select id="v-lvl" class="ed-sel">
         <option value="A1"${lvl === 'A1' ? ' selected' : ''}>DELF A1 (Tờ khai + 6 đề)</option>
-        <option value="A2"${lvl === 'A2' ? ' selected' : ''}>DELF A2 (12 đề ÉDITO A2)</option>
-        <option value="B1"${lvl === 'B1' ? ' selected' : ''}>DELF B1 (12 đề ÉDITO B1)</option>
-        <option value="B2"${lvl === 'B2' ? ' selected' : ''}>DELF B2 (12 đề ÉDITO B2)</option>
+        <option value="A2"${lvl === 'A2' ? ' selected' : ''}>DELF A2 (4 đề DELF + 12 đề ÉDITO)</option>
+        <option value="B1"${lvl === 'B1' ? ' selected' : ''}>DELF B1 (4 đề DELF + 12 đề ÉDITO)</option>
+        <option value="B2"${lvl === 'B2' ? ' selected' : ''}>DELF B2 (4 đề DELF + 12 đề ÉDITO)</option>
       </select></div>`;
     const render = () => {
       if (lvl === 'A1' && part === 'form') {
@@ -1786,8 +1787,8 @@
         <div class="quick-grid">
           <a class="qtile" href="#luyen-nghe"><span class="qi">🎧</span><div class="qt-body"><b>Nghe hiểu (CO) <span class="lt-badge">A1–B2</span></b><span>${coN} bài MP3 · ${coN * 4} câu QCM + Transcript</span></div></a>
           <a class="qtile" href="#doc-hieu"><span class="qi">📄</span><div class="qt-body"><b>Đọc hiểu (CE) <span class="lt-badge">A1–B2</span></b><span>128 văn bản tự chấm + lưu tiến độ ✓</span></div></a>
-          <a class="qtile" href="#luyen-noi"><span class="qi">🎙️</span><div class="qt-body"><b>Luyện nói (PO) <span class="lt-badge">A1–B2</span></b><span>76 đề nói + 24 thẻ hỏi + Liên từ</span></div></a>
-          <a class="qtile" href="#luyen-viet"><span class="qi">✍️</span><div class="qt-body"><b>Luyện viết (PE) <span class="lt-badge">A1–B2</span></b><span>42 đề viết + Thư trang trọng + Liên từ</span></div></a>
+          <a class="qtile" href="#luyen-noi"><span class="qi">🎙️</span><div class="qt-body"><b>Luyện nói (PO) <span class="lt-badge">A1–B2</span></b><span>88 đề nói DELF + 24 thẻ hỏi + Liên từ</span></div></a>
+          <a class="qtile" href="#luyen-viet"><span class="qi">✍️</span><div class="qt-body"><b>Luyện viết (PE) <span class="lt-badge">A1–B2</span></b><span>54 đề viết DELF + Thư trang trọng</span></div></a>
         </div>
       </section>`,
     );
@@ -2157,13 +2158,14 @@
     let tLvl = mem.get('noi-lvl', 'A1');
     const lvlBar = `<div class="g-pick" style="margin:10px 0 12px"><label for="noi-lvl">Trình độ:</label><select id="noi-lvl" class="ed-sel">
       <option value="A1"${tLvl === 'A1' ? ' selected' : ''}>DELF A1 (${PR.length} đề quay + 24 thẻ hỏi)</option>
-      <option value="A2"${tLvl === 'A2' ? ' selected' : ''}>DELF A2 (12 đề nói ÉDITO A2)</option>
-      <option value="B1"${tLvl === 'B1' ? ' selected' : ''}>DELF B1 (12 đề nói ÉDITO B1)</option>
-      <option value="B2"${tLvl === 'B2' ? ' selected' : ''}>DELF B2 (12 đề nói ÉDITO B2)</option>
+      <option value="A2"${tLvl === 'A2' ? ' selected' : ''}>DELF A2 (4 đề DELF + 12 đề ÉDITO)</option>
+      <option value="B1"${tLvl === 'B1' ? ' selected' : ''}>DELF B1 (4 đề DELF + 12 đề ÉDITO)</option>
+      <option value="B2"${tLvl === 'B2' ? ' selected' : ''}>DELF B2 (4 đề DELF + 12 đề ÉDITO)</option>
     </select></div>`;
     if (tLvl !== 'A1') {
+      const delf = (typeof DELF_SPEAK_EXT !== 'undefined' && DELF_SPEAK_EXT[tLvl]) || [];
       const units = (typeof EDITO_UNITS !== 'undefined' ? EDITO_UNITS : []).filter((u) => (u.lvl || 'A1') === tLvl);
-      const items = [];
+      const items = [...delf];
       units.forEach((u) => {
         const bai = window.EDITO_BAI && window.EDITO_BAI[u.n];
         const q = bai && bai.qz && bai.qz.find((x) => x.k === 'noi');
@@ -2171,7 +2173,7 @@
           items.push({
             id: `noi-${tLvl.toLowerCase()}-u${u.n}`,
             n: u.n,
-            t: `${u.u} · ${u.t}`,
+            t: `${u.u}${u.t ? ` · ${u.t}` : ''}`,
             q: q.q,
             mau: q.mau || '',
             vi: q.vi || '',
@@ -2189,18 +2191,18 @@
         const doneCount = items.filter((x) => P.say[x.id]).length;
         const isDone = !!P.say[cur.id];
         set(`${practiceBar('luyen-noi')}<h2>Luyện nói DELF ${tLvl}</h2>${lvlBar}
-        <p class="vi" style="margin-bottom:10px">${items.length} tình huống nói theo giáo trình ÉDITO ${tLvl} · Đã luyện ${doneCount}/${items.length} đề.</p>
+        <p class="vi" style="margin-bottom:10px">${items.length} đề luyện nói chuẩn DELF &amp; ÉDITO ${tLvl} · Đã luyện ${doneCount}/${items.length} đề.</p>
         <div class="g-pick" style="margin:0 0 14px"><label for="noi-sel">Chọn đề:</label><select id="noi-sel" class="ed-sel">${items
           .map((x, i) => `<option value="${esc(x.id)}"${x.id === cur.id ? ' selected' : ''}>${i + 1}. ${esc(x.t)}${P.say[x.id] ? ' ✓' : ''}</option>`)
           .join('')}</select></div>
         <section class="card">
           <p class="kick">Đề nói ${tLvl} · ${esc(cur.t)}</p>
           <p style="margin-top:8px;font-weight:600;font-size:17px">${esc(cur.q)}</p>
-          <p class="vi" style="margin-top:8px">Thử tự nói thành tiếng khoảng 1–2 phút, sau đó mở bài mẫu để đối chiếu cách diễn đạt và phát âm.</p>
+          <p class="vi" style="margin-top:8px">Thử tự nói thành tiếng theo thời lượng chuẩn DELF ${tLvl}, sau đó mở bài mẫu để đối chiếu cách diễn đạt và phát âm.</p>
           <div class="btn-row" style="margin-top:12px">
             <button class="chip" id="noi-done" aria-pressed="${isDone}">${isDone ? '✓ Đã luyện nói đề này' : 'Đánh dấu đã nói'}</button>
             <button class="chip" id="noi-rand">🎲 Đề ngẫu nhiên</button>
-            <a class="chip" href="#edito-${cur.n}">Mở bài ${esc(cur.t.split(' · ')[0])}</a>
+            ${cur.n ? `<a class="chip" href="#edito-${cur.n}">Mở bài ${esc(cur.t.split(' · ')[0])}</a>` : ''}
           </div>
         </section>
         ${TIP}
