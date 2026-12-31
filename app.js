@@ -174,7 +174,7 @@
           else location.hash = nx.h;
         } else {
           setAt(null);
-          location.hash = 'lo-trinh';
+          location.hash = 'giao-trinh';
         }
       },
     };
@@ -751,200 +751,6 @@
       (w.say ? `<div class="fact"><b class="h">Ba câu mẫu</b>${w.say.map((x) => lineRow(...x)).join('')}</div>` : '')
     );
   }
-  const LVL_ROADMAP = [
-    { lv: 'A1', badge: 'Giai đoạn 1 · Khởi đầu', time: '14 bài · ~60 giờ', goal: 'Phát âm chuẩn, chào hỏi, đời sống hằng ngày, Hiện tại & Passé composé.' },
-    { lv: 'A2', badge: 'Giai đoạn 2 · Giao tiếp độc lập', time: '12 bài · ~70 giờ', goal: 'Imparfait / Passé composé, Tương lai, Điều kiện hiện tại, đại từ COD/COI/y/en.' },
-    { lv: 'B1', badge: 'Giai đoạn 3 · Tự tin tranh luận', time: '12 bài · ~90 giờ', goal: 'Subjonctif, Plus-que-parfait, Câu gián tiếp quá khứ, Bị động & lập luận DELF B1.' },
-    { lv: 'B2', badge: 'Giai đoạn 4 · Học thuật & Phản biện', time: '12 bài · ~100 giờ', goal: 'Nhượng bộ & giả thuyết phức hợp, danh từ hóa báo chí & nghị luận DELF B2.' },
-  ];
-
-  const PRAC_CYCLE = [
-    ['the-tu', '🃏 Thẻ từ SRS'],
-    ['chia-dong-tu', '⚡ Chia động từ'],
-    ['doc-hieu', '📄 Đọc hiểu'],
-    ['luyen-viet', '✍️ Luyện viết'],
-    ['luyen-noi', '🎙️ Luyện nói'],
-  ];
-
-  function readJsonLS(k, d) {
-    try {
-      return JSON.parse(localStorage.getItem(k) || '') || d;
-    } catch {
-      return d;
-    }
-  }
-
-  function unitFlow(u, idx, st) {
-    const BAI = window.EDITO_BAI || {};
-    const gv = readJsonLS('phap-game-vui', {});
-    const srs = readJsonLS('phap-srs', {});
-    const b = BAI[u.n];
-    const ud = st.unitDone(u.n);
-    const ut = st.unitTotal(u.n);
-    const lesDone = ud >= ut;
-    const gameKeys = b ? Object.keys({ ...b.tro, the: {} }) : [];
-    const gameDoneCount = b ? gameKeys.filter((k) => gv[`${b.ma}-${k}`]?.xong).length : 0;
-    const gameDone = b ? gameDoneCount > 0 : lesDone;
-    const gameHref = b ? `#game-${b.ma}-${gameKeys.find((k) => !gv[`${b.ma}-${k}`]?.xong) || gameKeys[0]}` : '#game-vui';
-    const [pHash, pLabel] = (u.lvl || 'A1') === 'A1' && idx % 4 === 1 ? ['luyen-nghe', '🎧 Nghe CO'] : PRAC_CYCLE[idx % PRAC_CYCLE.length];
-    const vocWords = b ? b.vocab.flatMap((g) => g.l.map((x) => x[0].replace(/\s*\([mf, ]+\)/g, '').trim())) : (u.v || []).map((x) => x.w);
-    const srsTouched = vocWords.filter((w) => srs[w]).length;
-    const pracDone = srsTouched >= 3 || (lesDone && gameDone);
-    const allDone = lesDone && gameDone;
-    return { b, ud, ut, lesDone, gameDone, gameDoneCount, gameTotal: gameKeys.length, gameHref, pHash, pLabel, pracDone, allDone };
-  }
-
-  function nextRoadmapStep(lv) {
-    const ev = window.EDITO_VIEW;
-    const st = ev?.getStats ? ev.getStats(lv) : null;
-    if (!st) return null;
-    for (let idx = 0; idx < st.units.length; idx++) {
-      const u = st.units[idx];
-      const f = unitFlow(u, idx, st);
-      if (!f.lesDone) {
-        const nextStage = f.ud + 1;
-        return {
-          type: 'lesson',
-          u,
-          idx,
-          i: nextStage,
-          isBai: !!f.b,
-          stage: f.b?.chang?.[nextStage - 1] || null,
-          ut: f.ut,
-          flow: f,
-        };
-      }
-      if (!f.gameDone && f.b) {
-        return { type: 'game', u, idx, flow: f };
-      }
-    }
-    return null;
-  }
-
-  function roadmapView() {
-    const ev = window.EDITO_VIEW;
-    const curLv = ev?.getLevel ? ev.getLevel() : 'A1';
-    const meta = LVL_ROADMAP.find((r) => r.lv === curLv) || LVL_ROADMAP[0];
-    const st = ev?.getStats ? ev.getStats(curLv) : { done: 0, total: 1, units: [], unitDone: () => 0, unitTotal: () => 3 };
-    const allStats = LVL_ROADMAP.map((r) => (ev?.getStats ? ev.getStats(r.lv) : { done: 0, total: 1 }));
-    const grandDone = allStats.reduce((s, x) => s + x.done, 0);
-    const grandTot = allStats.reduce((s, x) => x.total, 0) || 1;
-    const grandPct = Math.round((grandDone / grandTot) * 100);
-    const curPct = Math.round((st.done / (st.total || 1)) * 100);
-    const sk = streak();
-    const totalDaysLearned = Object.keys(P.days || {}).length;
-    const activeStep = nextRoadmapStep(curLv);
-    const pronDone = PD.filter((_, i) => P.st[`p${i + 1}-do`] || P.st[`p${i + 1}-am`]).length;
-
-    let nextCard = '';
-    if (activeStep && activeStep.type === 'lesson') {
-      const unitHref = `#edito-${activeStep.u.n}${activeStep.isBai ? `-${activeStep.i}` : ''}`;
-      nextCard = `<section class="rm-next">
-        <div class="rm-next-info">
-          <p class="kick" style="margin:0 0 2px">Tiếp theo · ÉDITO ${curLv} · ${activeStep.isBai ? `Chặng ${activeStep.i}/${activeStep.ut}` : `Ngày ${activeStep.i}/${activeStep.ut}`}</p>
-          <b style="font-size:16.5px">${esc(activeStep.u.u)}: <span lang="fr">${typo(activeStep.u.t)}</span></b>
-          <div class="vi" style="font-size:13.5px;margin-top:2px">${activeStep.stage ? esc(activeStep.stage.t) : esc(activeStep.u.vi)}</div>
-        </div>
-        <div class="rm-next-act">
-          <a class="go" href="${unitHref}">Học tiếp ›</a>
-        </div>
-      </section>`;
-    } else if (activeStep && activeStep.type === 'game') {
-      nextCard = `<section class="rm-next">
-        <div class="rm-next-info">
-          <p class="kick" style="margin:0 0 2px">✓ Đã xong bài · Bước tiếp theo: Chơi Game ôn bài</p>
-          <b style="font-size:16.5px">🎮 ${esc(activeStep.u.u)}: <span lang="fr">${typo(activeStep.u.t)}</span></b>
-        </div>
-        <div class="rm-next-act">
-          <a class="go" href="${activeStep.flow.gameHref}">Chơi Game ›</a>
-          <a class="chip" href="#${activeStep.flow.pHash}">${activeStep.flow.pLabel}</a>
-        </div>
-      </section>`;
-    } else {
-      const nextLv = LVL_ROADMAP[LVL_ROADMAP.findIndex((x) => x.lv === curLv) + 1]?.lv;
-      nextCard = `<section class="rm-next">
-        <div class="rm-next-info">
-          <b style="font-size:16.5px">🎉 Đã hoàn thành trọn lộ trình ÉDITO ${curLv}!</b>
-        </div>
-        <div class="rm-next-act">
-          ${nextLv ? `<button type="button" class="go" id="rm-next-lvl" data-next="${nextLv}">Lên ÉDITO ${nextLv} ›</button>` : ''}
-          <a class="chip" href="#luyen-tap">Luyện 4 kỹ năng</a>
-        </div>
-      </section>`;
-    }
-
-    const step0 = curLv === 'A1'
-      ? `<div class="rm-card${pronDone >= 6 ? ' done' : ''}" style="margin-bottom:10px">
-          <div class="rm-head">
-            <div>
-              <p class="kick" style="margin:0 0 2px">Bước 0 · Khởi động trước khi vào A1</p>
-              <b>🔊 Phát âm chuẩn Pháp &amp; Bảng chữ cái (12 ngày âm)</b>
-            </div>
-            <span class="ed-pill${pronDone >= 6 ? ' ok' : ''}">${pronDone >= 6 ? '✓ Đã luyện' : `${pronDone}/12 ngày`}</span>
-          </div>
-          <div class="rm-pills">
-            <a class="rm-pill${pronDone >= 6 ? ' ok' : ' now'}" href="#phat-am">${pronDone >= 6 ? '✓ ' : ''}🔊 Luyện phát âm &amp; IPA</a>
-            <a class="rm-pill" href="#luyen-so">🔢 Nghe số · Giờ · Giá €</a>
-          </div>
-        </div>`
-      : '';
-
-    set(`<section class="rm-top">
-        <div class="rm-top-row">
-          <select id="rm-lvl-sel" aria-label="Chọn trình độ Lộ trình">
-            ${LVL_ROADMAP.map((r) => {
-              const ls = ev?.getStats ? ev.getStats(r.lv) : { done: 0, total: 1, units: [] };
-              return `<option value="${r.lv}"${r.lv === curLv ? ' selected' : ''}>Lộ trình ${r.lv} · ${r.badge.split('·')[1]?.trim() || r.lv} (${Math.round((ls.done / (ls.total || 1)) * 100)}%)</option>`;
-            }).join('')}
-          </select>
-          <span class="ed-pill${sk.n > 0 ? ' ok' : ''}" title="Số ngày học liên tiếp">🔥 ${sk.n} ngày${totalDaysLearned > sk.n ? ` · ${totalDaysLearned} ngày` : ''}</span>
-        </div>
-        <div class="prog-top"><span>ÉDITO ${curLv}: ${st.done}/${st.total} phần (${curPct}%) · Toàn A1–B2: ${grandPct}%</span><small>${esc(meta.time)}</small></div>
-        <div class="prog-track"><div class="prog-fill" style="width:${curPct}%"></div></div>
-        <p class="vi" style="margin:8px 0 0;font-size:13.5px">${esc(meta.goal)}</p>
-      </section>
-      ${nextCard}
-      ${step0}
-      <div class="rm-list">
-        ${st.units
-          .map((u, idx) => {
-            const f = unitFlow(u, idx, st);
-            const isNow = activeStep && activeStep.u.n === u.n;
-            const lesHref = `#edito-${u.n}${f.b && !f.lesDone ? `-${f.ud + 1}` : ''}`;
-            return `<div class="rm-card${f.allDone ? ' done' : isNow ? ' now' : ''}">
-              <div class="rm-head">
-                <div>
-                  <b>${idx + 1}. ${esc(u.u)}: <span lang="fr">${typo(u.t)}</span></b>
-                  <div class="vi" style="font-size:13px;margin-top:2px">${esc(u.vi)}</div>
-                </div>
-                <span class="ed-pill${f.allDone ? ' ok' : ''}" style="flex-shrink:0">${f.allDone ? '✓ Xong bài' : isNow ? 'Đang học' : `${f.ud}/${f.ut}`}</span>
-              </div>
-              <div class="rm-pills">
-                <a class="rm-pill${f.lesDone ? ' ok' : isNow && activeStep.type === 'lesson' ? ' now' : ''}" href="${lesHref}">${f.lesDone ? '✓ Học bài' : `📖 Học (${f.ud}/${f.ut})`}</a>
-                <a class="rm-pill${f.gameDone ? ' ok' : isNow && activeStep.type === 'game' ? ' now' : ''}" href="${f.gameHref}">${f.gameDone ? `✓ Game (${f.gameDoneCount}/${f.gameTotal || 1})` : '🎮 Chơi Game'}</a>
-                <a class="rm-pill${f.pracDone ? ' ok' : ''}" href="#${f.pHash}">${f.pracDone ? '✓ ' : ''}${f.pLabel}</a>
-              </div>
-            </div>`;
-          })
-          .join('')}
-      </div>`);
-
-    const sel = $('rm-lvl-sel');
-    if (sel) {
-      sel.onchange = () => {
-        ev?.setLevel?.(sel.value);
-        roadmapView();
-      };
-    }
-    const nextBtn = $('rm-next-lvl');
-    if (nextBtn) {
-      nextBtn.onclick = () => {
-        ev?.setLevel?.(nextBtn.dataset.next);
-        roadmapView();
-      };
-    }
-  }
-
   /* ---------- mười hai ngày phát âm ---------- */
   function pron(n, step) {
     const x = PD[n - 1],
@@ -953,13 +759,13 @@
       all = SOUNDS.flatMap((g) => g.l),
       find = (k) => all.find((s) => s.i === k || s.s === k);
     set(
-      `${back('lo-trinh', 'Lộ trình')}<div class="ttl"><p class="kick">Phát âm, ngày ${n} trên ${PD.length}</p><h2>${x.n}</h2></div><nav class="steps6" aria-label="Các phần của ngày"><a href="#${id}-am"${step === 'am' ? ' aria-current="step"' : ''}>Âm</a><a href="#${id}-nhai-0">Nhại</a><a href="#${id}-do"${step === 'do' ? ' aria-current="step"' : ''}>Nghe rồi chọn</a></nav><div id="box"></div>${TIP}<div class="dock" id="dock"></div>`,
+      `${back('phat-am', 'Phát âm')}<div class="ttl"><p class="kick">Phát âm, ngày ${n} trên ${PD.length}</p><h2>${x.n}</h2></div><nav class="steps6" aria-label="Các phần của ngày"><a href="#${id}-am"${step === 'am' ? ' aria-current="step"' : ''}>Âm</a><a href="#${id}-nhai-0">Nhại</a><a href="#${id}-do"${step === 'do' ? ' aria-current="step"' : ''}>Nghe rồi chọn</a></nav><div id="box"></div>${TIP}<div class="dock" id="dock"></div>`,
     );
     const dock = () => {
       $('dock').hidden = false;
       $('dock').innerHTML =
-        `<button class="go" id="nx">${on ? on.label : step === 'am' ? 'Xong, sang phần nhại' : 'Về lộ trình'}</button>`;
-      $('nx').onclick = () => (on ? on.go() : (location.hash = step === 'am' ? id + '-nhai-0' : 'lo-trinh'));
+        `<button class="go" id="nx">${on ? on.label : step === 'am' ? 'Xong, sang phần nhại' : 'Về Phát âm'}</button>`;
+      $('nx').onclick = () => (on ? on.go() : (location.hash = step === 'am' ? id + '-nhai-0' : 'phat-am'));
     };
     if (step === 'am') {
       const ss = x.am.map(find);
@@ -1027,7 +833,7 @@
       i = STEPS.findIndex((s) => s[0] === step),
       nx = STEPS[i + 1];
     set(
-      `<div class="lbar">${back('lo-trinh', 'Lộ trình')}<div class="chips"><button class="chip" data-do="ipa" aria-pressed="${S.ipa}">IPA</button><button class="chip" data-do="slow" aria-pressed="${S.slow}">Chậm</button></div></div><div class="ttl"><p class="kick">Bài ${n} · ${weekOf(id).replace('t', 'T')}</p><h2 lang="fr">${typo(l.t)}</h2><p class="vi">${l.vi}. ${l.goal}</p></div><nav class="steps6" id="b6" aria-label="Các phần của bài">${six(id, step)}</nav><div id="box"></div>${TIP}<div class="dock" id="dock"></div>`,
+      `<div class="lbar">${back('phat-am', 'Phát âm')}<div class="chips"><button class="chip" data-do="ipa" aria-pressed="${S.ipa}">IPA</button><button class="chip" data-do="slow" aria-pressed="${S.slow}">Chậm</button></div></div><div class="ttl"><p class="kick">Bài ${n} · ${weekOf(id).replace('t', 'T')}</p><h2 lang="fr">${typo(l.t)}</h2><p class="vi">${l.vi}. ${l.goal}</p></div><nav class="steps6" id="b6" aria-label="Các phần của bài">${six(id, step)}</nav><div id="box"></div>${TIP}<div class="dock" id="dock"></div>`,
     );
     $('b6').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
     const dock = (t, f) => {
@@ -1038,7 +844,7 @@
       go = () => {
         mark(id, step);
         if (on) on.go();
-        else location.hash = nx ? id + '-' + nx[0] : 'lo-trinh';
+        else location.hash = nx ? id + '-' + nx[0] : 'giao-trinh';
       };
     VIEW[step](l, id, { dock, go, next: on ? on.label : nx ? `Xong, sang phần ${nx[1]}` : 'Xong phần Nói' });
   }
@@ -1920,13 +1726,13 @@
       k = id + ':' + i,
       on = onward(true),
       last = i === l.dl.length - 1 || (!!on && i === on.it.to);
-    const out = les ? id + '-noi' : id[0] === 'p' && !on ? id + '-do' : 'lo-trinh';
+    const out = les ? id + '-noi' : id[0] === 'p' && !on ? id + '-do' : 'giao-trinh';
     if (!x) return location.replace('#' + out);
     let ph = 'idle',
       heard = null;
     const draw = () => {
       const m = mine[k];
-      set(`${les ? back(id + '-noi', 'Phần Nói') : id[0] === 'p' ? back(id + '-am', 'Âm của ngày ' + id.slice(1)) : back('lo-trinh', 'Lộ trình')}<section class="card"><p class="kick">Nhại ${les ? 'câu' : id[0] === 'p' ? 'cụm' : 'câu mẫu'} ${i + 1}/${l.dl.length}${x[0] ? `, lời của ${esc(x[0])}` : ''}</p><p class="prompt" lang="fr" translate="no">${typo(x[1])}</p>${ipa(x[1])}<p class="vi">${x[2]}</p><div class="chips">${say(x[1], 'Nghe', x[0])}<button class="chip" data-do="slow" aria-pressed="${S.slow}">Đọc chậm</button><button class="chip" data-do="ipa" aria-pressed="${S.ipa}">Phiên âm</button></div>${TIP}${m?.url ? tryHtml(m, 'Giọng của bạn') : ''}</section>
+      set(`${les ? back(id + '-noi', 'Phần Nói') : id[0] === 'p' ? back(id + '-am', 'Âm của ngày ' + id.slice(1)) : back('phat-am', 'Phát âm')}<section class="card"><p class="kick">Nhại ${les ? 'câu' : id[0] === 'p' ? 'cụm' : 'câu mẫu'} ${i + 1}/${l.dl.length}${x[0] ? `, lời của ${esc(x[0])}` : ''}</p><p class="prompt" lang="fr" translate="no">${typo(x[1])}</p>${ipa(x[1])}<p class="vi">${x[2]}</p><div class="chips">${say(x[1], 'Nghe', x[0])}<button class="chip" data-do="slow" aria-pressed="${S.slow}">Đọc chậm</button><button class="chip" data-do="ipa" aria-pressed="${S.ipa}">Phiên âm</button></div>${TIP}${m?.url ? tryHtml(m, 'Giọng của bạn') : ''}</section>
    ${SR && !earOff ? `<section class="card"><h3>Để máy nghe thử</h3><p class="vi" style="margin-top:6px">Máy đổi lời bạn nói thành chữ để xem từ nào nghe chưa ra. Trình duyệt có thể gửi giọng nói tới Apple hoặc Google để làm việc này.</p><button class="chip" id="ear">${ph === 'ear' ? 'Đang nghe, bạn nói đi' : 'Nói cho máy nghe'}</button>${heard ? heardHtml(heard) : ''}</section>` : heard ? heardHtml(heard) : ''}<div class="dock" id="dock"></div>`);
       dock();
       if ($('ear'))
@@ -2481,7 +2287,7 @@
       tickI(k, +d, +i, on);
       if (s && on) mark(k, s);
       const y = scrollY;
-      roadmapView();
+      route();
       flagsPaint();
       scrollTo(0, y);
     },
@@ -2543,16 +2349,14 @@
   /* ---------- đường đi trong trang ---------- */
   function route() {
     stopAll();
-    const h = location.hash.slice(1) || 'lo-trinh',
+    const h = location.hash.slice(1) || 'giao-trinh',
       m = h.split('-');
     view = h;
-    let tab = 'lo-trinh',
+    let tab = 'giao-trinh',
       foot = true;
     const api = { speak, say, iconSay: I.say, slowOn: S.slow };
-    if (h === 'lo-trinh') {
-      tab = 'lo-trinh';
-      roadmapView();
-    } else if (h === 'giao-trinh' && window.EDITO_VIEW) {
+    if ((h === 'giao-trinh' || h === 'lo-trinh') && window.EDITO_VIEW) {
+      view = 'giao-trinh';
       tab = 'giao-trinh';
       window.EDITO_VIEW.index(app);
     } else if (/^edito-\d+(-\d+)?$/.test(h) && window.EDITO_VIEW) {
@@ -2623,10 +2427,10 @@
       tab = 'luyen-tap';
       foot = false;
       shadow(m[0], +m[2] || 0);
-    } else {
-      view = 'lo-trinh';
-      tab = 'lo-trinh';
-      roadmapView();
+    } else if (window.EDITO_VIEW) {
+      view = 'giao-trinh';
+      tab = 'giao-trinh';
+      window.EDITO_VIEW.index(app);
     }
     if (prev !== view) scrollTo(0, 0);
     prev = view;
