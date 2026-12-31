@@ -49,7 +49,8 @@
   function getAllVocab() {
     if (_vocCache) return _vocCache;
     const base = (typeof VOCAB_A1 !== 'undefined' ? VOCAB_A1 : []).map((x) => ({ ...x, lvl: 'A1' }));
-    const seen = new Set(base.map((x) => 'A1:' + norm(x.w)));
+    const normKey = (lv, w) => lv + ':' + norm(stripArt(w)).replace(/[?!.,…]+$/g, '').trim();
+    const seen = new Set(base.map((x) => normKey('A1', x.w)));
     const BAI = window.EDITO_BAI || {};
     const units = typeof EDITO_UNITS !== 'undefined' ? EDITO_UNITS : [];
     for (const u of units) {
@@ -60,7 +61,7 @@
         for (const v of grp.l) {
           const raw = v[0];
           const w = raw.replace(/\s*\([mf, ]+\)/g, '').trim();
-          const k = lv + ':' + norm(w);
+          const k = normKey(lv, w);
           if (!w || seen.has(k)) continue;
           seen.add(k);
           let g = '';
@@ -95,7 +96,7 @@
 
   function vocTopShell(activeTab, allVoc, curLv, all, unitOpts, nounCount) {
     return `
-      <div class="bar"><a class="back" href="#luyen-tap">‹ Luyện tập</a><span class="crumb">Từ vựng A1–B2 (${allVoc.length} từ)</span></div>
+      <div class="lbar"><a class="back" href="#luyen-tap">‹ Luyện tập</a><span class="crumb">Từ vựng A1–B2 (${allVoc.length} từ)</span></div>
       <section class="voc-panel">
         <div class="voc-seg" role="tablist">
           <button type="button" class="voc-tab${activeTab === 'srs' ? ' on' : ''}" id="vt-srs">🃏 Thẻ SRS</button>
@@ -160,18 +161,14 @@
                   ? `<hr><span class="m" style="font-size:19px">${esc(card.vi)}</span>${
                       card.ex ? `<p style="margin:6px 0 0;font-size:14.5px"><span lang="fr"><b>${esc(card.ex)}</b></span>${card.ev ? `<br><small>${esc(card.ev)}</small>` : ''}</p>` : ''
                     }${rec ? `<small style="display:block;margin-top:4px;color:var(--soft)">Nhắc lại sau ${rec.iv} ngày</small>` : ''}`
-                  : `<p class="vi" style="margin:6px 0 0;font-size:13px">Chạm vào thẻ để lật xem nghĩa</p>`
+                  : `<p class="vi" style="margin:6px 0 0;font-size:13px">Chạm vào thẻ để lật xem nghĩa (hoặc chọn luôn bên dưới)</p>`
               }
             </div>
-            ${
-              !srsState.flip
-                ? `<div class="btn-row" style="justify-content:center;margin-top:12px"><button type="button" class="go" id="srs-flip" style="margin:0;min-height:46px;font-size:16px">Lật xem nghĩa</button></div>`
-                : `<div class="srs-rates">
-                    <button type="button" class="srs-btn bad" data-rate="0"><b>✗ Quên</b><small>Ôn ngay</small></button>
-                    <button type="button" class="srs-btn mid" data-rate="2"><b>△ Nhớ sơ</b><small>2 ngày</small></button>
-                    <button type="button" class="srs-btn ok" data-rate="6"><b>✓ Thuộc</b><small>6+ ngày</small></button>
-                  </div>`
-            }
+            <div class="srs-rates">
+              <button type="button" class="srs-btn bad" data-rate="0"><b>✗ Quên</b><small>Ôn ngay</small></button>
+              <button type="button" class="srs-btn mid" data-rate="2"><b>△ Nhớ sơ</b><small>2 ngày</small></button>
+              <button type="button" class="srs-btn ok" data-rate="6"><b>✓ Thuộc</b><small>6+ ngày</small></button>
+            </div>
           </section>`
         : '<section class="card"><p class="note">Không có từ vựng trong mục đã chọn.</p></section>';
     } else {
@@ -571,7 +568,7 @@
     const score = coState.checked ? item.qs.filter((q, i) => coState.picks[i] === q.a).length : 0;
 
     appEl.innerHTML = `
-      <div class="bar"><a class="back" href="#luyen-tap">‹ Luyện tập</a><span class="crumb">Nghe hiểu DELF ${curLv} (CO) · ${doneLvl}/${items.length} bài (Tổng ${doneAll}/${allItems.length})</span></div>
+      <div class="lbar"><a class="back" href="#luyen-tap">‹ Luyện tập</a><span class="crumb">Nghe hiểu DELF ${curLv} (CO) · ${doneLvl}/${items.length} bài (Tổng ${doneAll}/${allItems.length})</span></div>
       <section class="card">
         <div class="two">
           <label style="display:block;font-size:13px;font-weight:600;color:var(--soft)">Trình độ
@@ -722,7 +719,7 @@
     const pct = stats.tot ? Math.round((stats.ok / stats.tot) * 100) : 0;
 
     appEl.innerHTML = `
-      <div class="bar"><a class="back" href="#luyen-tap">‹ Luyện tập</a><span class="crumb">Chia động từ A1–B2 · Đúng ${stats.ok}/${stats.tot} (${pct}%)</span></div>
+      <div class="lbar"><a class="back" href="#luyen-tap">‹ Luyện tập</a><span class="crumb">Chia động từ A1–B2 · Đúng ${stats.ok}/${stats.tot} (${pct}%)</span></div>
       <section class="card">
         <div class="two" style="margin-bottom:10px">
           <button type="button" class="chip" id="ch-mcq" aria-pressed="${chState.mode === 'mcq'}">⚡ Trắc nghiệm nhanh</button>
@@ -895,7 +892,7 @@
     const score = docState.checked ? qs.filter((q, i) => docState.picks[i] === q[2]).length : 0;
 
     appEl.innerHTML = `
-      <div class="bar"><a class="back" href="#luyen-tap">‹ Luyện tập</a><span class="crumb">Đọc hiểu ${curLv} · Đã làm ${doneLvl}/${items.length} bài</span></div>
+      <div class="lbar"><a class="back" href="#luyen-tap">‹ Luyện tập</a><span class="crumb">Đọc hiểu ${curLv} · Đã làm ${doneLvl}/${items.length} bài</span></div>
       <section class="card">
         <div class="two">
           <label style="display:block;font-size:13px;font-weight:600;color:var(--soft)">Trình độ
