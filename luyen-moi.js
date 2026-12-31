@@ -27,36 +27,42 @@
   const ACCENTS = ['é', 'è', 'ê', 'ë', 'à', 'â', 'ç', 'ù', 'û', 'î', 'ï', 'ô', 'œ', "'"];
 
   /* ============================================================
-     1. FLASHCARD SRS + LUYỆN GIỐNG LE/LA (#the-tu)
+     1. FLASHCARD SRS + GIỐNG LE/LA (#the-tu) & ÔN TỪ VỰNG (#on-tu-vung)
      ============================================================ */
   const SRS_KEY = 'phap-srs';
   let srsState = { mode: 'srs', lvl: localStorage.getItem('phap-edito-lvl') || 'A1', unit: 'all', idx: 0, flip: false, gPick: null, gOk: 0, gTot: 0, gIdx: 0 };
+  let vqState = { mode: 'fr-vi', q: null, ans: null, typed: '', hint: false, ok: 0, tot: 0, streak: 0, recent: [] };
 
   function stripArt(w) {
     return String(w || '')
-      .replace(/^(un|une|le|la|du|de la|de l'|l')\s+/i, '')
-      .replace(/^l['’]/i, '')
+      .replace(/^(un|une|des|le|la|les|du|de la|de l'|de l’|l'|l’)\s*/i, '')
       .trim();
   }
+  const stripAcc = (s) =>
+    norm(s)
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/œ/g, 'oe')
+      .replace(/æ/g, 'ae');
 
   let _vocCache = null;
   function getAllVocab() {
     if (_vocCache) return _vocCache;
     const base = (typeof VOCAB_A1 !== 'undefined' ? VOCAB_A1 : []).map((x) => ({ ...x, lvl: 'A1' }));
-    const seen = new Set(base.map((x) => x.w));
+    const seen = new Set(base.map((x) => 'A1:' + norm(x.w)));
     const BAI = window.EDITO_BAI || {};
     const units = typeof EDITO_UNITS !== 'undefined' ? EDITO_UNITS : [];
     for (const u of units) {
       const lv = u.lvl || 'A1';
-      if (lv === 'A1') continue;
       const b = BAI[u.n];
       if (!b || !b.vocab) continue;
       for (const grp of b.vocab) {
         for (const v of grp.l) {
           const raw = v[0];
           const w = raw.replace(/\s*\([mf, ]+\)/g, '').trim();
-          if (!w || seen.has(w)) continue;
-          seen.add(w);
+          const k = lv + ':' + norm(w);
+          if (!w || seen.has(k)) continue;
+          seen.add(k);
           let g = '';
           if (/\(m\)/i.test(raw) || /^(le|un)\s+/i.test(w)) g = 'm';
           else if (/\(f\)/i.test(raw) || /^(la|une)\s+/i.test(w)) g = 'f';
@@ -85,6 +91,24 @@
 
   function getTotalVocabCount() {
     return getAllVocab().length;
+  }
+
+  function vocTopShell(activeTab, allVoc, curLv, all, unitOpts, nounCount) {
+    return `
+      <div class="bar"><a class="back" href="#luyen-tap">‹ Luyện tập</a><span class="crumb">Từ vựng A1–B2 (${allVoc.length} từ)</span></div>
+      <section class="voc-panel">
+        <div class="voc-seg" role="tablist">
+          <button type="button" class="voc-tab${activeTab === 'srs' ? ' on' : ''}" id="vt-srs">🃏 Thẻ SRS</button>
+          <button type="button" class="voc-tab${activeTab === 'gen' ? ' on' : ''}" id="vt-gen">♂♀ le/la (${nounCount})</button>
+          <a class="voc-tab${activeTab === 'quiz' ? ' on' : ''}" href="#on-tu-vung" id="vt-quiz">🎯 Ôn từ vựng</a>
+        </div>
+        <div class="voc-filters">
+          <select id="srs-lvl" class="ed-sel" aria-label="Chọn trình độ">
+            ${['A1', 'A2', 'B1', 'B2'].map((lv) => `<option value="${lv}"${lv === curLv ? ' selected' : ''}>ÉDITO ${lv} (${allVoc.filter((x) => x.lvl === lv).length} từ)</option>`).join('')}
+          </select>
+          <select id="srs-unit" class="ed-sel" aria-label="Chọn bài học">${unitOpts}</select>
+        </div>
+      </section>`;
   }
 
   function renderFlashcards(appEl, api) {
@@ -117,32 +141,35 @@
       const rec = card ? db[card.w] : null;
       const gBadge =
         card && card.g === 'm'
-          ? '<span class="g-tag" style="background:var(--pale);color:var(--lav)">♂ Giống đực (le / un)</span>'
+          ? '<span class="g-tag" style="background:var(--pale);color:var(--lav)">♂ đực (le / un)</span>'
           : card && card.g === 'f'
-            ? '<span class="g-tag" style="background:#fde8e4;color:var(--act)">♀ Giống cái (la / une)</span>'
-            : `<span class="g-tag">Từ / cụm từ ${curLv}</span>`;
+            ? '<span class="g-tag" style="background:#fde8e4;color:var(--act)">♀ cái (la / une)</span>'
+            : `<span class="g-tag">${curLv}</span>`;
       bodyHtml = card
         ? `<section class="card ed-fc-wrap">
-            <p class="kick">${duePool.length ? `Cần ôn hôm nay: ${duePool.length} thẻ` : '🎉 Đã ôn hết thẻ đến hạn! Đang ôn lại toàn bộ'} · Đã thuộc: ${mastered}/${pool.length}</p>
-            <div class="fc" style="margin-top:10px">
+            <div class="voc-stat-row">
+              <span>${duePool.length ? `Cần ôn: <b>${duePool.length}</b>` : '🎉 Đã ôn hết hạn'}</span>
+              <span>Đã thuộc: <b>${mastered}/${pool.length}</b></span>
+            </div>
+            <div class="fc fc-tap" id="srs-card" role="button" tabindex="0" aria-label="Chạm để lật thẻ">
               ${gBadge}
               <span class="fr" lang="fr" style="font-size:26px">${esc(card.w)}</span>
               ${say(card.w)}
               ${
                 srsState.flip
                   ? `<hr><span class="m" style="font-size:19px">${esc(card.vi)}</span>${
-                      card.ex ? `<p style="margin:8px 0 0"><span lang="fr"><b>${esc(card.ex)}</b></span>${card.ev ? `<br><small>${esc(card.ev)}</small>` : ''}</p>` : ''
-                    }${rec ? `<small style="display:block;margin-top:6px;color:var(--soft)">Lần ôn trước: nhắc lại sau ${rec.iv} ngày</small>` : ''}`
-                  : `<p class="vi" style="margin:10px 0 0;font-size:13.5px">Tự nhớ nghĩa tiếng Việt và giống của từ, rồi bấm Lật thẻ.</p>`
+                      card.ex ? `<p style="margin:6px 0 0;font-size:14.5px"><span lang="fr"><b>${esc(card.ex)}</b></span>${card.ev ? `<br><small>${esc(card.ev)}</small>` : ''}</p>` : ''
+                    }${rec ? `<small style="display:block;margin-top:4px;color:var(--soft)">Nhắc lại sau ${rec.iv} ngày</small>` : ''}`
+                  : `<p class="vi" style="margin:6px 0 0;font-size:13px">Chạm vào thẻ để lật xem nghĩa</p>`
               }
             </div>
             ${
               !srsState.flip
-                ? `<div class="btn-row" style="justify-content:center;margin-top:14px"><button type="button" class="go" id="srs-flip" style="margin:0">Lật xem nghĩa</button></div>`
-                : `<div class="three" style="margin-top:14px">
-                    <button type="button" class="chip" data-rate="0" style="border-color:var(--act);color:var(--act)">✗ Quên (ôn ngay)</button>
-                    <button type="button" class="chip" data-rate="2">△ Tạm nhớ (2 ngày)</button>
-                    <button type="button" class="chip" data-rate="6" style="border-color:var(--ok);color:var(--ok)">✓ Thuộc (6+ ngày)</button>
+                ? `<div class="btn-row" style="justify-content:center;margin-top:12px"><button type="button" class="go" id="srs-flip" style="margin:0;min-height:46px;font-size:16px">Lật xem nghĩa</button></div>`
+                : `<div class="srs-rates">
+                    <button type="button" class="srs-btn bad" data-rate="0"><b>✗ Quên</b><small>Ôn ngay</small></button>
+                    <button type="button" class="srs-btn mid" data-rate="2"><b>△ Nhớ sơ</b><small>2 ngày</small></button>
+                    <button type="button" class="srs-btn ok" data-rate="6"><b>✓ Thuộc</b><small>6+ ngày</small></button>
                   </div>`
             }
           </section>`
@@ -155,56 +182,41 @@
       const isOk = noun && srsState.gPick === noun.g;
       bodyHtml = noun
         ? `<section class="card ed-fc-wrap">
-            <p class="kick">Luyện giống danh từ (le / la · un / une) · Đúng: ${srsState.gOk}/${srsState.gTot} · Kho ${nounPool.length} danh từ ${curLv}</p>
-            <div class="fc" style="margin-top:10px">
-              <span class="g-tag">Chọn giống đúng cho danh từ sau</span>
-              <span class="fr" lang="fr" style="font-size:26px">${answered ? esc(noun.w) : `___ ${esc(bare)}`}</span>
-              <span class="m" style="margin-top:4px">${esc(noun.vi)}</span>
+            <div class="voc-stat-row">
+              <span>Giống danh từ (le/la) · <b>${curLv}</b></span>
+              <span>Đúng: <b>${srsState.gOk}/${srsState.gTot}</b></span>
+            </div>
+            <div class="fc" style="min-height:190px">
+              <span class="g-tag">Chọn giống đúng</span>
+              <span class="fr" lang="fr" style="font-size:25px">${answered ? esc(noun.w) : `___ ${esc(bare)}`}</span>
+              <span class="m" style="margin-top:2px;font-size:17px">${esc(noun.vi)}</span>
               ${answered ? say(noun.w) : ''}
             </div>
             ${
               !answered
-                ? `<div class="two" style="margin-top:14px">
-                    <button type="button" class="go" data-gpick="m" style="margin:0;background:var(--lav)">♂ Giống đực (un / le${isVowel ? " · l'" : ''})</button>
-                    <button type="button" class="go" data-gpick="f" style="margin:0;background:var(--act)">♀ Giống cái (une / la${isVowel ? " · l'" : ''})</button>
+                ? `<div class="two" style="margin-top:12px">
+                    <button type="button" class="go" data-gpick="m" style="margin:0;min-height:48px;font-size:15.5px;background:var(--lav)">♂ Đực (un / le${isVowel ? " · l'" : ''})</button>
+                    <button type="button" class="go" data-gpick="f" style="margin:0;min-height:48px;font-size:15.5px;background:var(--act)">♀ Cái (une / la${isVowel ? " · l'" : ''})</button>
                   </div>`
-                : `<div class="fb ${isOk ? 'ok' : 'no'}" style="margin-top:12px">
-                    <b>${isOk ? '✓ Chính xác!' : '✗ Chưa đúng!'}</b> Đáp án đúng là <b lang="fr">${esc(noun.w)}</b> (${noun.g === 'm' ? 'giống đực — un / le' : 'giống cái — une / la'}).
+                : `<div class="fb ${isOk ? 'ok' : 'no'}" style="margin-top:10px">
+                    <b>${isOk ? '✓ Chính xác!' : '✗ Chưa đúng!'}</b> Đáp án: <b lang="fr">${esc(noun.w)}</b> (${noun.g === 'm' ? 'giống đực' : 'giống cái'}).
                   </div>
-                  <div class="btn-row" style="justify-content:center;margin-top:12px">
-                    <button type="button" class="go" id="g-next" style="margin:0">Danh từ tiếp ›</button>
+                  <div class="btn-row" style="justify-content:center;margin-top:10px">
+                    <button type="button" class="go" id="g-next" style="margin:0;min-height:46px;font-size:16px">Danh từ tiếp ›</button>
                   </div>`
             }
           </section>
           <section class="card">
-            <h3>💡 Mẹo nhớ nhanh giống danh từ tiếng Pháp</h3>
-            <ul style="margin-top:8px">
-              <li><b>Thường giống đực (un / le):</b> đuôi <code>-age</code> (le voyage, le fromage), <code>-ment</code> (un appartement, un médicament), <code>-eau</code> (un bureau, un gâteau), <code>-isme</code>, tên ngày/tháng/mùa/ngôn ngữ.</li>
-              <li><b>Thường giống cái (une / la):</b> đuôi <code>-tion / -sion</code> (une station, une invitation), <code>-té</code> (la nationalité, la santé), <code>-ette</code> (une baguette, une fourchette), <code>-ie</code> (une boulangerie, une pharmacie).</li>
-            </ul>
+            <details class="solo"><summary>💡 Mẹo nhớ nhanh giống danh từ tiếng Pháp</summary>
+            <ul style="margin:8px 0 0;font-size:14px">
+              <li><b>Thường giống đực (un / le):</b> đuôi <code>-age</code> (le voyage), <code>-ment</code> (un appartement), <code>-eau</code> (un bureau), <code>-isme</code>, tên ngày/tháng/mùa/ngôn ngữ.</li>
+              <li><b>Thường giống cái (une / la):</b> đuôi <code>-tion / -sion</code> (une station), <code>-té</code> (la santé), <code>-ette</code> (une baguette), <code>-ie</code> (une boulangerie).</li>
+            </ul></details>
           </section>`
         : '<section class="card"><p class="note">Không có danh từ giống m/f trong bài này.</p></section>';
     }
 
-    appEl.innerHTML = `
-      <div class="bar"><a class="back" href="#luyen-tap">‹ Luyện tập</a><span class="crumb">Flashcard SRS &amp; Giống le/la (${allVoc.length} từ A1–B2)</span></div>
-      <section class="card">
-        <div class="two" style="margin-bottom:10px">
-          <button type="button" class="chip" id="m-srs" aria-pressed="${srsState.mode === 'srs'}">🃏 Flashcard SRS (${all.length})</button>
-          <button type="button" class="chip" id="m-gen" aria-pressed="${srsState.mode === 'gen'}">♂♀ Giống le/la (${nounPool.length})</button>
-        </div>
-        <div class="two">
-          <label style="display:block;font-size:13px;font-weight:600;color:var(--soft)">Trình độ
-            <select id="srs-lvl" style="margin-top:4px;width:100%;padding:8px 10px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);font:600 14px inherit">
-              ${['A1', 'A2', 'B1', 'B2'].map((lv) => `<option value="${lv}"${lv === curLv ? ' selected' : ''}>ÉDITO ${lv} (${allVoc.filter((x) => x.lvl === lv).length} từ)</option>`).join('')}
-            </select>
-          </label>
-          <label style="display:block;font-size:13px;font-weight:600;color:var(--soft)">Bài học
-            <select id="srs-unit" style="margin-top:4px;width:100%;padding:8px 10px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);font:600 14px inherit">${unitOpts}</select>
-          </label>
-        </div>
-      </section>
-      ${bodyHtml}`;
+    appEl.innerHTML = vocTopShell(srsState.mode, allVoc, curLv, all, unitOpts, nounPool.length) + bodyHtml;
 
     document.getElementById('srs-lvl').onchange = (e) => {
       srsState.lvl = e.target.value;
@@ -213,14 +225,15 @@
       srsState.flip = false;
       srsState.gIdx = 0;
       srsState.gPick = null;
+      vqState.q = null;
       renderFlashcards(appEl, api);
     };
-    document.getElementById('m-srs').onclick = () => {
+    document.getElementById('vt-srs').onclick = () => {
       srsState.mode = 'srs';
       srsState.flip = false;
       renderFlashcards(appEl, api);
     };
-    document.getElementById('m-gen').onclick = () => {
+    document.getElementById('vt-gen').onclick = () => {
       srsState.mode = 'gen';
       srsState.gPick = null;
       renderFlashcards(appEl, api);
@@ -231,14 +244,21 @@
       srsState.gIdx = 0;
       srsState.flip = false;
       srsState.gPick = null;
+      vqState.q = null;
       renderFlashcards(appEl, api);
     };
 
+    const doFlip = () => {
+      srsState.flip = !srsState.flip;
+      renderFlashcards(appEl, api);
+    };
     const flipBtn = document.getElementById('srs-flip');
-    if (flipBtn) {
-      flipBtn.onclick = () => {
-        srsState.flip = true;
-        renderFlashcards(appEl, api);
+    if (flipBtn) flipBtn.onclick = doFlip;
+    const cardEl = document.getElementById('srs-card');
+    if (cardEl) {
+      cardEl.onclick = (e) => {
+        if (e.target.closest('button')) return;
+        doFlip();
       };
     }
     appEl.querySelectorAll('[data-rate]').forEach((b) => {
@@ -272,6 +292,253 @@
         srsState.gIdx = (srsState.gIdx + 1) % Math.max(1, nounPool.length);
         srsState.gPick = null;
         renderFlashcards(appEl, api);
+      };
+    }
+  }
+
+  /* ============================================================
+     1B. ÔN TỪ VỰNG — TRẮC NGHIỆM (PHÁP–VIỆT, VIỆT–PHÁP) & VIẾT TỪ (#on-tu-vung)
+     ============================================================ */
+  function shufArr(a) {
+    a = [...a];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function makeVocabQuestion(pool, allLvl, mode) {
+    const valid = pool.filter((x) => x.w && x.vi);
+    if (!valid.length) return null;
+    const recent = vqState.recent.slice(-Math.min(12, Math.max(0, valid.length - 1)));
+    let cands = valid.filter((x) => !recent.includes(x.w));
+    if (!cands.length) cands = valid;
+    const target = cands[Math.floor(Math.random() * cands.length)];
+    vqState.recent.push(target.w);
+    if (vqState.recent.length > 25) vqState.recent.shift();
+
+    const distSrc = (valid.length >= 4 ? valid : allLvl.filter((x) => x.w && x.vi)).filter(
+      (x) => norm(x.w) !== norm(target.w) && norm(x.vi) !== norm(target.vi),
+    );
+    const distractors = shufArr(distSrc).slice(0, 3);
+    const opts = shufArr([target, ...distractors]);
+    return { target, opts, mode };
+  }
+
+  function renderVocabQuiz(appEl, api) {
+    const { say, speak } = api;
+    const allVoc = getAllVocab();
+    const curLv = ['A1', 'A2', 'B1', 'B2'].includes(srsState.lvl) ? srsState.lvl : 'A1';
+    const all = allVoc.filter((x) => x.lvl === curLv);
+    const pool = srsState.unit === 'all' ? all : all.filter((x) => x.u === +srsState.unit);
+    const nounPool = pool.filter((x) => (x.g === 'm' || x.g === 'f') && /^(un|une|le|la|du|de la|l'|l’)/i.test(x.w));
+    const lvlUnits = (typeof EDITO_UNITS !== 'undefined' ? EDITO_UNITS : []).filter((u) => (u.lvl || 'A1') === curLv);
+    const unitOpts = [
+      `<option value="all"${srsState.unit === 'all' ? ' selected' : ''}>Tất cả bài ${curLv} (${all.length} từ)</option>`,
+      ...lvlUnits.map((u) => {
+        const c = all.filter((x) => x.u === u.n).length;
+        return `<option value="${u.n}"${String(srsState.unit) === String(u.n) ? ' selected' : ''}>${esc(u.u)}: ${esc(u.t)} (${c} từ)</option>`;
+      }),
+    ].join('');
+
+    if (!vqState.q || vqState.q.mode !== vqState.mode || !pool.some((x) => x.w === vqState.q.target.w)) {
+      vqState.q = makeVocabQuestion(pool, all, vqState.mode);
+      vqState.ans = null;
+      vqState.typed = '';
+      vqState.hint = false;
+    }
+
+    const q = vqState.q;
+    const t = q ? q.target : null;
+    const isFrVi = vqState.mode === 'fr-vi';
+    const isViFr = vqState.mode === 'vi-fr';
+    const isWrite = vqState.mode === 'write';
+
+    let bodyHtml = '<section class="card"><p class="note">Không có từ vựng trong mục đã chọn.</p></section>';
+    if (q && t) {
+      const bare = stripArt(t.w);
+      const hintText = `${t.g === 'm' ? '♂ le/un · ' : t.g === 'f' ? '♀ la/une · ' : ''}Bắt đầu bằng “${bare.slice(0, Math.min(2, bare.length))}…” (${bare.length} ký tự)`;
+      const promptHtml = isFrVi
+        ? `<div class="vq-prompt">
+            <span class="g-tag">${curLv} · Chọn nghĩa tiếng Việt</span>
+            <div class="vq-word" lang="fr">${esc(t.w)}</div>
+            ${say(t.w, 'Nghe từ')}
+          </div>`
+        : isViFr
+          ? `<div class="vq-prompt">
+              <span class="g-tag">${curLv} · Chọn từ tiếng Pháp</span>
+              <div class="vq-word">${esc(t.vi)}</div>
+              ${t.g ? `<small class="vi">${t.g === 'm' ? 'Gợi ý: danh từ giống đực (♂)' : 'Gợi ý: danh từ giống cái (♀)'}</small>` : ''}
+            </div>`
+          : `<div class="vq-prompt">
+              <span class="g-tag">${curLv} · Gõ lại từ tiếng Pháp</span>
+              <div class="vq-word">${esc(t.vi)}</div>
+              <div class="btn-row" style="justify-content:center;margin-top:6px">
+                ${say(t.w, '🔊 Nghe gợi ý')}
+                <button type="button" class="chip" id="vq-hint" style="min-height:36px;padding:4px 12px;font-size:13px">${vqState.hint ? esc(hintText) : '💡 Gợi ý chữ đầu'}</button>
+              </div>
+            </div>`;
+
+      const interactHtml = isWrite
+        ? `<div style="margin-top:12px">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+              <input id="vq-in" type="text" autocomplete="off" spellcheck="false" lang="fr" placeholder="Gõ từ tiếng Pháp (vd: ${esc(bare.slice(0, 1))}…)" value="${esc(vqState.typed)}" style="flex:1;min-width:180px;padding:10px 12px;border:1.5px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);font:600 16px inherit" ${vqState.ans ? 'disabled' : ''}>
+              ${!vqState.ans ? `<button type="button" class="go" id="vq-sub" style="width:auto;min-height:46px;padding:8px 20px;font-size:16px;margin:0">Kiểm tra</button>` : ''}
+            </div>
+            ${!vqState.ans ? `<div class="acc-bar">${ACCENTS.map((c) => `<button type="button" data-vqac="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}
+          </div>`
+        : `<div class="opts" style="margin-top:12px">
+            ${q.opts
+              .map((opt, idx) => {
+                let cls = 'opt';
+                if (vqState.ans) {
+                  if (opt.w === t.w) cls += ' ok';
+                  else if (vqState.ans.pick === opt.w) cls += ' no';
+                }
+                const lbl = isFrVi ? opt.vi : opt.w;
+                return `<button type="button" class="${cls}" data-vqopt="${esc(opt.w)}"${isViFr ? ' lang="fr"' : ''}>${String.fromCharCode(65 + idx)}. ${esc(lbl)}</button>`;
+              })
+              .join('')}
+          </div>`;
+
+      const fbHtml = vqState.ans
+        ? `<div class="fb ${vqState.ans.ok ? 'ok' : 'no'}" style="margin-top:12px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <div>
+                <b>${vqState.ans.ok ? (vqState.ans.near ? '✓ Đúng (chú ý dấu tiếng Pháp)!' : '✓ Chính xác!') : '✗ Chưa đúng!'}</b>
+                <div style="margin-top:4px"><b lang="fr">${esc(t.w)}</b> — ${esc(t.vi)}</div>
+                ${t.ex ? `<div style="margin-top:4px;font-size:13.5px"><span lang="fr">${esc(t.ex)}</span>${t.ev ? ` · <i>${esc(t.ev)}</i>` : ''}</div>` : ''}
+              </div>
+              ${say(t.w)}
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:12px">
+            <button type="button" class="go" id="vq-next" style="margin:0;min-height:46px;font-size:16px">Câu tiếp ›</button>
+          </div>`
+        : '';
+
+      bodyHtml = `
+        <section class="card">
+          <div class="voc-modes" role="tablist">
+            <button type="button" class="chip" data-vqm="fr-vi" aria-pressed="${isFrVi}">🇫🇷 → 🇻🇳 Pháp – Việt</button>
+            <button type="button" class="chip" data-vqm="vi-fr" aria-pressed="${isViFr}">🇻🇳 → 🇫🇷 Việt – Pháp</button>
+            <button type="button" class="chip" data-vqm="write" aria-pressed="${isWrite}">⌨️ Viết từ</button>
+          </div>
+          <div class="voc-stat-row" style="margin-top:10px">
+            <span>Đúng: <b>${vqState.ok}/${vqState.tot}</b> · 🔥 Chuỗi: <b>${vqState.streak}</b></span>
+            <span>Kho: <b>${pool.length} từ</b></span>
+          </div>
+          ${promptHtml}
+          ${interactHtml}
+          ${fbHtml}
+        </section>`;
+    }
+
+    appEl.innerHTML = vocTopShell('quiz', allVoc, curLv, all, unitOpts, nounPool.length) + bodyHtml;
+
+    document.getElementById('vt-srs').onclick = () => {
+      srsState.mode = 'srs';
+      location.hash = 'the-tu';
+    };
+    document.getElementById('vt-gen').onclick = () => {
+      srsState.mode = 'gen';
+      location.hash = 'the-tu';
+    };
+    document.getElementById('srs-lvl').onchange = (e) => {
+      srsState.lvl = e.target.value;
+      srsState.unit = 'all';
+      vqState.q = null;
+      renderVocabQuiz(appEl, api);
+    };
+    document.getElementById('srs-unit').onchange = (e) => {
+      srsState.unit = e.target.value;
+      vqState.q = null;
+      renderVocabQuiz(appEl, api);
+    };
+    appEl.querySelectorAll('[data-vqm]').forEach((b) => {
+      b.onclick = () => {
+        vqState.mode = b.dataset.vqm;
+        vqState.q = null;
+        renderVocabQuiz(appEl, api);
+      };
+    });
+
+    const recordResult = (ok, pick, near = false) => {
+      if (vqState.ans || !t) return;
+      vqState.ans = { ok, pick, near };
+      vqState.tot++;
+      if (ok) {
+        vqState.ok++;
+        vqState.streak++;
+      } else {
+        vqState.streak = 0;
+      }
+      /* Đồng bộ tiến độ trực tiếp với kho Flashcard SRS (phap-srs) */
+      const db = loadJ(SRS_KEY, {});
+      const now = Date.now();
+      const prevIv = (db[t.w] && db[t.w].iv) || 1;
+      const nextIv = ok ? Math.min(30, Math.max(2, prevIv + 2)) : 0;
+      db[t.w] = { iv: nextIv, due: ok ? now + nextIv * DAY : now, n: ((db[t.w] && db[t.w].n) || 0) + 1 };
+      saveJ(SRS_KEY, db);
+      if (speak) speak(t.w);
+      renderVocabQuiz(appEl, api);
+    };
+
+    appEl.querySelectorAll('[data-vqopt]').forEach((b) => {
+      b.onclick = () => recordResult(b.dataset.vqopt === t.w, b.dataset.vqopt);
+    });
+
+    const hintBtn = document.getElementById('vq-hint');
+    if (hintBtn) {
+      hintBtn.onclick = () => {
+        vqState.hint = true;
+        renderVocabQuiz(appEl, api);
+      };
+    }
+
+    const inp = document.getElementById('vq-in');
+    const checkTyped = () => {
+      if (!inp || !inp.value.trim() || !t) return;
+      const u = norm(inp.value),
+        uBare = norm(stripArt(inp.value)),
+        ansFull = norm(t.w),
+        ansBare = norm(stripArt(t.w));
+      const exact = u === ansFull || (ansBare.length >= 2 && (u === ansBare || uBare === ansBare));
+      const near = !exact && (stripAcc(u) === stripAcc(ansFull) || (ansBare.length >= 2 && stripAcc(uBare) === stripAcc(ansBare)));
+      recordResult(exact || near, inp.value.trim(), near);
+    };
+    if (inp) {
+      inp.oninput = () => (vqState.typed = inp.value);
+      inp.onkeydown = (e) => {
+        if (e.key === 'Enter' && inp.value.trim()) checkTyped();
+      };
+      if (!vqState.ans) setTimeout(() => inp.focus(), 10);
+    }
+    const subBtn = document.getElementById('vq-sub');
+    if (subBtn) subBtn.onclick = checkTyped;
+
+    appEl.querySelectorAll('[data-vqac]').forEach((b) => {
+      b.onclick = () => {
+        if (!inp || vqState.ans) return;
+        const ins = b.dataset.vqac,
+          s = inp.selectionStart ?? inp.value.length,
+          e = inp.selectionEnd ?? inp.value.length;
+        inp.value = inp.value.slice(0, s) + ins + inp.value.slice(e);
+        vqState.typed = inp.value;
+        inp.focus();
+        inp.setSelectionRange(s + ins.length, s + ins.length);
+      };
+    });
+
+    const nextBtn = document.getElementById('vq-next');
+    if (nextBtn) {
+      nextBtn.onclick = () => {
+        vqState.q = makeVocabQuestion(pool, all, vqState.mode);
+        vqState.ans = null;
+        vqState.typed = '';
+        vqState.hint = false;
+        renderVocabQuiz(appEl, api);
       };
     }
   }
@@ -723,6 +990,7 @@
 
   window.LUYEN_MOI = {
     flashcards: renderFlashcards,
+    vocabQuiz: renderVocabQuiz,
     listening: renderListening,
     conjugation: renderConjugation,
     readings: renderReadings,

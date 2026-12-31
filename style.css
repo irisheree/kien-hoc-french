@@ -3753,5 +3753,144 @@ body.focus main {
     min-height: 40px;
   }
 }
+/* Flashcard SRS & Ôn từ vựng gọn mượt trên di động */
+.voc-panel {
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1.5px solid var(--rule);
+  box-shadow: 0 3px 12px var(--sh);
+  margin-bottom: 12px;
+}
+.voc-seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 3px;
+  border-radius: 14px;
+  background: var(--panel);
+  margin-bottom: 10px;
+}
+.voc-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 38px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--soft);
+  font: 700 13.5px/1.2 'Be Vietnam Pro', sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+.voc-tab.on {
+  background: var(--card);
+  color: var(--lav);
+  box-shadow: 0 2px 6px var(--sh);
+}
+.voc-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.voc-filters .ed-sel {
+  min-width: 0;
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 13.5px;
+}
+.voc-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--soft);
+  margin-bottom: 10px;
+}
+.fc-tap {
+  min-height: 195px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.12s ease, border-color 0.16s ease;
+}
+.fc-tap:active {
+  transform: scale(0.99);
+}
+.srs-rates {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.srs-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 54px;
+  padding: 8px 6px;
+  border-radius: 14px;
+  border: 1.5px solid var(--rule);
+  background: var(--card);
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.srs-btn:active {
+  transform: scale(0.97);
+}
+.srs-btn b {
+  font-size: 14px;
+  line-height: 1.2;
+}
+.srs-btn small {
+  font-size: 11.5px;
+}
+.srs-btn.bad {
+  border-color: var(--act);
+  color: var(--act);
+  background: light-dark(#fff5f2, #2b1814);
+}
+.srs-btn.mid {
+  border-color: var(--gold);
+  color: var(--ink);
+  background: var(--gpale);
+}
+.srs-btn.ok {
+  border-color: var(--ok);
+  color: var(--ok);
+  background: var(--okp);
+}
+.voc-modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.voc-modes .chip {
+  min-height: 40px;
+  padding: 5px 6px;
+  font-size: 13px;
+  border-radius: 12px;
+}
+.vq-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 18px 14px;
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1.5px solid var(--rule);
+}
+.vq-word {
+  font: 800 clamp(22px, 6vw, 28px)/1.25 'Baloo 2', 'Be Vietnam Pro', sans-serif;
+  color: var(--ink);
+}
 
 

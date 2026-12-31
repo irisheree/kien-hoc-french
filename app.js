@@ -1307,6 +1307,7 @@
   const PRAC_GROUPS = [
     [
       ['the-tu', 'Thẻ từ SRS'],
+      ['on-tu-vung', 'Ôn từ vựng'],
       ['chia-dong-tu', 'Chia động từ'],
       ['ngu-phap', 'Ngữ pháp'],
       ['phat-am', 'Phát âm'],
@@ -1774,6 +1775,7 @@
         <p class="kick">1 · Nền tảng Từ vựng · Ngữ pháp · Phát âm</p>
         <div class="quick-grid">
           <a class="qtile" href="#the-tu"><span class="qi">🃏</span><div class="qt-body"><b>Flashcard SRS &amp; le/la <span class="lt-badge">A1–B2</span></b><span>${totalVoc} từ · ${mastered} thuộc · ${due} chờ ôn</span></div></a>
+          <a class="qtile" href="#on-tu-vung"><span class="qi">🎯</span><div class="qt-body"><b>Ôn từ vựng <span class="lt-badge">A1–B2</span></b><span>Pháp–Việt · Việt–Pháp · Viết từ</span></div></a>
           <a class="qtile" href="#chia-dong-tu"><span class="qi">⚡</span><div class="qt-body"><b>Chia động từ <span class="lt-badge">A1–B2</span></b><span>${chiaG} nhóm thì · ${chiaN} câu phản xạ</span></div></a>
           <a class="qtile" href="#ngu-phap"><span class="qi">📖</span><div class="qt-body"><b>Tra cứu Ngữ pháp <span class="lt-badge">A1–B2</span></b><span>Toàn bộ chuyên đề + 10 động từ 5 thì</span></div></a>
           <a class="qtile" href="#phat-am"><span class="qi">🔊</span><div class="qt-body"><b>Phát âm &amp; Nghe số <span class="lt-badge">A1–A2</span></b><span>22 IPA · 12 ngày âm · Số lớn · Giờ · Giá €</span></div></a>
@@ -2573,6 +2575,9 @@
     } else if (h === 'the-tu' && window.LUYEN_MOI) {
       tab = 'luyen-tap';
       window.LUYEN_MOI.flashcards(app, api);
+    } else if (h === 'on-tu-vung' && window.LUYEN_MOI?.vocabQuiz) {
+      tab = 'luyen-tap';
+      window.LUYEN_MOI.vocabQuiz(app, api);
     } else if (h === 'luyen-nghe' && window.LUYEN_MOI) {
       tab = 'luyen-tap';
       window.LUYEN_MOI.listening(app, api);
