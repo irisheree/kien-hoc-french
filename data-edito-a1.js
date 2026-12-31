@@ -1,1023 +1,1040 @@
-/* Giáo trình tương tác ÉDITO A1 (2016) · 14 tuần · 84 buổi (60 phút/buổi)
-   Thiết kế chuyên sâu theo phong cách sgk-hsk1 (Từ vựng kèm loại từ – cách dùng – cụm đi kèm – ví dụ;
-   Bài khóa trích từ TRANSCRIPTION chính thức của ÉDITO A1; Ngữ pháp kèm công thức & thực hành nhanh;
-   Bài tập tự chấm 3 dạng: Trắc nghiệm, Điền từ, Xếp câu). */
-const EDITO_DRIVE_URL = 'https://drive.google.com/drive/folders/1PDrkraE5N7Y3O5cPx0BQ6a0s-lBFghB1';
-
+/* Mục lục 14 tuần ÉDITO A1 (Unité 0–12 đã chuyển chi tiết sang data-edito-u0..u12.js; Tuần 14 giữ trọn bộ ôn thi DELF A1) */
 const EDITO_UNITS = [
   {
-    n: 1,
-    d: '4/1/2027',
-    u: 'Unité 0',
-    t: 'Bienvenue !',
-    vi: 'Phát âm nền & Làm quen lớp học',
-    p: 12,
-    pEnd: 18,
-    scene: 'Buổi học đầu tiên trong lớp tiếng Pháp: các học viên Lou, Élodie, Alexandre và Théo chào nhau và giới thiệu tên (ÉDITO A1, p.15).',
-    goal: [
-      'Nắm chắc bảng chữ cái, nguyên âm, âm mũi, phụ âm và quy tắc nối âm cơ bản',
-      'Chào hỏi, tạm biệt, phân biệt tu / vous và tự giới thiệu tên mình',
-      'Hiểu và phản xạ các câu hướng dẫn quen thuộc trong lớp học tiếng Pháp',
+    "n": 1,
+    "u": "Unité 0",
+    "t": "Bienvenue !",
+    "vi": "Phát âm nền & Làm quen lớp học",
+    "days": [
+      [
+        "Bảng chữ cái & nguyên âm é, è, o, u, ou (Web Phát âm)",
+        "Sách p.12–13: C’est en français, Salut ça va ?"
+      ],
+      [
+        "Nguyên âm eu, œu, e ngắn & chữ cuối câm (Web)",
+        "Sách p.14: L’alphabet & chữ viết tắt (SNCF, RATP, BD, SMS)"
+      ],
+      [
+        "Flashcard SRS Unité 0 + luyện chào hỏi tu/vous",
+        "Sách p.15: Je m’appelle… (nghe & nhại hội thoại gốc)"
+      ],
+      [
+        "3 âm mũi an, on, in (Web Phát âm ngày 7–8)",
+        "Sách p.16–17: Partez ! (số 0–20, các ngày trong tuần)"
+      ],
+      [
+        "Phụ âm r, g, ch, j, p & nối âm (Web ngày 9–12)",
+        "Sách p.18: Dans la classe (câu mệnh lệnh trong lớp)"
+      ],
+      [
+        "Luyện nói tự giới thiệu + đánh vần tên trong 30 giây",
+        "Ôn bảng chữ cái & tự giới thiệu tên, đánh vần trong 30 giây"
+      ]
     ],
-    days: [
-      ['Bảng chữ cái & nguyên âm é, è, o, u, ou (Web Phát âm)', 'Sách p.12–13: C’est en français, Salut ça va ?'],
-      ['Nguyên âm eu, œu, e ngắn & chữ cuối câm (Web)', 'Sách p.14: L’alphabet & chữ viết tắt (SNCF, RATP, BD, SMS)'],
-      ['Flashcard SRS Unité 0 + luyện chào hỏi tu/vous', 'Sách p.15: Je m’appelle… (nghe & nhại hội thoại gốc)'],
-      ['3 âm mũi an, on, in (Web Phát âm ngày 7–8)', 'Sách p.16–17: Partez ! (số 0–20, các ngày trong tuần)'],
-      ['Phụ âm r, g, ch, j, p & nối âm (Web ngày 9–12)', 'Sách p.18: Dans la classe (câu mệnh lệnh trong lớp)'],
-      ['Luyện nói tự giới thiệu + đánh vần tên trong 30 giây', 'Ôn bảng chữ cái & tự giới thiệu tên, đánh vần trong 30 giây'],
+    "dl": [
+      [
+        "Lou",
+        "Bonjour à tous ! Je m’appelle Lou.",
+        "Chào mọi người! Mình tên là Lou."
+      ],
+      [
+        "Élodie",
+        "Bonjour, Lou ! Moi, je m’appelle Élodie, et vous ?",
+        "Chào Lou! Mình tên là Élodie, còn các bạn?"
+      ],
+      [
+        "Alexandre",
+        "Alexandre. Enchanté !",
+        "Mình là Alexandre. Rất vui được gặp!"
+      ],
+      [
+        "Théo",
+        "Et moi, je m’appelle Théo.",
+        "Còn mình tên là Théo."
+      ],
+      [
+        "Lou",
+        "Bonjour Théo, bonjour Alexandre ! Comment ça s’écrit, Théo ?",
+        "Chào Théo, chào Alexandre! Tên Théo viết thế nào vậy?"
+      ],
+      [
+        "Théo",
+        "T, H, É, O.",
+        "T, H, É, O."
+      ]
     ],
-    v: [
-      { w: 'Bonjour', pos: 'Lời chào', vi: 'xin chào (ban ngày, lịch sự)', use: 'Dùng từ sáng tới chiều với cả người lạ lẫn người quen. Vào cửa hàng ở Pháp luôn nói Bonjour trước.', col: 'Bonjour madame · Bonjour à tous', ex: ['Bonjour à tous !', 'Chào tất cả mọi người!'] },
-      { w: 'Bonsoir', pos: 'Lời chào', vi: 'chào buổi tối', use: 'Dùng từ khoảng 18h trở đi thay cho Bonjour.', col: 'Bonsoir monsieur · Bonsoir tout le monde', ex: ['Bonsoir madame, ça va ?', 'Chào bà buổi tối, bà khoẻ không ạ?'] },
-      { w: 'Salut', pos: 'Lời chào thân mật', vi: 'chào / tạm biệt (bạn bè)', use: 'Vừa dùng để chào lúc gặp vừa dùng lúc chia tay, CHỈ dùng với bạn bè, người thân.', col: 'Salut ! Ça va ? · Salut, à demain !', ex: ['Salut Théo ! À demain !', 'Chào Théo! Hẹn mai gặp!'] },
-      { w: "s'appeler", pos: 'Động từ phản thân', vi: 'tên là', use: 'Gấp đôi chữ l ở je, tu, il/elle, ils/elles. Không dịch từng chữ theo tiếng Anh.', col: "Je m'appelle… · Comment vous appelez-vous ?", ex: ["Je m'appelle Lou.", 'Mình tên là Lou.'] },
-      { w: 'un prénom', pos: 'Danh từ (m)', vi: 'tên gọi', use: 'Khác với le nom (họ). Trên tờ khai Pháp, NOM luôn ghi họ viết in hoa.', col: 'Quel est votre prénom ?', ex: ['Mon prénom est Élodie.', 'Tên gọi của mình là Élodie.'] },
-      { w: 'un nom', pos: 'Danh từ (m)', vi: 'họ (họ gia đình)', use: 'Thường đi kèm nom de famille. Không nhầm với prénom.', col: 'nom et prénom · épeler son nom', ex: ['Comment s’écrit votre nom ?', 'Họ của anh chị viết thế nào ạ?'] },
-      { w: "S'il vous plaît", pos: 'Cụm lịch sự', vi: 'làm ơn / ạ (lịch sự)', use: 'Thân mật đổi thành S’il te plaît. Dùng khi nhờ vả, gọi món, hỏi đường.', col: "Répétez, s'il vous plaît", ex: ["Vous pouvez répéter, s'il vous plaît ?", 'Anh chị nhắc lại được không ạ?'] },
-      { w: 'Merci / De rien', pos: 'Phép lịch sự', vi: 'cảm ơn / không có gì', use: 'Đáp lại lời cảm ơn thân mật: De rien; trang trọng hơn: Je vous en prie.', col: 'Merci beaucoup · De rien !', ex: ['Merci beaucoup ! — De rien.', 'Cảm ơn nhiều! — Không có gì đâu.'] },
-      { w: 'Écoutez ! / Répétez !', pos: 'Câu lớp học', vi: 'Hãy nghe! / Hãy lặp lại!', use: 'Mệnh lệnh ngôi vous trong lớp học (Lisez ! Écrivez ! Regardez !).', col: 'Écoutez le dialogue · Répétez après moi', ex: ['Écoutez et répétez les lettres.', 'Hãy nghe và lặp lại các chữ cái.'] },
-      { w: 'Au revoir / À bientôt', pos: 'Lời tạm biệt', vi: 'tạm biệt / hẹn sớm gặp lại', use: 'Au revoir dùng được mọi tình huống; À demain (hẹn mai), À bientôt (hẹn sớm gặp).', col: 'Au revoir madame · À demain !', ex: ['Au revoir à tous, à bientôt !', 'Tạm biệt mọi người, hẹn sớm gặp lại!'] },
-    ],
-    dl: [
-      ['Lou', 'Bonjour à tous ! Je m’appelle Lou.', 'Chào mọi người! Mình tên là Lou.'],
-      ['Élodie', 'Bonjour, Lou ! Moi, je m’appelle Élodie, et vous ?', 'Chào Lou! Mình tên là Élodie, còn các bạn?'],
-      ['Alexandre', 'Alexandre. Enchanté !', 'Mình là Alexandre. Rất vui được gặp!'],
-      ['Théo', 'Et moi, je m’appelle Théo.', 'Còn mình tên là Théo.'],
-      ['Lou', 'Bonjour Théo, bonjour Alexandre ! Comment ça s’écrit, Théo ?', 'Chào Théo, chào Alexandre! Tên Théo viết thế nào vậy?'],
-      ['Théo', 'T, H, É, O.', 'T, H, É, O.'],
-    ],
-    s: [
-      ["Comment tu t'appelles ?", 'Bạn tên là gì? (thân mật)'],
-      ['Comment vous appelez-vous ?', 'Anh/chị tên là gì? (lịch sự)'],
-      ["Je m'appelle Linh.", 'Mình tên là Linh.'],
-      ["Comment ça s'écrit ?", 'Từ đó viết thế nào?'],
-      ["Vous pouvez répéter, s'il vous plaît ?", 'Anh/chị nhắc lại được không ạ?'],
-    ],
-    gr: [
-      {
-        n: 'Phân biệt tu và vous',
-        fm: 'Thân mật: tu / toi / Salut  |  Lịch sự & số nhiều: vous / Bonjour',
-        p: 'Dùng tu với bạn bè, người nhà, trẻ em. Dùng vous với người lạ, thầy cô, người lớn tuổi hoặc từ 2 người trở lên. Nếu phân vân, luôn chọn vous.',
-        ex: [
-          ['Salut, ça va ? Et toi ?', 'Chào, khoẻ không? Còn bạn?'],
-          ['Bonjour madame, comment allez-vous ?', 'Chào bà, bà có khoẻ không ạ?'],
-        ],
-        pr: ['Gặp cô giáo buổi sáng, bạn nói câu gì?', 'Bonjour madame, comment allez-vous ?'],
-      },
-      {
-        n: 'Động từ s’appeler (tên là)',
-        fm: "je m'appelle · tu t'appelles · il/elle s'appelle · nous nous appelons · vous vous appelez · ils/elles s'appellent",
-        p: 'Chú ý gấp đôi chữ l ở 4 ngôi (je, tu, il/elle, ils/elles), còn nous và vous chỉ có 1 chữ l.',
-        ex: [
-          ["Je m'appelle Lou.", 'Mình tên là Lou.'],
-          ['Comment vous appelez-vous ?', 'Anh/chị tên là gì ạ?'],
-        ],
-        pr: ['Điền động từ: Nous nous ___ (appeler) Linh et Paul.', 'appelons'],
-      },
-    ],
-    phon: 'Tiếng Pháp không có thanh điệu: giữ giọng đều, chỉ kéo dài nhẹ ở âm tiết cuối cụm. Nắm chắc cặp u /y/ vs ou /u/, 3 âm mũi /ɑ̃, ɔ̃, ɛ̃/, chữ cuối câm và nối âm (vous‿avez).',
-    civ: 'Trong ÉDITO A1 p.13–14: Người Pháp gặp bạn bè thường làm "la bise" (hôn má 2–4 cái tuỳ vùng), gặp công việc thì "serrer la main" (bắt tay). Các chữ viết tắt (sigles) rất phổ biến: SNCF (đường sắt Pháp), RATP (giao thông Paris), BD (truyện tranh), PDG (giám đốc).',
-    qz: [
-      { k: 'chon', q: 'Gặp người lạ vào buổi tối, bạn chào thế nào?', o: ['Salut !', 'Bonsoir, madame.', 'À bientôt !'], a: 1, w: 'Với người lạ buổi tối dùng Bonsoir.' },
-      { k: 'chon', q: 'Nói với một nhóm 3 người bạn thân, bạn dùng đại từ nào?', o: ['tu', 'vous', 'toi'], a: 1, w: 'Từ 2 người trở lên luôn dùng vous, dù thân thiết.' },
-      { k: 'dien', q: "Điền động từ s'appeler: Je ___ Linh.", a: "m'appelle", w: "Je m'appelle (gấp đôi chữ l)." },
-      { k: 'xep', q: 'Xếp thành câu: Anh/chị nhắc lại được không ạ?', s: "Vous pouvez répéter, s'il vous plaît ?", o: ["s'il vous plaît ?", 'Vous', 'pouvez', 'répéter,'] },
-    ],
-    ess: ['Chào hỏi & tạm biệt đúng ngữ cảnh (tu / vous)', 'Đánh vần bảng chữ cái A–Z & chữ viết tắt', 'Giới thiệu tên (s’appeler) & câu mệnh lệnh trong lớp'],
-    web: [['12 ngày Phát âm (MP3)', './#phat-am'], ['Flashcard SRS & le/la', './#the-tu'], ['Chia động từ A1', './#chia-dong-tu']],
+    "v": [],
+    "s": [],
+    "gr": [],
+    "qz": [],
+    "ess": []
   },
   {
-    n: 2,
-    d: '11/1/2027',
-    u: 'Unité 1',
-    t: 'Et vous ?',
-    vi: 'Giới thiệu bản thân, quốc tịch & số đến 100',
-    p: 19,
-    pEnd: 32,
-    scene: 'Gặp gỡ làm quen giữa các bạn quốc tế: hỏi quốc tịch, nơi ở, tuổi tác và sở thích (ÉDITO A1, p.19–28).',
-    goal: [
-      'Nói quốc tịch, thành phố, tên nước, tuổi (số 0–100) và sở thích',
-      'Chia thuộc lòng être, avoir, s’appeler và câu phủ định ne… pas',
-      'Dùng đúng mạo từ xác định (le, la, l’, les) và giới từ tên nước (en, au, aux, à)',
+    "n": 2,
+    "u": "Unité 1",
+    "t": "Et vous ?",
+    "vi": "Giới thiệu bản thân, quốc tịch & số đến 100",
+    "days": [
+      [
+        "Sách p.19–20: Ouverture & nghe hội thoại mở bài",
+        "Sách p.22: Vocabulaire quốc tịch, sở thích + làm thẻ từ"
+      ],
+      [
+        "Sách p.21–22: Grammaire 1 (être, giống đực/cái, le/la/les)",
+        "Giao tiếp: nghe và nhại hội thoại giới thiệu bản thân"
+      ],
+      [
+        "Sách p.27: Grammaire 2 (avoir, ne… pas, giới từ tên nước)",
+        "Sách p.24: Phonétique (nhịp câu đơn & trọng âm cuối cụm)"
+      ],
+      [
+        "Sách p.22–24, 28: Đọc hiểu hồ sơ & thẻ thành viên",
+        "Sách p.25: Civilisation (La Francophonie) & video"
+      ],
+      [
+        "Flashcard SRS Unité 1 + Chia động từ être/avoir",
+        "Cahier Unité 1 + dò đáp án Corrigés"
+      ],
+      [
+        "Sách p.29–31: Atelier giới thiệu bản thân + 2 đề nói Web",
+        "Sách p.32: L’essentiel — tự kiểm tra & ôn chỗ sai"
+      ]
     ],
-    days: [
-      ['Sách p.19–20: Ouverture & nghe hội thoại mở bài', 'Sách p.22: Vocabulaire quốc tịch, sở thích + làm thẻ từ'],
-      ['Sách p.21–22: Grammaire 1 (être, giống đực/cái, le/la/les)', 'Giao tiếp: nghe và nhại hội thoại giới thiệu bản thân'],
-      ['Sách p.27: Grammaire 2 (avoir, ne… pas, giới từ tên nước)', 'Sách p.24: Phonétique (nhịp câu đơn & trọng âm cuối cụm)'],
-      ['Sách p.22–24, 28: Đọc hiểu hồ sơ & thẻ thành viên', 'Sách p.25: Civilisation (La Francophonie) & video'],
-      ['Flashcard SRS Unité 1 + Chia động từ être/avoir', 'Cahier Unité 1 + dò đáp án Corrigés'],
-      ['Sách p.29–31: Atelier giới thiệu bản thân + 2 đề nói Web', 'Sách p.32: L’essentiel — tự kiểm tra & ôn chỗ sai'],
+    "dl": [
+      [
+        "Paul",
+        "Bonjour ! Vous êtes française ?",
+        "Chào bạn! Bạn là người Pháp à?"
+      ],
+      [
+        "Linh",
+        "Non, je ne suis pas française. Je suis vietnamienne.",
+        "Không, mình không phải người Pháp. Mình là người Việt Nam."
+      ],
+      [
+        "Paul",
+        "Ah, super ! Vous habitez à Hanoï ?",
+        "À, tuyệt quá! Bạn sống ở Hà Nội à?"
+      ],
+      [
+        "Linh",
+        "Oui, j’habite à Hanoï, au Vietnam. Et vous ?",
+        "Vâng, mình sống ở Hà Nội, Việt Nam. Còn bạn?"
+      ],
+      [
+        "Paul",
+        "Je viens de Lyon, en France. Quel âge avez-vous ?",
+        "Mình đến từ Lyon, Pháp. Bạn bao nhiêu tuổi?"
+      ],
+      [
+        "Linh",
+        "J’ai vingt-cinq ans. J’aime la musique et le cinéma.",
+        "Mình 25 tuổi. Mình thích âm nhạc và điện ảnh."
+      ]
     ],
-    v: [
-      { w: 'français / française', pos: 'Tính từ quốc tịch', vi: 'người Pháp (nam / nữ)', use: 'Thêm -e ở giống cái làm chữ s đọc ra /z/. Viết thường khi là tính từ, viết hoa khi là danh từ.', col: 'Je suis français(e) · parler français', ex: ['Elle est française.', 'Cô ấy là người Pháp.'] },
-      { w: 'vietnamien / vietnamienne', pos: 'Tính từ quốc tịch', vi: 'người Việt (nam / nữ)', use: 'Đuôi -ien đổi sang giống cái thành -ienne (gấp đôi n, đọc rõ /ɛn/).', col: 'être vietnamien(ne)', ex: ['Je suis vietnamienne.', 'Mình là người Việt Nam (nữ).'] },
-      { w: 'le Vietnam / la France', pos: 'Tên nước (m / f)', vi: 'Việt Nam / nước Pháp', use: 'Tên nước kết thúc bằng -e thường là giống cái (la France, la Chine) → dùng en. Không có -e thường giống đực (le Vietnam, le Japon) → dùng au.', col: 'au Vietnam · en France · aux États-Unis', ex: ["J'habite au Vietnam.", 'Mình sống ở Việt Nam.'] },
-      { w: "l'âge (m)", pos: 'Danh từ (m)', vi: 'tuổi tác', use: 'Hỏi tuổi: Quel âge avez-vous ? Trả lời luôn dùng AVOIR (không dùng être).', col: 'Quel âge as-tu ? · avoir 25 ans', ex: ["J'ai vingt-cinq ans.", 'Mình 25 tuổi.'] },
-      { w: "l'adresse (f)", pos: 'Danh từ (f)', vi: 'địa chỉ', use: 'Giống cái mở đầu bằng nguyên âm nên dùng l’adresse, mon adresse.', col: 'Quelle est votre adresse ?', ex: ['Voici mon adresse à Hanoï.', 'Đây là địa chỉ của mình ở Hà Nội.'] },
-      { w: 'le sport / la musique / le cinéma', pos: 'Danh từ sở thích', vi: 'thể thao / âm nhạc / điện ảnh', use: 'Đi sau aimer / adorer / détester luôn dùng mạo từ xác định le, la, l’, les.', col: "J'aime le sport · J'adore la musique", ex: ["J'aime beaucoup le cinéma.", 'Mình rất thích điện ảnh.'] },
-      { w: 'soixante-dix / quatre-vingts', pos: 'Số đếm 70 / 80', vi: 'bảy mươi / tám mươi', use: '70 = 60+10 (soixante-dix); 80 = 4×20 (quatre-vingts); 90 = 4×20+10 (quatre-vingt-dix).', col: 'soixante-quinze (75) · quatre-vingt-dix (90)', ex: ['Ma grand-mère a quatre-vingts ans.', 'Bà mình 80 tuổi.'] },
-    ],
-    dl: [
-      ['Paul', 'Bonjour ! Vous êtes française ?', 'Chào bạn! Bạn là người Pháp à?'],
-      ['Linh', 'Non, je ne suis pas française. Je suis vietnamienne.', 'Không, mình không phải người Pháp. Mình là người Việt Nam.'],
-      ['Paul', 'Ah, super ! Vous habitez à Hanoï ?', 'À, tuyệt quá! Bạn sống ở Hà Nội à?'],
-      ['Linh', 'Oui, j’habite à Hanoï, au Vietnam. Et vous ?', 'Vâng, mình sống ở Hà Nội, Việt Nam. Còn bạn?'],
-      ['Paul', 'Je viens de Lyon, en France. Quel âge avez-vous ?', 'Mình đến từ Lyon, Pháp. Bạn bao nhiêu tuổi?'],
-      ['Linh', 'J’ai vingt-cinq ans. J’aime la musique et le cinéma.', 'Mình 25 tuổi. Mình thích âm nhạc và điện ảnh.'],
-    ],
-    s: [
-      ['Je suis vietnamienne et j’habite à Hanoï.', 'Mình là người Việt và sống ở Hà Nội.'],
-      ["J'ai vingt-cinq ans.", 'Mình 25 tuổi.'],
-      ['Je ne suis pas français.', 'Mình không phải người Pháp.'],
-      ['Il habite aux États-Unis.', 'Anh ấy sống ở Mỹ.'],
-    ],
-    gr: [
-      {
-        n: 'Être (là) & Avoir (có — dùng để nói tuổi)',
-        fm: "être: suis, es, est, sommes, êtes, sont  |  avoir: ai, as, a, avons, avez, ont",
-        p: 'Hai động từ quan trọng nhất tiếng Pháp. Lưu ý: tiếng Pháp nói tuổi bằng avoir (J’ai 20 ans), không bao giờ dùng être.',
-        ex: [
-          ['Nous sommes vietnamiens.', 'Chúng mình là người Việt Nam.'],
-          ['Ils ont trente ans.', 'Họ 30 tuổi.'],
-        ],
-        pr: ['Điền être hoặc avoir: Elle ___ française et elle ___ 22 ans.', 'est / a'],
-      },
-      {
-        n: 'Giới từ với thành phố và tên nước',
-        fm: 'Thành phố: à  |  Nước cái / nguyên âm: en  |  Nước đực: au  |  Số nhiều: aux',
-        p: 'Ví dụ: à Paris, en France, en Italie, au Vietnam, au Japon, aux États-Unis.',
-        ex: [
-          ['Elle habite à Lyon, en France.', 'Cô ấy sống ở Lyon, nước Pháp.'],
-        ],
-        pr: ['Điền giới từ: Je vais ___ Japon et ___ Espagne.', 'au / en'],
-      },
-      {
-        n: 'Phủ định cơ bản: ne … pas',
-        fm: "Chủ ngữ + ne (n') + động từ + pas",
-        p: 'Kẹp động từ giữa ne và pas. Trước nguyên âm hoặc h câm viết n’.',
-        ex: [
-          ["Je n'habite pas à Paris.", 'Mình không sống ở Paris.'],
-        ],
-        pr: ['Đổi sang phủ định: Je parle chinois.', 'Je ne parle pas chinois.'],
-      },
-    ],
-    phon: 'Nhịp câu & trọng âm (ÉDITO p.24): tiếng Pháp ngắt theo nhóm nghĩa (groupe rythmique) và nhấn nhẹ vào âm tiết cuối cùng của mỗi nhóm.',
-    civ: 'La Francophonie (p.25): Tiếng Pháp là ngôn ngữ chính thức tại 29 quốc gia trên 5 châu lục (Pháp, Bỉ, Thuỵ Sĩ, Canada, nhiều nước châu Phi…).',
-    qz: [
-      { k: 'chon', q: 'Tu ___ (être) étudiant ?', o: ['suis', 'es', 'est'], a: 1, w: 'Đi với tu là tu es.' },
-      { k: 'dien', q: 'Điền avoir: Nous ___ un chat.', a: 'avons', w: 'Nous avons.' },
-      { k: 'chon', q: 'Elle habite ___ France.', o: ['au', 'en', 'à'], a: 1, w: 'La France giống cái → en France.' },
-      { k: 'xep', q: 'Xếp thành câu phủ định: Mình không nói tiếng Trung.', s: 'Je ne parle pas chinois.', o: ['pas', 'Je', 'chinois.', 'ne', 'parle'] },
-    ],
-    ess: ['Chia thuộc lòng être & avoir', 'Giới từ tên nước & thành phố (à, en, au, aux)', 'Phủ định ne… pas & số đếm 0–100'],
-    web: [['Chia động từ être/avoir', './#chia-dong-tu'], ['Nghe hiểu DELF A1', './#luyen-nghe'], ['Nghe số 0–100', './#luyen-so']],
+    "v": [],
+    "s": [],
+    "gr": [],
+    "qz": [],
+    "ess": []
   },
   {
-    n: 3,
-    d: '18/1/2027',
-    u: 'Unité 2',
-    t: 'On va où ?',
-    vi: 'Thành phố, hỏi đường, phương tiện & nghề nghiệp',
-    p: 33,
-    pEnd: 46,
-    scene: 'Hỏi đường trong thành phố, đi tàu điện ngầm / xe buýt và giới thiệu nghề nghiệp (ÉDITO A1, p.33–43).',
-    goal: [
-      'Hỏi đường và chỉ đường ngắn trong thành phố (đi thẳng, rẽ trái/phải)',
-      'Gọi tên địa điểm, phương tiện, nghề nghiệp và phân biệt un/une/des vs le/la/les',
-      'Chia thành thạo động từ nhóm 1 (-er), aller, prendre, descendre và dùng quel/quelle',
+    "n": 3,
+    "u": "Unité 2",
+    "t": "On va où ?",
+    "vi": "Thành phố, hỏi đường, phương tiện & nghề nghiệp",
+    "days": [
+      [
+        "Sách p.33–35: Ouverture & nghe hội thoại hỏi đường",
+        "Sách p.37, 43: Vocabulaire nơi chốn, phương tiện, nghề nghiệp"
+      ],
+      [
+        "Sách p.36: Grammaire 1 (un/une/des vs le/la/les, động từ -er)",
+        "Giao tiếp: nghe và nhại hội thoại hỏi đường & đi métro"
+      ],
+      [
+        "Sách p.41–42: Grammaire 2 (aller, prendre, descendre, quel)",
+        "Phonétique: ngữ điệu câu hỏi (lên giọng) vs câu kể (xuống giọng)"
+      ],
+      [
+        "Sách p.36–38, 42: Đọc bản đồ thành phố & thông báo giao thông",
+        "Sách p.39: Civilisation (giao thông công cộng Pháp) & video"
+      ],
+      [
+        "Flashcard SRS Unité 2 + Nghe hiểu CO bài 2",
+        "Cahier Unité 2 + dò đáp án Corrigés"
+      ],
+      [
+        "Sách p.44–45: Atelier chỉ đường + 2 đề nói Web",
+        "Sách p.46: L’essentiel — tự kiểm tra & ôn chỗ sai"
+      ]
     ],
-    days: [
-      ['Sách p.33–35: Ouverture & nghe hội thoại hỏi đường', 'Sách p.37, 43: Vocabulaire nơi chốn, phương tiện, nghề nghiệp'],
-      ['Sách p.36: Grammaire 1 (un/une/des vs le/la/les, động từ -er)', 'Giao tiếp: nghe và nhại hội thoại hỏi đường & đi métro'],
-      ['Sách p.41–42: Grammaire 2 (aller, prendre, descendre, quel)', 'Phonétique: ngữ điệu câu hỏi (lên giọng) vs câu kể (xuống giọng)'],
-      ['Sách p.36–38, 42: Đọc bản đồ thành phố & thông báo giao thông', 'Sách p.39: Civilisation (giao thông công cộng Pháp) & video'],
-      ['Flashcard SRS Unité 2 + Nghe hiểu CO bài 2', 'Cahier Unité 2 + dò đáp án Corrigés'],
-      ['Sách p.44–45: Atelier chỉ đường + 2 đề nói Web', 'Sách p.46: L’essentiel — tự kiểm tra & ôn chỗ sai'],
+    "dl": [
+      [
+        "Linh",
+        "Excusez-moi, madame. Où est la gare, s’il vous plaît ?",
+        "Xin lỗi bà. Nhà ga ở đâu ạ?"
+      ],
+      [
+        "Passante",
+        "Ce n’est pas loin ! Allez tout droit, puis tournez à gauche.",
+        "Không xa đâu! Cháu đi thẳng, rồi rẽ trái."
+      ],
+      [
+        "Linh",
+        "Je peux y aller à pied ou je prends le bus ?",
+        "Cháu đi bộ được hay đi xe buýt ạ?"
+      ],
+      [
+        "Passante",
+        "À pied, c’est cinq minutes. La gare est en face de la poste.",
+        "Đi bộ mất 5 phút thôi. Nhà ga ở đối diện bưu điện."
+      ],
+      [
+        "Linh",
+        "Merci beaucoup, madame !",
+        "Cháu cảm ơn bà nhiều ạ!"
+      ]
     ],
-    v: [
-      { w: 'la gare / la poste / la banque', pos: 'Danh từ địa điểm (f)', vi: 'nhà ga / bưu điện / ngân hàng', use: 'Cả 3 đều là giống cái (la). Dùng với à la: à la gare, à la banque.', col: 'Où est la gare ? · à la banque', ex: ['Excusez-moi, où est la gare ?', 'Xin lỗi, nhà ga ở đâu ạ?'] },
-      { w: 'le musée / le métro / le bus', pos: 'Danh từ (m)', vi: 'bảo tàng / tàu điện ngầm / xe buýt', use: 'Đi với động từ prendre: prendre le métro / le bus. Với à + le rút gọn thành au (au musée).', col: 'prendre le métro · aller au musée', ex: ['Je prends le métro pour aller au musée.', 'Mình đi tàu điện ngầm đến bảo tàng.'] },
-      { w: 'tout droit / à gauche / à droite', pos: 'Chỉ phương hướng', vi: 'thẳng / bên trái / bên phải', use: 'Thường đi với allez / continuez / tournez.', col: 'Allez tout droit · Tournez à gauche', ex: ['Continuez tout droit, puis tournez à droite.', 'Đi thẳng rồi rẽ phải.'] },
-      { w: 'à pied / à vélo / en bus', pos: 'Phương tiện', vi: 'đi bộ / xe đạp / xe buýt', use: 'Phương tiện mình ngồi BÊN TRONG dùng en (en bus, en métro, en voiture); đi bộ/xe đạp dùng à (à pied, à vélo).', col: 'aller à pied · venir en bus', ex: ['Je vais au travail à vélo.', 'Mình đi làm bằng xe đạp.'] },
-      { w: 'un médecin / un serveur', pos: 'Danh từ nghề nghiệp', vi: 'bác sĩ / nhân viên phục vụ', use: 'Khi giới thiệu nghề sau être thì BỎ un/une: Je suis médecin (không nói Je suis un médecin).', col: 'Je suis médecin · Elle est serveuse', ex: ['Mon frère est serveur dans un café.', 'Anh mình là phục vụ ở một quán cà phê.'] },
-      { w: 'descendre', pos: 'Động từ nhóm 3', vi: 'xuống (tàu, xe, cầu thang)', use: 'descends, descends, descend, descendons, descendez, descendent. Xuống ở trạm nào: descendre à + trạm.', col: 'descendre à la station République', ex: ['Vous descendez à la prochaine station.', 'Anh chị xuống ở trạm kế tiếp.'] },
-    ],
-    dl: [
-      ['Linh', 'Excusez-moi, madame. Où est la gare, s’il vous plaît ?', 'Xin lỗi bà. Nhà ga ở đâu ạ?'],
-      ['Passante', 'Ce n’est pas loin ! Allez tout droit, puis tournez à gauche.', 'Không xa đâu! Cháu đi thẳng, rồi rẽ trái.'],
-      ['Linh', 'Je peux y aller à pied ou je prends le bus ?', 'Cháu đi bộ được hay đi xe buýt ạ?'],
-      ['Passante', 'À pied, c’est cinq minutes. La gare est en face de la poste.', 'Đi bộ mất 5 phút thôi. Nhà ga ở đối diện bưu điện.'],
-      ['Linh', 'Merci beaucoup, madame !', 'Cháu cảm ơn bà nhiều ạ!'],
-    ],
-    s: [
-      ['Excusez-moi, où est la gare ?', 'Xin lỗi, nhà ga ở đâu ạ?'],
-      ['Allez tout droit, puis tournez à gauche.', 'Đi thẳng, rồi rẽ trái.'],
-      ['Je prends le métro et je descends à République.', 'Mình đi tàu điện và xuống ở ga République.'],
-      ["Qu'est-ce que c'est ? — C'est un musée.", 'Cái gì vậy? — Đó là một bảo tàng.'],
-    ],
-    gr: [
-      {
-        n: 'Động từ nhóm 1 (-er) & Aller / Prendre',
-        fm: '-er: -e, -es, -e, -ons, -ez, -ent  |  aller: vais, vas, va, allons, allez, vont',
-        p: '90% động từ tiếng Pháp thuộc nhóm -er (parler, habiter, travailler, tourner). Đuôi -e, -es, -ent đều CÂM khi đọc.',
-        ex: [
-          ['Je vais à la banque.', 'Mình đi ngân hàng.'],
-          ['Vous prenez le bus numéro 10.', 'Anh chị đi xe buýt số 10.'],
-        ],
-        pr: ['Điền aller: Ils ___ au cinéma.', 'vont'],
-      },
-      {
-        n: 'Tính từ nghi vấn: quel, quelle, quels, quelles',
-        fm: 'đực ít: quel · cái ít: quelle · đực nhiều: quels · cái nhiều: quelles',
-        p: 'Cả 4 dạng đều đọc giống hệt nhau /kɛl/, chỉ khác cách viết theo giống và số của danh từ.',
-        ex: [
-          ['Quelle est votre profession ?', 'Nghề của anh chị là gì?'],
-          ['Quel bus vous prenez ?', 'Anh chị đi xe buýt số nào?'],
-        ],
-        pr: ['Điền quel/quelle: ___ est votre nationalité ?', 'Quelle'],
-      },
-    ],
-    phon: 'Ngữ điệu câu hỏi vs câu kể: câu hỏi lên giọng rõ ở âm tiết cuối (Vous prenez le bus ↗ ?), câu khẳng định xuống giọng.',
-    civ: 'Hệ thống giao thông Paris gồm Métro (16 tuyến), RER (tàu ngoại ô), Bus và xe đạp công cộng Vélib’. Vé lẻ gọi là un ticket t+.',
-    qz: [
-      { k: 'chon', q: 'Je ___ (aller) à la banque.', o: ['va', 'vais', 'allez'], a: 1, w: 'Je vais.' },
-      { k: 'dien', q: 'Điền prendre: Vous ___ le métro ?', a: 'prenez', w: 'Vous prenez.' },
-      { k: 'chon', q: '___ heure est-il ?', o: ['Quel', 'Quelle', 'Quels'], a: 1, w: 'Heure giống cái số ít → Quelle.' },
-      { k: 'xep', q: 'Xếp thành câu: Đi thẳng rồi rẽ trái.', s: 'Allez tout droit, puis tournez à gauche.', o: ['puis', 'Allez', 'à gauche.', 'tout droit,', 'tournez'] },
-    ],
-    ess: ['Chỉ đường cơ bản & phương tiện (en bus / à pied)', 'Chia động từ -er, aller, prendre, descendre', 'Phân biệt un/une/des vs le/la/les và quel/quelle'],
-    web: [['Chia động từ nhóm -er', './#chia-dong-tu'], ['Nghe hiểu DELF A1', './#luyen-nghe'], ['Đọc hiểu 20 bài', './#doc-hieu']],
+    "v": [],
+    "s": [],
+    "gr": [],
+    "qz": [],
+    "ess": []
   },
   {
-    n: 4,
-    d: '25/1/2027',
-    u: 'Unité 3',
-    t: "Qu'est-ce qu'on mange ?",
-    vi: 'Đi chợ, ẩm thực, gọi món & số lượng',
-    p: 47,
-    pEnd: 60,
-    scene: 'Đi chợ mua thực phẩm, gọi món ở quán ăn và hỏi giờ mở cửa (ÉDITO A1, p.47–57).',
-    goal: [
-      'Đi chợ mua đồ ăn, nói số lượng và gọi món lịch sự tại nhà hàng',
-      'Dùng chuẩn mạo từ bộ phận (du, de la, de l’, des) và đổi thành de khi phủ định',
-      'Làm quen đại từ en và chia faire, boire, manger, acheter, payer',
+    "n": 4,
+    "u": "Unité 3",
+    "t": "Qu'est-ce qu'on mange ?",
+    "vi": "Đi chợ, ẩm thực, gọi món & số lượng",
+    "days": [
+      [
+        "Sách p.47–48: Ouverture & nghe hội thoại đi chợ / quán ăn",
+        "Sách p.51, 57: Vocabulaire thực phẩm, bữa ăn, thanh toán"
+      ],
+      [
+        "Sách p.49–50: Grammaire 1 (du, de la, de l’, des; số lượng)",
+        "Giao tiếp: nghe và nhại hội thoại mua đồ & gọi món"
+      ],
+      [
+        "Sách p.55: Grammaire 2 (đại từ en; faire, boire, manger, payer)",
+        "Sách p.52: Phonétique (e cuối câm vs é cuối đọc ra)"
+      ],
+      [
+        "Sách p.50–52, 56: Đọc thực đơn & giờ mở cửa cửa hàng",
+        "Sách p.53: Civilisation (bữa ăn & chợ truyền thống Pháp)"
+      ],
+      [
+        "Flashcard SRS Unité 3 (đồ ăn) + Nghe hiểu CO bài 3",
+        "Cahier Unité 3 + dò đáp án Corrigés"
+      ],
+      [
+        "Sách p.58–59: Atelier đóng vai ở quán + 2 đề nói Web",
+        "Sách p.60: L’essentiel — tự kiểm tra & ôn chỗ sai"
+      ]
     ],
-    days: [
-      ['Sách p.47–48: Ouverture & nghe hội thoại đi chợ / quán ăn', 'Sách p.51, 57: Vocabulaire thực phẩm, bữa ăn, thanh toán'],
-      ['Sách p.49–50: Grammaire 1 (du, de la, de l’, des; số lượng)', 'Giao tiếp: nghe và nhại hội thoại mua đồ & gọi món'],
-      ['Sách p.55: Grammaire 2 (đại từ en; faire, boire, manger, payer)', 'Sách p.52: Phonétique (e cuối câm vs é cuối đọc ra)'],
-      ['Sách p.50–52, 56: Đọc thực đơn & giờ mở cửa cửa hàng', 'Sách p.53: Civilisation (bữa ăn & chợ truyền thống Pháp)'],
-      ['Flashcard SRS Unité 3 (đồ ăn) + Nghe hiểu CO bài 3', 'Cahier Unité 3 + dò đáp án Corrigés'],
-      ['Sách p.58–59: Atelier đóng vai ở quán + 2 đề nói Web', 'Sách p.60: L’essentiel — tự kiểm tra & ôn chỗ sai'],
+    "dl": [
+      [
+        "Vendeuse",
+        "Bonjour ! Vous désirez ?",
+        "Chào bạn! Bạn muốn mua gì ạ?"
+      ],
+      [
+        "Linh",
+        "Bonjour madame. Je voudrais un kilo de tomates et du fromage, s’il vous plaît.",
+        "Chào bà. Cho cháu 1 ký cà chua và ít phô mai ạ."
+      ],
+      [
+        "Vendeuse",
+        "Très bien. Vous voulez des pommes aussi ?",
+        "Được rồi. Cháu có lấy thêm táo không?"
+      ],
+      [
+        "Linh",
+        "Oui, j’en voudrais quatre, s’il vous plaît. C’est combien ?",
+        "Dạ có, cho cháu 4 quả ạ. Hết bao nhiêu tiền ạ?"
+      ],
+      [
+        "Vendeuse",
+        "Ça fait huit euros cinquante. Vous payez par carte ?",
+        "Hết 8 euro 50. Cháu trả bằng thẻ à?"
+      ],
+      [
+        "Linh",
+        "Non, en espèces. Merci beaucoup, au revoir !",
+        "Dạ không, tiền mặt ạ. Cảm ơn bà, chào bà ạ!"
+      ]
     ],
-    v: [
-      { w: 'le pain / le fromage', pos: 'Danh từ (m)', vi: 'bánh mì / phô mai', use: 'Không đếm được khi ăn một phần → dùng du pain, du fromage.', col: 'acheter du pain · manger du fromage', ex: ['Le matin, je mange du pain.', 'Buổi sáng mình ăn bánh mì.'] },
-      { w: 'la viande / le poisson', pos: 'Danh từ (f / m)', vi: 'thịt / cá', use: 'de la viande (giống cái), du poisson (giống đực). Phủ định: pas de viande.', col: 'manger de la viande · pas de poisson', ex: ['Je ne mange pas de viande.', 'Mình không ăn thịt.'] },
-      { w: 'les légumes / les fruits', pos: 'Danh từ số nhiều (m)', vi: 'rau củ / trái cây', use: 'Thường dùng ở số nhiều với des hoặc beaucoup de.', col: 'des légumes frais · un kilo de fruits', ex: ['J’achète des légumes au marché.', 'Mình mua rau ở chợ.'] },
-      { w: "l'eau (f)", pos: 'Danh từ (f)', vi: 'nước lọc', use: 'Mở đầu bằng nguyên âm → de l’eau, une bouteille d’eau.', col: "de l'eau · une carafe d'eau", ex: ["Je bois beaucoup d'eau.", 'Mình uống nhiều nước.'] },
-      { w: 'la boulangerie / la pâtisserie', pos: 'Danh từ cửa hàng (f)', vi: 'tiệm bánh mì / tiệm bánh ngọt', use: 'Ở Pháp phân biệt rõ tiệm bánh mì (boulangerie), tiệm thịt (boucherie), tiệm bánh ngọt (pâtisserie).', col: 'aller à la boulangerie', ex: ['La boulangerie ouvre à 7 heures.', 'Tiệm bánh mì mở cửa lúc 7 giờ.'] },
-      { w: "l'addition (f)", pos: 'Danh từ (f)', vi: 'hoá đơn tính tiền', use: 'Câu kinh điển khi ăn xong ở quán Pháp.', col: "L'addition, s'il vous plaît", ex: ["On peut avoir l'addition, s'il vous plaît ?", 'Cho chúng tôi xin hoá đơn được không ạ?'] },
-    ],
-    dl: [
-      ['Vendeuse', 'Bonjour ! Vous désirez ?', 'Chào bạn! Bạn muốn mua gì ạ?'],
-      ['Linh', 'Bonjour madame. Je voudrais un kilo de tomates et du fromage, s’il vous plaît.', 'Chào bà. Cho cháu 1 ký cà chua và ít phô mai ạ.'],
-      ['Vendeuse', 'Très bien. Vous voulez des pommes aussi ?', 'Được rồi. Cháu có lấy thêm táo không?'],
-      ['Linh', 'Oui, j’en voudrais quatre, s’il vous plaît. C’est combien ?', 'Dạ có, cho cháu 4 quả ạ. Hết bao nhiêu tiền ạ?'],
-      ['Vendeuse', 'Ça fait huit euros cinquante. Vous payez par carte ?', 'Hết 8 euro 50. Cháu trả bằng thẻ à?'],
-      ['Linh', 'Non, en espèces. Merci beaucoup, au revoir !', 'Dạ không, tiền mặt ạ. Cảm ơn bà, chào bà ạ!'],
-    ],
-    s: [
-      ["Je voudrais un kilo de tomates, s'il vous plaît.", 'Cho tôi một ký cà chua ạ.'],
-      ["L'addition, s'il vous plaît.", 'Cho tôi xin hoá đơn ạ.'],
-      ["Tu veux des pommes ? — Oui, j'en veux trois.", 'Bạn lấy táo không? — Có, mình lấy 3 quả.'],
-    ],
-    gr: [
-      {
-        n: 'Mạo từ bộ phận (du, de la, de l’, des) → phủ định còn de',
-        fm: 'Khẳng định: du / de la / de l’ / des  |  Phủ định & Số lượng: pas de / un kilo de / beaucoup de',
-        p: 'Cực hay ra trong đề DELF A1: hễ có phủ định (pas) hoặc từ chỉ lượng (un kilo, un peu, beaucoup) thì bỏ hẳn du/de la/des, chỉ giữ de / d’.',
-        ex: [
-          ['Je bois du café mais je ne bois pas de lait.', 'Mình uống cà phê nhưng không uống sữa.'],
-        ],
-        pr: ['Điền mạo từ: Il mange ___ pain mais il ne mange pas ___ fromage.', 'du / de'],
-      },
-      {
-        n: 'Đại từ en (thay thế đồ ăn / số lượng)',
-        fm: "Chủ ngữ + en + động từ (+ số lượng)",
-        p: 'Thay cho danh từ đi sau du, de la, de l’, des hoặc số đếm để không lặp từ.',
-        ex: [
-          ["Vous avez des oranges ? — Oui, j'en ai deux kilos.", 'Chị có cam không? — Có, tôi có 2 ký.'],
-        ],
-        pr: ['Trả lời dùng en: Tu bois du thé ? — Oui, j’___ bois.', 'en'],
-      },
-    ],
-    phon: 'Phân biệt e cuối câm vs é cuối đọc rõ (ÉDITO p.52): dimanche, pâtisserie (e cuối câm) vs surgelé, supermarché (é cuối đọc rõ /e/).',
-    civ: 'Ở nhà hàng Pháp, nước lọc trong bình (une carafe d’eau) và bánh mì ăn kèm là MIỄN PHÍ! Tiền phục vụ đã tính sẵn trong hoá đơn.',
-    qz: [
-      { k: 'chon', q: 'Je bois ___ eau.', o: ['du', 'de la', "de l'"], a: 2, w: 'Eau mở đầu bằng nguyên âm → de l’.' },
-      { k: 'dien', q: "Điền từ: Je n'ai pas ___ lait.", a: 'de', w: 'Sau phủ định pas luôn dùng de.' },
-      { k: 'chon', q: 'Nous ___ (manger) du riz.', o: ['mangons', 'mangeons', 'mangez'], a: 1, w: 'Giữ chữ e trước -ons để đọc /ʒ/: nous mangeons.' },
-      { k: 'xep', q: 'Xếp thành câu: Cho tôi xin hoá đơn ạ.', s: "L'addition, s'il vous plaît.", o: ["s'il vous plaît.", "L'addition,"] },
-    ],
-    ess: ['Mạo từ bộ phận du / de la / de l’ / des → pas de', 'Đại từ en thay cho số lượng', 'Động từ manger (nous mangeons), boire, faire, acheter, payer'],
-    web: [['Flashcard giống le/la', './#the-tu'], ['Nghe gọi món (CO)', './#luyen-nghe'], ['Luyện nói gọi món', './#luyen-noi']],
+    "v": [],
+    "s": [],
+    "gr": [],
+    "qz": [],
+    "ess": []
   },
   {
-    n: 5,
-    d: '1/2/2027',
-    u: 'Unité 4',
-    t: "Les soldes, c'est parti !",
-    vi: 'Quần áo, màu sắc, mua sắm & thời tiết',
-    p: 61,
-    pEnd: 74,
-    scene: 'Bản gốc ÉDITO A1 (p.65): Hai người xem thời tiết mùa đông (–5°C, có gió) và buổi tối đi nhà hàng để chọn trang phục phù hợp.',
-    goal: [
-      'Mua quần áo, hỏi cỡ, chọn màu sắc, chất liệu và nói thời tiết',
-      'Dùng tính từ chỉ định (ce, cet, cette, ces) và hợp giống/số tính từ màu sắc',
-      'Dùng Tương lai gần (aller + V) và Quá khứ gần (venir de + V)',
+    "n": 5,
+    "u": "Unité 4",
+    "t": "Les soldes, c'est parti !",
+    "vi": "Quần áo, màu sắc, mua sắm & thời tiết",
+    "days": [
+      [
+        "Sách p.61–62: Ouverture & nghe hội thoại cửa hàng quần áo",
+        "Sách p.65, 71: Vocabulaire quần áo, màu sắc, chất liệu, thời tiết"
+      ],
+      [
+        "Sách p.63–64: Grammaire 1 (ce/cet/cette/ces, vị trí & hợp giống tính từ)",
+        "Giao tiếp: nghe và nhại hội thoại chọn đồ theo thời tiết"
+      ],
+      [
+        "Sách p.69: Grammaire 2 (futur proche, passé récent, venir)",
+        "Sách p.66: Phonétique (lược âm & nối âm [z], [n])"
+      ],
+      [
+        "Sách p.64–66, 70: Đọc quảng cáo giảm giá & dự báo thời tiết",
+        "Sách p.67: Civilisation (mùa giảm giá Les soldes tại Pháp)"
+      ],
+      [
+        "Flashcard SRS Unité 4 + Nghe số 70–99 + Chia động từ",
+        "Cahier Unité 4 + dò đáp án Corrigés"
+      ],
+      [
+        "Sách p.72–73: Atelier mua sắm + 2 đề nói Web",
+        "Sách p.74: L’essentiel — tự kiểm tra & ôn chỗ sai"
+      ]
     ],
-    days: [
-      ['Sách p.61–62: Ouverture & nghe hội thoại cửa hàng quần áo', 'Sách p.65, 71: Vocabulaire quần áo, màu sắc, chất liệu, thời tiết'],
-      ['Sách p.63–64: Grammaire 1 (ce/cet/cette/ces, vị trí & hợp giống tính từ)', 'Giao tiếp: nghe và nhại hội thoại chọn đồ theo thời tiết'],
-      ['Sách p.69: Grammaire 2 (futur proche, passé récent, venir)', 'Sách p.66: Phonétique (lược âm & nối âm [z], [n])'],
-      ['Sách p.64–66, 70: Đọc quảng cáo giảm giá & dự báo thời tiết', 'Sách p.67: Civilisation (mùa giảm giá Les soldes tại Pháp)'],
-      ['Flashcard SRS Unité 4 + Nghe số 70–99 + Chia động từ', 'Cahier Unité 4 + dò đáp án Corrigés'],
-      ['Sách p.72–73: Atelier mua sắm + 2 đề nói Web', 'Sách p.74: L’essentiel — tự kiểm tra & ôn chỗ sai'],
+    "dl": [
+      [
+        "L’homme",
+        "C’est l’heure… J’ai froid ! Il fait quel temps aujourd’hui ? Il y a du soleil, il fait beau… Mais pfiou ! Il fait –5° et il y a du vent !",
+        "Đến giờ rồi… Lạnh quá! Hôm nay trời thế nào nhỉ? Có nắng, trời đẹp… Nhưng ôi chao! Âm 5 độ và có gió!"
+      ],
+      [
+        "L’homme",
+        "Bon, c’est normal, c’est l’hiver. Qu’est-ce que je mets aujourd’hui ? Un costume gris en laine et mon manteau noir. C’est parfait !",
+        "Thôi bình thường mà, mùa đông đấy. Hôm nay mặc gì đây? Một bộ vest xám bằng len và áo khoác đen. Hoàn hảo!"
+      ],
+      [
+        "La femme",
+        "Qu’est-ce que je mets pour aller au restaurant ce soir ? Ma robe bleue ? Ma jupe rouge ? Je sais ! Ma petite robe jaune en coton, c’est idéal !",
+        "Tối nay đi nhà hàng mặc gì nhỉ? Váy xanh dương? Chân váy đỏ? Biết rồi! Chiếc váy vàng nhỏ bằng cotton, quá chuẩn!"
+      ],
+      [
+        "L’homme",
+        "Ah oui, elle te va bien ! Mais attention chérie, regarde le journal, il pleut ce soir.",
+        "À ừ, em mặc hợp lắm! Nhưng cẩn thận nhé em yêu, xem bản tin kìa, tối nay trời mưa đấy."
+      ]
     ],
-    v: [
-      { w: 'un manteau / un costume', pos: 'Danh từ (m)', vi: 'áo khoác dày / bộ vest', use: 'Chất liệu dùng giới từ en: en laine (bằng len), en coton (bằng cotton), en cuir (bằng da).', col: 'un manteau noir · un costume gris en laine', ex: ['Je mets mon manteau noir.', 'Mình mặc áo khoác đen.'] },
-      { w: 'une robe / une jupe', pos: 'Danh từ (f)', vi: 'váy liền / chân váy', use: 'Tính từ màu đứng SAU danh từ và hợp giống cái: une robe bleue, une jupe rouge.', col: 'une petite robe jaune en coton', ex: ['Ma petite robe jaune est idéale !', 'Chiếc váy vàng nhỏ của mình thật lý tưởng!'] },
-      { w: 'des chaussures (f)', pos: 'Danh từ số nhiều (f)', vi: 'giày dép', use: 'Cỡ giày dùng la pointure (khác cỡ quần áo là la taille).', col: 'Quelle est votre pointure ? · des chaussures noires', ex: ['Je fais du 38 en chaussures.', 'Mình đi giày cỡ 38.'] },
-      { w: 'il fait froid / il fait chaud', pos: 'Cụm thời tiết', vi: 'trời lạnh / trời nóng', use: 'Thời tiết tiếng Pháp dùng chủ ngữ giả il: il fait beau, il pleut (mưa), il y a du vent (có gió).', col: 'Il fait quel temps ? · Il fait –5°', ex: ['Il fait froid et il y a du vent !', 'Trời lạnh và có gió nữa!'] },
-      { w: "l'hiver / l'été", pos: 'Danh từ mùa (m)', vi: 'mùa đông / mùa hè', use: '3 mùa mở đầu nguyên âm dùng en (en hiver, en été, en automne); riêng mùa xuân dùng au printemps.', col: 'en hiver · en été · au printemps', ex: ['En janvier, c’est l’hiver.', 'Tháng Một là mùa đông.'] },
-    ],
-    dl: [
-      ['L’homme', 'C’est l’heure… J’ai froid ! Il fait quel temps aujourd’hui ? Il y a du soleil, il fait beau… Mais pfiou ! Il fait –5° et il y a du vent !', 'Đến giờ rồi… Lạnh quá! Hôm nay trời thế nào nhỉ? Có nắng, trời đẹp… Nhưng ôi chao! Âm 5 độ và có gió!'],
-      ['L’homme', 'Bon, c’est normal, c’est l’hiver. Qu’est-ce que je mets aujourd’hui ? Un costume gris en laine et mon manteau noir. C’est parfait !', 'Thôi bình thường mà, mùa đông đấy. Hôm nay mặc gì đây? Một bộ vest xám bằng len và áo khoác đen. Hoàn hảo!'],
-      ['La femme', 'Qu’est-ce que je mets pour aller au restaurant ce soir ? Ma robe bleue ? Ma jupe rouge ? Je sais ! Ma petite robe jaune en coton, c’est idéal !', 'Tối nay đi nhà hàng mặc gì nhỉ? Váy xanh dương? Chân váy đỏ? Biết rồi! Chiếc váy vàng nhỏ bằng cotton, quá chuẩn!'],
-      ['L’homme', 'Ah oui, elle te va bien ! Mais attention chérie, regarde le journal, il pleut ce soir.', 'À ừ, em mặc hợp lắm! Nhưng cẩn thận nhé em yêu, xem bản tin kìa, tối nay trời mưa đấy.'],
-    ],
-    s: [
-      ['Vous faites quelle taille ?', 'Bạn mặc cỡ nào?'],
-      ['Elle te va très bien !', 'Chiếc váy đó hợp với bạn lắm!'],
-      ['Je vais acheter ce manteau noir.', 'Mình sẽ mua cái áo khoác đen này.'],
-      ["Je viens d'arriver au magasin.", 'Mình vừa mới đến cửa hàng.'],
-    ],
-    gr: [
-      {
-        n: 'Chỉ định: ce, cet, cette, ces',
-        fm: 'ce (đực phụ âm) · cet (đực nguyên âm/h câm) · cette (cái) · ces (số nhiều)',
-        p: 'Đặt ngay trước danh từ thay cho mạo từ.',
-        ex: [
-          ['Ce manteau, cet hiver, cette robe, ces chaussures.', 'Áo khoác này, mùa đông này, chiếc váy này, đôi giày này.'],
-        ],
-        pr: ['Điền chỉ định: ___ pull est joli, ___ chaussures sont noires.', 'Ce / ces'],
-      },
-      {
-        n: 'Tương lai gần (Futur proche) & Quá khứ gần (Passé récent)',
-        fm: 'Sắp làm: aller + V nguyên mẫu  |  Vừa mới làm: venir de + V nguyên mẫu',
-        p: 'Hai thì cực kỳ hay dùng trong giao tiếp A1, không cần học bảng chia thì mới!',
-        ex: [
-          ['Je vais essayer cette jupe.', 'Mình sẽ thử chiếc chân váy này.'],
-          ['Il vient de sortir.', 'Anh ấy vừa mới ra ngoài.'],
-        ],
-        pr: ['Chia động từ venir: Nous ___ d’acheter un pull.', 'venons'],
-      },
-    ],
-    phon: 'Lược âm & nối âm (ÉDITO p.66): c’est l’hiver, j’ai froid, les‿soldes d’été, les‿vêtements en cuir.',
-    civ: 'Les soldes tại Pháp được nhà nước quy định lịch cố định 2 mùa/năm (tháng 1 và tháng 6–7), giảm giá mạnh từ 30% tới 70%.',
-    qz: [
-      { k: 'chon', q: '___ manteau est cher.', o: ['Ce', 'Cette', 'Ces'], a: 0, w: 'Un manteau giống đực phụ âm → Ce.' },
-      { k: 'dien', q: 'Hợp giống số tính từ: des chaussures ___ (noir).', a: 'noires', w: 'Chaussures giống cái số nhiều → noires.' },
-      { k: 'chon', q: 'Il ___ de partir. (vừa mới đi)', o: ['va', 'vient', 'fait'], a: 1, w: 'Passé récent dùng venir de.' },
-      { k: 'xep', q: 'Xếp thành câu: Hôm nay trời lạnh và có gió.', s: "Il fait froid et il y a du vent.", o: ['du vent.', 'Il fait', 'et', 'froid', 'il y a'] },
-    ],
-    ess: ['Quần áo, màu sắc, chất liệu (en laine/coton) & thời tiết', 'Chỉ định ce/cet/cette/ces & hợp giống tính từ', 'Tương lai gần (aller + V) & Quá khứ gần (venir de + V)'],
-    web: [['Flashcard mua sắm', './#the-tu'], ['Nghe số 70–99', './#luyen-so'], ['Chia Futur proche', './#chia-dong-tu']],
+    "v": [],
+    "s": [],
+    "gr": [],
+    "qz": [],
+    "ess": []
   },
   {
-    n: 6,
-    d: '8/2/2027',
-    u: 'Unité 5',
-    t: "C'est quoi le programme ?",
-    vi: 'Giờ giấc, sinh hoạt hằng ngày & hẹn đi chơi',
-    p: 75,
-    pEnd: 88,
-    scene: 'Bản gốc ÉDITO A1 (p.77): Lorraine hỏi giờ ngoài đường và bị trễ cuộc hẹn lúc 9h với ông Barbier; Rémi gọi điện hỏi cô đang ở đâu.',
-    goal: [
-      'Hỏi/nói giờ chính xác (et quart, et demie, moins le quart) và kể lịch sinh hoạt',
-      'Chia động từ phản thân (se lever, se coucher) và trạng từ tần suất (toujours, jamais)',
-      'Rủ đi chơi, nhận lời, từ chối (pouvoir, vouloir) và dùng câu mệnh lệnh',
+    "n": 6,
+    "u": "Unité 5",
+    "t": "C'est quoi le programme ?",
+    "vi": "Giờ giấc, sinh hoạt hằng ngày & hẹn đi chơi",
+    "days": [
+      [
+        "Sách p.75–76: Ouverture & nghe hội thoại trễ hẹn 9h",
+        "Sách p.79, 85: Vocabulaire sinh hoạt, việc nhà, thứ trong tuần"
+      ],
+      [
+        "Sách p.77–78: Grammaire 1 (động từ phản thân, tần suất)",
+        "Giao tiếp: nghe và nhại hội thoại gọi điện & chia việc nhà"
+      ],
+      [
+        "Sách p.83–84: Grammaire 2 (mệnh lệnh, pouvoir, vouloir)",
+        "Sách p.80: Phonétique (phân biệt [i]/[y] và [y]/[u])"
+      ],
+      [
+        "Sách p.80, 84: Đọc lịch trình & bài phỏng vấn chia việc nhà",
+        "Sách p.81: Civilisation (nhịp sống & cuối tuần của người Pháp)"
+      ],
+      [
+        "Flashcard SRS Unité 5 + Chia động từ phản thân",
+        "Cahier Unité 5 + dò đáp án Corrigés"
+      ],
+      [
+        "Sách p.86–87: Atelier kể 1 ngày + gọi điện rủ bạn",
+        "Sách p.88: L’essentiel — tự kiểm tra & ôn chỗ sai"
+      ]
     ],
-    days: [
-      ['Sách p.75–76: Ouverture & nghe hội thoại trễ hẹn 9h', 'Sách p.79, 85: Vocabulaire sinh hoạt, việc nhà, thứ trong tuần'],
-      ['Sách p.77–78: Grammaire 1 (động từ phản thân, tần suất)', 'Giao tiếp: nghe và nhại hội thoại gọi điện & chia việc nhà'],
-      ['Sách p.83–84: Grammaire 2 (mệnh lệnh, pouvoir, vouloir)', 'Sách p.80: Phonétique (phân biệt [i]/[y] và [y]/[u])'],
-      ['Sách p.80, 84: Đọc lịch trình & bài phỏng vấn chia việc nhà', 'Sách p.81: Civilisation (nhịp sống & cuối tuần của người Pháp)'],
-      ['Flashcard SRS Unité 5 + Chia động từ phản thân', 'Cahier Unité 5 + dò đáp án Corrigés'],
-      ['Sách p.86–87: Atelier kể 1 ngày + gọi điện rủ bạn', 'Sách p.88: L’essentiel — tự kiểm tra & ôn chỗ sai'],
+    "dl": [
+      [
+        "Lorraine",
+        "Pardon, monsieur, vous avez l’heure, s’il vous plaît ?",
+        "Xin lỗi ông, cho cháu hỏi mấy giờ rồi ạ?"
+      ],
+      [
+        "Un homme",
+        "Oui, il est neuf heures moins le quart.",
+        "Vâng, 9 giờ kém 15."
+      ],
+      [
+        "Lorraine",
+        "Ouh là là ! Je suis en retard ! Merci, monsieur !",
+        "Ôi trời ơi! Cháu trễ mất rồi! Cảm ơn ông ạ!"
+      ],
+      [
+        "Rémi",
+        "Allô ? Lorraine ? C’est Rémi. Tu es où ? Nous avons rendez-vous à 9 h avec M. Barbier !",
+        "Alô? Lorraine à? Rémi đây. Cậu đang ở đâu? Tụi mình có hẹn lúc 9h với ông Barbier đấy!"
+      ],
+      [
+        "Lorraine",
+        "Oui, oui je sais… Quelle heure il est ?",
+        "Ừ, ừ mình biết… Mấy giờ rồi?"
+      ],
+      [
+        "Rémi",
+        "Il est neuf heures cinq ! Et M. Barbier est toujours à l’heure !",
+        "9 giờ 5 rồi! Mà ông Barbier lúc nào cũng đúng giờ!"
+      ],
+      [
+        "Lorraine",
+        "Je vais arriver à neuf heures et quart. Tu peux préparer un café, il adore notre café !",
+        "Mình sẽ tới lúc 9 giờ 15. Cậu pha giúp ly cà phê nhé, ông ấy mê cà phê chỗ mình lắm!"
+      ]
     ],
-    v: [
-      { w: 'être en retard / à l’heure', pos: 'Cụm tính từ', vi: 'bị trễ giờ / đúng giờ', use: 'Rất hay gặp trong giao tiếp hẹn gặp và công sở.', col: 'Je suis en retard · toujours à l’heure', ex: ['M. Barbier est toujours à l’heure !', 'Ông Barbier lúc nào cũng đúng giờ!'] },
-      { w: 'se lever / se coucher', pos: 'Động từ phản thân', vi: 'thức dậy / đi ngủ', use: 'Chia kèm đại từ me, te, se, nous, vous, se. Chú ý dấu è ở je me lève.', col: 'se lever tôt · se coucher tard', ex: ['Je me lève à six heures et demie.', 'Mình dậy lúc 6 giờ rưỡi.'] },
-      { w: 'faire le ménage / la vaisselle / les courses', pos: 'Cụm việc nhà', vi: 'dọn nhà / rửa bát / đi chợ', use: 'Nhóm cụm cố định với faire (ÉDITO p.80).', col: 'faire la lessive (giặt đồ)', ex: ['Chez nous, on partage le ménage et les courses.', 'Ở nhà mình, mọi người chia nhau dọn nhà và đi chợ.'] },
-      { w: 'un rendez-vous', pos: 'Danh từ (m)', vi: 'cuộc hẹn', use: 'Đi với avoir (có hẹn) hoặc prendre (đặt lịch hẹn).', col: 'avoir rendez-vous à 9 h · prendre rendez-vous', ex: ['Nous avons rendez-vous à 9 heures.', 'Chúng ta có hẹn lúc 9 giờ.'] },
-      { w: 'toujours / souvent / ne … jamais', pos: 'Trạng từ tần suất', vi: 'luôn luôn / thường xuyên / không bao giờ', use: 'Đứng ngay sau động từ. Dùng ne… jamais thì KHÔNG thêm pas.', col: 'de temps en temps (thỉnh thoảng)', ex: ['Il ne regarde jamais la télé.', 'Anh ấy không bao giờ xem ti vi.'] },
-    ],
-    dl: [
-      ['Lorraine', 'Pardon, monsieur, vous avez l’heure, s’il vous plaît ?', 'Xin lỗi ông, cho cháu hỏi mấy giờ rồi ạ?'],
-      ['Un homme', 'Oui, il est neuf heures moins le quart.', 'Vâng, 9 giờ kém 15.'],
-      ['Lorraine', 'Ouh là là ! Je suis en retard ! Merci, monsieur !', 'Ôi trời ơi! Cháu trễ mất rồi! Cảm ơn ông ạ!'],
-      ['Rémi', 'Allô ? Lorraine ? C’est Rémi. Tu es où ? Nous avons rendez-vous à 9 h avec M. Barbier !', 'Alô? Lorraine à? Rémi đây. Cậu đang ở đâu? Tụi mình có hẹn lúc 9h với ông Barbier đấy!'],
-      ['Lorraine', 'Oui, oui je sais… Quelle heure il est ?', 'Ừ, ừ mình biết… Mấy giờ rồi?'],
-      ['Rémi', 'Il est neuf heures cinq ! Et M. Barbier est toujours à l’heure !', '9 giờ 5 rồi! Mà ông Barbier lúc nào cũng đúng giờ!'],
-      ['Lorraine', 'Je vais arriver à neuf heures et quart. Tu peux préparer un café, il adore notre café !', 'Mình sẽ tới lúc 9 giờ 15. Cậu pha giúp ly cà phê nhé, ông ấy mê cà phê chỗ mình lắm!'],
-    ],
-    s: [
-      ['Quelle heure est-il ? — Il est neuf heures moins le quart.', 'Mấy giờ rồi? — 9 giờ kém 15.'],
-      ['Je me lève à 6 h 30 et je me couche à 23 h.', 'Mình dậy lúc 6h30 và ngủ lúc 23h.'],
-      ['Tu es libre samedi ? — Désolé, je ne peux pas.', 'Thứ Bảy bạn rảnh không? — Tiếc quá mình không đi được.'],
-    ],
-    gr: [
-      {
-        n: 'Động từ phản thân (Verbes pronominaux)',
-        fm: 'je me + V · tu te + V · il/elle se + V · nous nous + V · vous vous + V · ils/elles se + V',
-        p: 'Phủ định: kẹp cả đại từ phản thân và động từ giữa ne… pas (Je ne me lève pas tôt).',
-        ex: [
-          ['Elle se douche le matin.', 'Cô ấy tắm vào buổi sáng.'],
-        ],
-        pr: ['Chia se lever: Vous ___ à quelle heure ?', 'vous levez'],
-      },
-      {
-        n: 'Câu mệnh lệnh (Impératif)',
-        fm: 'Bỏ chủ ngữ (tu / nous / vous). Nhóm -er ngôi tu bỏ -s: Regarde ! Écoutez !',
-        p: 'Dùng để nhắc nhở, đề nghị, chỉ đường.',
-        ex: [
-          ['Prépare un café ! Écoutez bien !', 'Pha một ly cà phê đi! Hãy nghe kỹ nhé!'],
-        ],
-        pr: ['Đổi sang mệnh lệnh ngôi tu: Tu regardes → ___ !', 'Regarde'],
-      },
-    ],
-    phon: 'Cặp âm [i] / [y] / [u] (ÉDITO p.80): giữ lưỡi ở vị trí "i" rồi chu môi thật tròn sẽ ra /y/ (tu, rue, salut).',
-    civ: 'Tuần làm việc tại Pháp là 35 giờ. Trong bài phỏng vấn ÉDITO p.80, việc chia sẻ việc nhà (partager les tâches ménagères) là chủ đề xã hội quen thuộc.',
-    qz: [
-      { k: 'dien', q: 'Điền động từ phản thân: Je ___ (se lever) à 6 heures.', a: 'me lève', w: 'Je me lève.' },
-      { k: 'chon', q: '8 giờ 45 nói theo kiểu kém giờ là gì?', o: ['Il est huit heures et quart.', 'Il est neuf heures moins le quart.', 'Il est neuf heures et demie.'], a: 1, w: '8h45 = 9 giờ kém 15 (neuf heures moins le quart).' },
-      { k: 'chon', q: 'Phủ định với jamais: Il regarde la télé.', o: ['Il ne regarde pas jamais la télé.', 'Il ne regarde jamais la télé.', 'Il jamais regarde la télé.'], a: 1, w: 'Không dùng pas khi đã có jamais.' },
-      { k: 'xep', q: 'Xếp thành câu: Hôm nay mình bị trễ giờ.', s: "Je suis en retard aujourd'hui.", o: ["aujourd'hui.", 'en retard', 'Je', 'suis'] },
-    ],
-    ess: ['Cách nói giờ (et quart, et demie, moins le quart)', 'Động từ phản thân & trạng từ tần suất (ne… jamais)', 'Câu mệnh lệnh & pouvoir / vouloir'],
-    web: [['Chia động từ phản thân', './#chia-dong-tu'], ['Nghe hiểu DELF A1', './#luyen-nghe'], ['Đọc hiểu A1', './#doc-hieu']],
+    "v": [],
+    "s": [],
+    "gr": [],
+    "qz": [],
+    "ess": []
   },
   {
-    n: 7,
-    d: '15/2/2027',
-    u: 'Unité 6',
-    t: 'Félicitations !',
-    vi: 'Gia đình, ngoại hình, sự kiện & Passé composé (avoir)',
-    p: 89,
-    pEnd: 102,
-    scene: 'Bản gốc ÉDITO A1 (p.93): Tin nhắn thoại chúc mừng Stéphanie và Bruno vừa sinh em bé Armel từ mẹ, ông nội và người bạn thân Jérémie.',
-    goal: [
-      'Giới thiệu gia đình, chúc mừng sự kiện, tả ngoại hình và tính cách',
-      'Dùng trọn bộ tính từ sở hữu (mon/ma/mes → leur/leurs) và C’est / Il est',
-      'Kể việc đã xảy ra bằng Passé composé với trợ động từ avoir',
+    "n": 7,
+    "u": "Unité 6",
+    "t": "Félicitations !",
+    "vi": "Gia đình, ngoại hình, sự kiện & Passé composé (avoir)",
+    "days": [
+      [
+        "Sách p.89–90: Ouverture & nghe 3 tin nhắn thoại chúc mừng em bé",
+        "Sách p.93, 99: Vocabulaire gia đình, ngoại hình, tính cách"
+      ],
+      [
+        "Sách p.91–92: Grammaire 1 (tính từ sở hữu, C’est / Il est)",
+        "Giao tiếp: nghe và nhại hội thoại chúc mừng & tả người"
+      ],
+      [
+        "Sách p.97: Grammaire 2 (Passé composé với avoir)",
+        "Sách p.94: Phonétique (3 nguyên âm mũi /ɑ̃, ɔ̃, ɛ̃/)"
+      ],
+      [
+        "Sách p.92–94, 98: Đọc thiệp báo hỷ (faire-part) & bài báo gia đình",
+        "Sách p.95: Civilisation (gia đình Pháp & thiệp faire-part)"
+      ],
+      [
+        "Flashcard SRS Unité 6 + Chia Passé composé với avoir",
+        "Cahier Unité 6 + dò đáp án Corrigés"
+      ],
+      [
+        "Sách p.100–101: Atelier kể chuyện gia đình + 2 đề nói Web",
+        "Sách p.102: L’essentiel — tự kiểm tra & ôn chỗ sai"
+      ]
     ],
-    days: [
-      ['Sách p.89–90: Ouverture & nghe 3 tin nhắn thoại chúc mừng em bé', 'Sách p.93, 99: Vocabulaire gia đình, ngoại hình, tính cách'],
-      ['Sách p.91–92: Grammaire 1 (tính từ sở hữu, C’est / Il est)', 'Giao tiếp: nghe và nhại hội thoại chúc mừng & tả người'],
-      ['Sách p.97: Grammaire 2 (Passé composé với avoir)', 'Sách p.94: Phonétique (3 nguyên âm mũi /ɑ̃, ɔ̃, ɛ̃/)'],
-      ['Sách p.92–94, 98: Đọc thiệp báo hỷ (faire-part) & bài báo gia đình', 'Sách p.95: Civilisation (gia đình Pháp & thiệp faire-part)'],
-      ['Flashcard SRS Unité 6 + Chia Passé composé với avoir', 'Cahier Unité 6 + dò đáp án Corrigés'],
-      ['Sách p.100–101: Atelier kể chuyện gia đình + 2 đề nói Web', 'Sách p.102: L’essentiel — tự kiểm tra & ôn chỗ sai'],
+    "dl": [
+      [
+        "Maman",
+        "Stéphanie, c’est maman ! Nous avons reçu le faire-part, il est très joli ! Oh là là, je suis grand-mère, je suis si heureuse !",
+        "Stéphanie ơi, mẹ đây! Bố mẹ nhận được thiệp báo tin rồi, đẹp lắm! Ôi trời, mẹ lên chức bà ngoại rồi, hạnh phúc quá!"
+      ],
+      [
+        "Maman",
+        "Mais j’ai téléphoné à tante Odile et oncle Bernard, ils n’ont pas reçu ton faire-part ! Tu as oublié ?",
+        "Nhưng mẹ gọi cho cô Odile và chú Bernard thì họ chưa nhận được thiệp! Con quên à?"
+      ],
+      [
+        "Papi",
+        "Bruno, c’est papi ! Un bébé, quelle bonne nouvelle ! Bravo ! Ta grand-mère est très contente. Nous sommes très fiers !",
+        "Bruno ơi, ông nội đây! Có em bé rồi, tin vui quá! Chúc mừng nhé! Bà cháu vui lắm. Ông bà rất tự hào!"
+      ],
+      [
+        "Jérémie",
+        "Salut Bruno, c’est Jérémie. Merci pour le faire-part, et félicitations ! J’espère que vous avez pris des photos d’Armel !",
+        "Chào Bruno, Jérémie đây. Cảm ơn tấm thiệp và chúc mừng nhé! Hy vọng hai cậu đã chụp nhiều ảnh bé Armel!"
+      ]
     ],
-    v: [
-      { w: 'un faire-part', pos: 'Danh từ (m)', vi: 'thiệp báo tin vui (cưới, sinh con)', use: 'Từ văn hoá đặc trưng của Pháp khi báo tin kết hôn hoặc sinh em bé.', col: 'envoyer / recevoir un faire-part', ex: ['Nous avons reçu le faire-part, il est très joli !', 'Bố mẹ đã nhận được thiệp báo tin, đẹp lắm!'] },
-      { w: 'la grand-mère / le grand-père', pos: 'Danh từ gia đình', vi: 'bà / ông (gọi thân mật: mamie / papi)', use: 'Số nhiều: les grands-parents.', col: 'fier / fière de (tự hào về)', ex: ['Ta grand-mère est très contente !', 'Bà cháu vui lắm!'] },
-      { w: 'la tante / l’oncle', pos: 'Danh từ gia đình', vi: 'cô, dì / chú, bác', use: 'Thường đi kèm tên riêng: tante Odile, oncle Bernard.', col: 'le cousin / la cousine', ex: ['J’ai téléphoné à tante Odile.', 'Mẹ đã gọi điện cho cô Odile.'] },
-      { w: 'heureux / heureuse', pos: 'Tính từ', vi: 'hạnh phúc', use: 'Đuôi -eux đổi sang giống cái thành -euse.', col: 'être si heureux / heureuse', ex: ['Je suis grand-mère, je suis si heureuse !', 'Mẹ lên chức bà ngoại rồi, hạnh phúc quá!'] },
-      { w: 'marié(e) / célibataire', pos: 'Tính từ tình trạng', vi: 'đã kết hôn / độc thân', use: 'Célibataire dùng chung cho cả nam và nữ.', col: 'un vieil ami célibataire', ex: ['C’est Jérémie, ton vieil ami célibataire.', 'Jérémie đây, cậu bạn cũ độc thân của cậu.'] },
-      { w: 'Félicitations ! / Bravo !', pos: 'Thán từ chúc mừng', vi: 'Chúc mừng! / Giỏi lắm!', use: 'Dùng khi có tin vui (đám cưới, sinh em bé, đỗ kỳ thi).', col: 'Quelle bonne nouvelle !', ex: ['Un bébé, quelle bonne nouvelle ! Félicitations !', 'Có em bé rồi, tin vui quá! Chúc mừng nhé!'] },
-    ],
-    dl: [
-      ['Maman', 'Stéphanie, c’est maman ! Nous avons reçu le faire-part, il est très joli ! Oh là là, je suis grand-mère, je suis si heureuse !', 'Stéphanie ơi, mẹ đây! Bố mẹ nhận được thiệp báo tin rồi, đẹp lắm! Ôi trời, mẹ lên chức bà ngoại rồi, hạnh phúc quá!'],
-      ['Maman', 'Mais j’ai téléphoné à tante Odile et oncle Bernard, ils n’ont pas reçu ton faire-part ! Tu as oublié ?', 'Nhưng mẹ gọi cho cô Odile và chú Bernard thì họ chưa nhận được thiệp! Con quên à?'],
-      ['Papi', 'Bruno, c’est papi ! Un bébé, quelle bonne nouvelle ! Bravo ! Ta grand-mère est très contente. Nous sommes très fiers !', 'Bruno ơi, ông nội đây! Có em bé rồi, tin vui quá! Chúc mừng nhé! Bà cháu vui lắm. Ông bà rất tự hào!'],
-      ['Jérémie', 'Salut Bruno, c’est Jérémie. Merci pour le faire-part, et félicitations ! J’espère que vous avez pris des photos d’Armel !', 'Chào Bruno, Jérémie đây. Cảm ơn tấm thiệp và chúc mừng nhé! Hy vọng hai cậu đã chụp nhiều ảnh bé Armel!'],
-    ],
-    s: [
-      ['Voici ma famille. Mon amie s’appelle Claire.', 'Đây là gia đình mình. Bạn nữ mình tên Claire.'],
-      ['C’est une étudiante. Elle est très gentille.', 'Đó là một sinh viên. Cô ấy rất tốt bụng.'],
-      ['Hier, j’ai téléphoné à ma mère et j’ai pris des photos.', 'Hôm qua mình đã gọi cho mẹ và chụp ảnh.'],
-    ],
-    gr: [
-      {
-        n: 'Passé composé với avoir (Quá khứ kể sự việc)',
-        fm: 'avoir (ai, as, a, avons, avez, ont) + Quá khứ phân từ (PP)',
-        p: 'Nhóm -er → -é (téléphoné, oublié). Một số bất quy tắc xuất hiện ngay trong bài: recevoir → reçu, écrire → écrit, pouvoir → pu, prendre → pris, faire → fait.',
-        ex: [
-          ['Nous avons reçu le faire-part.', 'Chúng tôi đã nhận được thiệp.'],
-          ["Ils n'ont pas reçu le message.", 'Họ chưa nhận được tin nhắn.'],
-        ],
-        pr: ['Chia Passé composé: Hier, nous ___ (manger) au restaurant.', 'avons mangé'],
-      },
-      {
-        n: 'Tính từ sở hữu & C’est vs Il/Elle est',
-        fm: 'ma/ta/sa → mon/ton/son trước nguyên âm (mon amie)  |  C’est + danh từ / Il est + tính từ',
-        p: 'Lỗi rất hay gặp của người Việt là nói "ma amie" (sai!) hoặc "Elle est une étudiante" (sai! Phải là C’est une étudiante).',
-        ex: [
-          ['C’est ma grande sœur. Elle est souriante.', 'Đó là chị gái mình. Chị ấy hay cười.'],
-        ],
-        pr: ['Chọn đúng: ___ un bon médecin. (C’est / Il est)', "C'est"],
-      },
-    ],
-    phon: '3 nguyên âm mũi (ÉDITO p.94): /ɑ̃/ (tante, enfant), /ɔ̃/ (oncle, bon), /ɛ̃/ (cousin, pain) — luyện bằng file MP3 chuẩn trên Web.',
-    civ: 'Ở Pháp, khi sinh con hoặc kết hôn, gia đình thường gửi thiệp giấy "faire-part" cho họ hàng và bạn bè kèm ảnh em bé.',
-    qz: [
-      { k: 'chon', q: '___ amie (bạn nữ của tôi)', o: ['Ma', 'Mon', 'Mes'], a: 1, w: 'Amie mở đầu bằng nguyên âm → mon amie.' },
-      { k: 'dien', q: 'Chia Passé composé: Hier, j’___ (téléphoner) à ma tante.', a: 'ai téléphoné', w: 'téléphoner nhóm -er → ai téléphoné.' },
-      { k: 'chon', q: '___ une étudiante.', o: ['Elle est', "C'est", 'Il est'], a: 1, w: 'Có mạo từ une đứng sau → dùng C’est.' },
-      { k: 'xep', q: 'Xếp thành câu: Chúng tôi đã nhận được thiệp.', s: 'Nous avons reçu le faire-part.', o: ['le faire-part.', 'avons', 'Nous', 'reçu'] },
-    ],
-    ess: ['Tính từ sở hữu (đặc biệt mon amie)', 'Passé composé với avoir (nhóm -er & reçu, pris, fait, pu)', 'Phân biệt C’est + danh từ vs Il/Elle est + tính từ/nghề'],
-    web: [['Chia Passé composé', './#chia-dong-tu'], ['Flashcard gia đình', './#the-tu'], ['Phát âm 3 âm mũi', './#p8-am']],
+    "v": [],
+    "s": [],
+    "gr": [],
+    "qz": [],
+    "ess": []
   },
   {
-    n: 8,
-    d: '22/2/2027',
-    u: 'Unité 7',
-    t: 'Chez moi',
-    vi: 'Nhà cửa, đồ đạc, nội quy & đại từ COD / y',
-    p: 103,
-    pEnd: 116,
-    scene: 'Bản gốc ÉDITO A1 (p.105): Nicolas gọi khoe với Émilie về căn hộ 110 m², 5 phòng mới thuê cùng Céline ở Lyon.',
-    goal: [
-      'Tả căn hộ, diện tích, các phòng, đồ đạc và vị trí đồ vật',
-      'Nói sự cố trong nhà và nội quy (Il faut, Il est interdit de)',
-      'Dùng đại từ trực tiếp COD (le, la, l’, les) và đại từ y chỉ nơi chốn',
+    "n": 8,
+    "u": "Unité 7",
+    "t": "Chez moi",
+    "vi": "Nhà cửa, đồ đạc, nội quy & đại từ COD / y",
+    "days": [
+      [
+        "Sách p.103–104: Ouverture & nghe hội thoại Nicolas chuyển nhà mới",
+        "Sách p.107, 113: Vocabulaire các phòng, đồ đạc, giới từ vị trí"
+      ],
+      [
+        "Sách p.105–106: Grammaire 1 (il y a / pas de, giới từ, COD)",
+        "Giao tiếp: nghe và nhại hội thoại tả nhà & báo sự cố"
+      ],
+      [
+        "Sách p.111–112: Grammaire 2 (đại từ y, Il faut / Il est interdit de)",
+        "Sách p.108: Phonétique (phân biệt [f]/[v] và [b]/[v])"
+      ],
+      [
+        "Sách p.106–108, 112: Đọc tin cho thuê nhà & nội quy chung cư",
+        "Sách p.109: Civilisation (nhà ở & ở ghép colocation tại Pháp)"
+      ],
+      [
+        "Flashcard SRS Unité 7 (nhà cửa) + Đọc hiểu thuê nhà",
+        "Cahier Unité 7 + dò đáp án Corrigés"
+      ],
+      [
+        "Sách p.114–115: Atelier tả căn hộ mơ ước + 2 đề nói Web",
+        "Sách p.116: L’essentiel — tự kiểm tra & ôn chỗ sai"
+      ]
     ],
-    days: [
-      ['Sách p.103–104: Ouverture & nghe hội thoại Nicolas chuyển nhà mới', 'Sách p.107, 113: Vocabulaire các phòng, đồ đạc, giới từ vị trí'],
-      ['Sách p.105–106: Grammaire 1 (il y a / pas de, giới từ, COD)', 'Giao tiếp: nghe và nhại hội thoại tả nhà & báo sự cố'],
-      ['Sách p.111–112: Grammaire 2 (đại từ y, Il faut / Il est interdit de)', 'Sách p.108: Phonétique (phân biệt [f]/[v] và [b]/[v])'],
-      ['Sách p.106–108, 112: Đọc tin cho thuê nhà & nội quy chung cư', 'Sách p.109: Civilisation (nhà ở & ở ghép colocation tại Pháp)'],
-      ['Flashcard SRS Unité 7 (nhà cửa) + Đọc hiểu thuê nhà', 'Cahier Unité 7 + dò đáp án Corrigés'],
-      ['Sách p.114–115: Atelier tả căn hộ mơ ước + 2 đề nói Web', 'Sách p.116: L’essentiel — tự kiểm tra & ôn chỗ sai'],
+    "dl": [
+      [
+        "Nicolas",
+        "Salut Émilie, c’est Nicolas.",
+        "Chào Émilie, Nicolas đây."
+      ],
+      [
+        "Émilie",
+        "Nicolas ! Ça fait plaisir. Comment tu vas ?",
+        "Nicolas! Vui quá. Cậu khoẻ không?"
+      ],
+      [
+        "Nicolas",
+        "Très bien, je viens de déménager !",
+        "Khoẻ lắm, mình vừa mới chuyển nhà!"
+      ],
+      [
+        "Émilie",
+        "Ah bon, tu habites où maintenant ?",
+        "Thật á, giờ cậu ở đâu?"
+      ],
+      [
+        "Nicolas",
+        "Je suis toujours à Lyon, on a loué un appartement avec Céline. Je l’adore !",
+        "Mình vẫn ở Lyon, bọn mình vừa thuê một căn hộ với Céline. Mình mê nó lắm!"
+      ],
+      [
+        "Émilie",
+        "Sympa ! Et quelle est la superficie ? Il y a combien de pièces ?",
+        "Thích thế! Diện tích bao nhiêu? Có mấy phòng?"
+      ],
+      [
+        "Nicolas",
+        "Il fait 110 m². Cinq pièces : un salon avec une cuisine ouverte, un bureau et trois chambres.",
+        "Rộng 110 m². Năm phòng: phòng khách liền bếp mở, một phòng làm việc và ba phòng ngủ."
+      ]
     ],
-    v: [
-      { w: 'déménager / louer', pos: 'Động từ nhóm 1', vi: 'chuyển nhà / thuê nhà', use: 'Đi với căn hộ/nhà: louer un appartement.', col: 'je viens de déménager · louer un studio', ex: ['On a loué un appartement à Lyon.', 'Bọn mình đã thuê một căn hộ ở Lyon.'] },
-      { w: 'une pièce / la superficie', pos: 'Danh từ (f)', vi: 'căn phòng / diện tích', use: 'Ở Pháp, căn hộ T2/T3 tính theo số pièces (phòng ngủ + phòng khách, không tính bếp và nhà tắm).', col: 'Il y a combien de pièces ? · faire 110 m²', ex: ['Il est grand, il fait 110 m².', 'Nó rộng lắm, diện tích 110 mét vuông.'] },
-      { w: 'le salon / la cuisine / la salle de bains', pos: 'Các phòng trong nhà', vi: 'phòng khách / bếp / phòng tắm', use: 'Chú ý: salle de bains thường có s ở bains.', col: 'une cuisine ouverte · une chambre d’amis', ex: ['Il y a un salon avec une cuisine ouverte.', 'Có một phòng khách liền bếp mở.'] },
-      { w: 'sur / sous / dans / devant / derrière', pos: 'Giới từ chỉ chỗ', vi: 'trên / dưới / trong / trước / sau', use: 'Thêm à côté de (bên cạnh), en face de (đối diện).', col: 'à côté de la fenêtre · sous la table', ex: ['Le chat est sous la table.', 'Con mèo ở dưới cái bàn.'] },
-      { w: 'il faut / il est interdit de', pos: 'Cụm quy định', vi: 'cần phải / bị cấm', use: 'Cả hai đều cộng với động từ nguyên mẫu.', col: 'Il faut ranger · Il est interdit de fumer', ex: ['Il est interdit de faire du bruit après 22 h.', 'Cấm làm ồn sau 22 giờ.'] },
-    ],
-    dl: [
-      ['Nicolas', 'Salut Émilie, c’est Nicolas.', 'Chào Émilie, Nicolas đây.'],
-      ['Émilie', 'Nicolas ! Ça fait plaisir. Comment tu vas ?', 'Nicolas! Vui quá. Cậu khoẻ không?'],
-      ['Nicolas', 'Très bien, je viens de déménager !', 'Khoẻ lắm, mình vừa mới chuyển nhà!'],
-      ['Émilie', 'Ah bon, tu habites où maintenant ?', 'Thật á, giờ cậu ở đâu?'],
-      ['Nicolas', 'Je suis toujours à Lyon, on a loué un appartement avec Céline. Je l’adore !', 'Mình vẫn ở Lyon, bọn mình vừa thuê một căn hộ với Céline. Mình mê nó lắm!'],
-      ['Émilie', 'Sympa ! Et quelle est la superficie ? Il y a combien de pièces ?', 'Thích thế! Diện tích bao nhiêu? Có mấy phòng?'],
-      ['Nicolas', 'Il fait 110 m². Cinq pièces : un salon avec une cuisine ouverte, un bureau et trois chambres.', 'Rộng 110 m². Năm phòng: phòng khách liền bếp mở, một phòng làm việc và ba phòng ngủ.'],
-    ],
-    s: [
-      ["On a loué un appartement. Je l'adore !", 'Bọn mình thuê một căn hộ. Mình mê nó lắm!'],
-      ["Il n'y a pas de frigo dans la cuisine.", 'Trong bếp không có tủ lạnh.'],
-      ["Tu vas au salon ? — Oui, j'y vais.", 'Bạn ra phòng khách à? — Ừ, mình ra đó đây.'],
-    ],
-    gr: [
-      {
-        n: 'Đại từ trực tiếp COD (le, la, l’, les) & Đại từ y',
-        fm: 'COD thay cho người/vật: le, la, l’, les  |  y thay cho nơi chốn (à/dans/en…)',
-        p: 'Đứng ngay TRƯỚC động từ đang chia (hoặc trước động từ nguyên mẫu nếu có 2 động từ: On va la peindre).',
-        ex: [
-          ['Cet appartement ? Je l’adore !', 'Căn hộ này à? Mình mê nó lắm!'],
-          ["Tu habites à Lyon ? — Oui, j'y habite.", 'Cậu sống ở Lyon à? — Ừ, mình sống ở đó.'],
-        ],
-        pr: ['Thay "la salle de bains" bằng đại từ: On va peindre la salle de bains → On va ___ peindre.', 'la'],
-      },
-    ],
-    phon: 'Phân biệt [f]/[v] (răng trên chạm môi dưới) và [b]/[v] (b ngậm hai môi, v chạm răng-môi).',
-    civ: 'Ở Pháp, tin cho thuê nhà ghi T1 (studio), T2 (1 phòng ngủ + 1 phòng khách), T3 (2 phòng ngủ + 1 phòng khách).',
-    qz: [
-      { k: 'chon', q: "Il n'y a pas ___ frigo.", o: ['un', 'du', 'de'], a: 2, w: 'Sau il n’y a pas luôn là de.' },
-      { k: 'dien', q: 'Thay "les clés": Les clés ? Je ___ ai.', a: 'les', w: 'Les clés số nhiều → les.' },
-      { k: 'chon', q: "Tu vas à Lyon ? — Oui, j'___ vais.", o: ['en', 'y', 'le'], a: 1, w: 'Thay cho nơi chốn à Lyon → y.' },
-      { k: 'xep', q: 'Xếp thành câu: Mình vừa mới chuyển nhà!', s: 'Je viens de déménager !', o: ['déménager !', 'de', 'Je', 'viens'] },
-    ],
-    ess: ['Từ vựng căn hộ, diện tích, đồ đạc & giới từ vị trí', 'Đại từ COD (le, la, l’, les) & đại từ nơi chốn y', 'Nội quy: Il faut + V / Il est interdit de + V'],
-    web: [['Flashcard nhà cửa', './#the-tu'], ['Đọc hiểu thuê nhà', './#doc-hieu'], ['Ngữ pháp A1', './#ngu-phap']],
+    "v": [],
+    "s": [],
+    "gr": [],
+    "qz": [],
+    "ess": []
   },
   {
-    n: 9,
-    d: '1/3/2027',
-    u: 'Unité 8',
-    t: 'Bonnes vacances !',
-    vi: 'Du lịch, đặt vé SNCF, so sánh & Passé composé (être)',
-    p: 117,
-    pEnd: 130,
-    scene: 'Bản gốc ÉDITO A1 (p.119): Hai vợ chồng lên trang web SNCF đặt vé tàu khứ hồi Paris – Brest, chọn ngày đi/về và so sánh giờ tàu.',
-    goal: [
-      'Đặt vé tàu/máy bay, đặt phòng khách sạn và viết bưu thiếp du lịch',
-      'So sánh tính từ (plus / moins / aussi … que; mieux / pire) và chia choisir, partir',
-      'Chia Passé composé với être (hợp giống số) & dùng c’était, il y avait',
+    "n": 9,
+    "u": "Unité 8",
+    "t": "Bonnes vacances !",
+    "vi": "Du lịch, đặt vé SNCF, so sánh & Passé composé (être)",
+    "days": [
+      [
+        "Sách p.117–118: Ouverture & nghe hội thoại đặt vé SNCF Paris–Brest",
+        "Sách p.121, 127: Vocabulaire du lịch, sân bay, khách sạn, cảm xúc"
+      ],
+      [
+        "Sách p.119–120: Grammaire 1 (so sánh tính từ, choisir, partir)",
+        "Giao tiếp: nghe và nhại hội thoại đặt vé & chọn giờ tàu"
+      ],
+      [
+        "Sách p.125: Grammaire 2 (Passé composé với être; c’était, il y avait)",
+        "Sách p.122: Phonétique (ngữ điệu cảm thán & nối âm)"
+      ],
+      [
+        "Sách p.120–122, 126: Đọc bưu thiếp & bài sân bay Roissy-CDG",
+        "Sách p.123: Civilisation (kỳ nghỉ hè tại Pháp)"
+      ],
+      [
+        "Chia Passé composé với être + Luyện viết bưu thiếp",
+        "Cahier Unité 8 + dò đáp án Corrigés"
+      ],
+      [
+        "Sách p.128–129: Atelier đặt vé + viết bưu thiếp 40–50 từ",
+        "Sách p.130: L’essentiel — tự kiểm tra & ôn chỗ sai"
+      ]
     ],
-    days: [
-      ['Sách p.117–118: Ouverture & nghe hội thoại đặt vé SNCF Paris–Brest', 'Sách p.121, 127: Vocabulaire du lịch, sân bay, khách sạn, cảm xúc'],
-      ['Sách p.119–120: Grammaire 1 (so sánh tính từ, choisir, partir)', 'Giao tiếp: nghe và nhại hội thoại đặt vé & chọn giờ tàu'],
-      ['Sách p.125: Grammaire 2 (Passé composé với être; c’était, il y avait)', 'Sách p.122: Phonétique (ngữ điệu cảm thán & nối âm)'],
-      ['Sách p.120–122, 126: Đọc bưu thiếp & bài sân bay Roissy-CDG', 'Sách p.123: Civilisation (kỳ nghỉ hè tại Pháp)'],
-      ['Chia Passé composé với être + Luyện viết bưu thiếp', 'Cahier Unité 8 + dò đáp án Corrigés'],
-      ['Sách p.128–129: Atelier đặt vé + viết bưu thiếp 40–50 từ', 'Sách p.130: L’essentiel — tự kiểm tra & ôn chỗ sai'],
+    "dl": [
+      [
+        "L’homme",
+        "Bon, je suis sur le site de la SNCF. Aller-retour… Départ : Paris, arrivée : Brest. Date de départ ?",
+        "Rồi, anh đang vào trang SNCF. Khứ hồi… Đi từ Paris, đến Brest. Ngày đi là ngày nào?"
+      ],
+      [
+        "La femme",
+        "Le 23 octobre. Et le retour, le 30 octobre.",
+        "Ngày 23 tháng 10. Còn ngày về là 30 tháng 10."
+      ],
+      [
+        "L’homme",
+        "Il y a trois trains le matin : 5 h 30, 7 h 50 et 10 h 10. À quelle heure tu veux partir ?",
+        "Có 3 chuyến tàu sáng: 5h30, 7h50 và 10h10. Em muốn đi lúc mấy giờ?"
+      ],
+      [
+        "La femme",
+        "Oh là là ! 7 h 50, c’est tôt. 5 h 30, c’est pire ! 10 h 10 c’est mieux : on arrive vers 14 heures à Brest.",
+        "Ôi trời! 7h50 sớm quá. 5h30 còn tệ hơn! 10h10 tốt hơn: mình đến Brest tầm 14 giờ."
+      ],
+      [
+        "L’homme",
+        "Et pour le retour : 14 h, 16 h 50 ou 18 h. Qu’est-ce que tu préfères ?",
+        "Còn chiều về: 14h, 16h50 hay 18h. Em thích chuyến nào hơn?"
+      ],
+      [
+        "La femme",
+        "J’aime mieux partir à 14 h.",
+        "Em thích đi lúc 14h hơn."
+      ],
+      [
+        "L’homme",
+        "Ok, 14 h c’est bien. Voilà, c’est réservé, on a les billets !",
+        "Ok, 14h đẹp đấy. Xong rồi, đã đặt chỗ, có vé rồi!"
+      ]
     ],
-    v: [
-      { w: 'un aller-retour / un aller simple', pos: 'Danh từ (m)', vi: 'vé khứ hồi / vé một chiều', use: 'Dùng khi mua vé tàu SNCF hoặc vé máy bay.', col: 'réserver un aller-retour pour Brest', ex: ['Aller-retour : départ Paris, arrivée Brest.', 'Vé khứ hồi: khởi hành Paris, đến Brest.'] },
-      { w: 'le départ / le retour / l’arrivée', pos: 'Danh từ du lịch', vi: 'lúc đi / lúc về / lúc đến', use: 'Xuất hiện trên mọi vé tàu, vé máy bay và đề đọc hiểu DELF A1.', col: 'date de départ · date de retour', ex: ['Date de départ : le 23 octobre.', 'Ngày khởi hành: 23 tháng 10.'] },
-      { w: 'tôt / tard', pos: 'Trạng từ thời gian', vi: 'sớm / muộn', use: '7 h 50, c’est tôt! (7h50 sớm quá!).', col: 'partir tôt · arriver tard', ex: ['7 h 50, c’est tôt. 10 h 10, c’est mieux !', '7h50 sớm quá. 10h10 ổn hơn!'] },
-      { w: 'mieux / pire', pos: 'So sánh đặc biệt', vi: 'tốt hơn / tệ hơn', use: 'C’est mieux (tốt hơn), c’est pire (tệ hơn), j’aime mieux (mình thích hơn).', col: '5 h 30, c’est pire · 10 h 10, c’est mieux', ex: ['J’aime mieux partir à 14 heures.', 'Mình thích đi lúc 14 giờ hơn.'] },
-      { w: 'choisir / partir / arriver', pos: 'Động từ du lịch', vi: 'chọn / khởi hành / đến nơi', use: 'Partir và arriver chia Passé composé với ÊTRE (Elle est partie / Elles sont arrivées).', col: 'choisir un hôtel · partir en vacances', ex: ['Nous choisissons cet hôtel près de la mer.', 'Chúng mình chọn khách sạn này gần biển.'] },
-    ],
-    dl: [
-      ['L’homme', 'Bon, je suis sur le site de la SNCF. Aller-retour… Départ : Paris, arrivée : Brest. Date de départ ?', 'Rồi, anh đang vào trang SNCF. Khứ hồi… Đi từ Paris, đến Brest. Ngày đi là ngày nào?'],
-      ['La femme', 'Le 23 octobre. Et le retour, le 30 octobre.', 'Ngày 23 tháng 10. Còn ngày về là 30 tháng 10.'],
-      ['L’homme', 'Il y a trois trains le matin : 5 h 30, 7 h 50 et 10 h 10. À quelle heure tu veux partir ?', 'Có 3 chuyến tàu sáng: 5h30, 7h50 và 10h10. Em muốn đi lúc mấy giờ?'],
-      ['La femme', 'Oh là là ! 7 h 50, c’est tôt. 5 h 30, c’est pire ! 10 h 10 c’est mieux : on arrive vers 14 heures à Brest.', 'Ôi trời! 7h50 sớm quá. 5h30 còn tệ hơn! 10h10 tốt hơn: mình đến Brest tầm 14 giờ.'],
-      ['L’homme', 'Et pour le retour : 14 h, 16 h 50 ou 18 h. Qu’est-ce que tu préfères ?', 'Còn chiều về: 14h, 16h50 hay 18h. Em thích chuyến nào hơn?'],
-      ['La femme', 'J’aime mieux partir à 14 h.', 'Em thích đi lúc 14h hơn.'],
-      ['L’homme', 'Ok, 14 h c’est bien. Voilà, c’est réservé, on a les billets !', 'Ok, 14h đẹp đấy. Xong rồi, đã đặt chỗ, có vé rồi!'],
-    ],
-    s: [
-      ['Je voudrais réserver un aller-retour pour Brest.', 'Tôi muốn đặt một vé khứ hồi đi Brest.'],
-      ["Le train est moins cher que l'avion.", 'Tàu hoả rẻ hơn máy bay.'],
-      ['Elles sont arrivées à 14 heures. C’était super !', 'Họ đã đến lúc 14 giờ. Tuyệt lắm!'],
-    ],
-    gr: [
-      {
-        n: 'Passé composé với être (hợp giống & số bắt buộc)',
-        fm: 'être (suis, es, est, sommes, êtes, sont) + PP (+ e / + s / + es)',
-        p: 'Dùng cho nhóm động từ di chuyển: aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, naître, mourir.',
-        ex: [
-          ['Elle est partie à Brest. Ils sont rentrés dimanche.', 'Cô ấy đã đi Brest. Họ đã về hôm Chủ nhật.'],
-        ],
-        pr: ['Chia Passé composé: Elles ___ (arriver) à la gare.', 'sont arrivées'],
-      },
-      {
-        n: 'So sánh tính từ & Tả bối cảnh quá khứ (c’était / il y avait)',
-        fm: 'plus / moins / aussi + tính từ + que  |  C’était + tính từ · Il y avait + danh từ',
-        p: 'Dùng c’était / il y avait / il faisait để kể cảm nhận và thời tiết trong bưu thiếp du lịch.',
-        ex: [
-          ['Hier, c’était magnifique et il faisait chaud.', 'Hôm qua thật tuyệt và trời rất ấm.'],
-        ],
-        pr: ['Điền từ: Le bus est ___ rapide ___ le train. (kém hơn)', 'moins … que'],
-      },
-    ],
-    phon: 'Phân biệt nhanh 5 h 30 / 7 h 50 / 10 h 10 và ngữ điệu cảm thán: Oh là là ! Quelle surprise !',
-    civ: 'SNCF là hệ thống đường sắt quốc gia Pháp với tàu cao tốc TGV; sân bay Roissy-Charles-de-Gaulle là sân bay lớn nhất nước Pháp (61 triệu hành khách/năm).',
-    qz: [
-      { k: 'chon', q: 'Nous ___ (choisir) cet hôtel.', o: ['choisons', 'choisissons', 'choisissez'], a: 1, w: 'Choisir nhóm 2: nous choisissons.' },
-      { k: 'dien', q: 'Chia Passé composé: Elles sont ___ (arriver).', a: 'arrivées', w: 'Với être + elles → thêm -es: arrivées.' },
-      { k: 'chon', q: 'Hanoï est ___ grand ___ Hué. (hơn)', o: ['moins … que', 'plus … que', 'aussi … que'], a: 1, w: 'Hơn dùng plus … que.' },
-      { k: 'xep', q: 'Xếp thành câu: Tàu hoả rẻ hơn máy bay.', s: "Le train est moins cher que l'avion.", o: ["que l'avion.", 'moins cher', 'Le train', 'est'] },
-    ],
-    ess: ['Đặt vé SNCF & từ vựng du lịch', 'So sánh tính từ (plus/moins/aussi… que; mieux/pire)', 'Passé composé với être (hợp giống số) & c’était / il y avait'],
-    web: [['Chia Passé composé (être)', './#chia-dong-tu'], ['Luyện viết bưu thiếp', './#luyen-viet'], ['Nghe hiểu DELF A1', './#luyen-nghe']],
+    "v": [],
+    "s": [],
+    "gr": [],
+    "qz": [],
+    "ess": []
   },
   {
-    n: 10,
-    d: '8/3/2027',
-    u: 'Unité 9',
-    t: 'Pas de chance !',
-    vi: 'Sự cố, sức khoẻ, lời khuyên & Passé composé phản thân',
-    p: 131,
-    pEnd: 144,
-    scene: 'Bản gốc ÉDITO A1 (p.133): Mẹ gọi điện lo lắng chờ Sandra ở nhà ga; Sandra kể một ngày xui xẻo — tàu điện đình công, đi xe đạp rồi bị lạc trong công viên nên lỡ tàu!',
-    goal: [
-      'Kể một ngày gặp sự cố, nói chỗ đau (avoir mal à) và đặt lịch khám bác sĩ',
-      'Chia Passé composé của động từ phản thân (je me suis perdu(e))',
-      'Đưa lời khuyên (devoir, il faut, vous devriez) và dùng đại từ gián tiếp lui, leur',
+    "n": 10,
+    "u": "Unité 9",
+    "t": "Pas de chance !",
+    "vi": "Sự cố, sức khoẻ, lời khuyên & Passé composé phản thân",
+    "days": [
+      [
+        "Sách p.131–133: Ouverture & nghe hội thoại Sandra lỡ tàu",
+        "Sách p.135, 141: Vocabulaire sự cố, cơ thể, bệnh, thuốc"
+      ],
+      [
+        "Sách p.134–135: Grammaire 1 (Passé composé phản thân, avoir mal à)",
+        "Giao tiếp: nghe và nhại hội thoại kể sự cố & khám bệnh"
+      ],
+      [
+        "Sách p.139–140: Grammaire 2 (devoir, il faut, lui / leur, lời khuyên)",
+        "Sách p.136: Phonétique (phân biệt [ʃ] chat vs [ʒ] jeu)"
+      ],
+      [
+        "Sách p.136, 140: Đọc đơn thuốc, phiếu hẹn & lời khuyên sức khoẻ",
+        "Sách p.137: Civilisation (y tế & cuộc sống thường nhật Pháp)"
+      ],
+      [
+        "Flashcard SRS Unité 9 (sức khoẻ) + Luyện viết email",
+        "Cahier Unité 9 + dò đáp án Corrigés"
+      ],
+      [
+        "Sách p.142–143: Atelier đặt lịch khám + kể một ngày xui xẻo",
+        "Sách p.144: L’essentiel — tự kiểm tra & ôn chỗ sai"
+      ]
     ],
-    days: [
-      ['Sách p.131–133: Ouverture & nghe hội thoại Sandra lỡ tàu', 'Sách p.135, 141: Vocabulaire sự cố, cơ thể, bệnh, thuốc'],
-      ['Sách p.134–135: Grammaire 1 (Passé composé phản thân, avoir mal à)', 'Giao tiếp: nghe và nhại hội thoại kể sự cố & khám bệnh'],
-      ['Sách p.139–140: Grammaire 2 (devoir, il faut, lui / leur, lời khuyên)', 'Sách p.136: Phonétique (phân biệt [ʃ] chat vs [ʒ] jeu)'],
-      ['Sách p.136, 140: Đọc đơn thuốc, phiếu hẹn & lời khuyên sức khoẻ', 'Sách p.137: Civilisation (y tế & cuộc sống thường nhật Pháp)'],
-      ['Flashcard SRS Unité 9 (sức khoẻ) + Luyện viết email', 'Cahier Unité 9 + dò đáp án Corrigés'],
-      ['Sách p.142–143: Atelier đặt lịch khám + kể một ngày xui xẻo', 'Sách p.144: L’essentiel — tự kiểm tra & ôn chỗ sai'],
+    "dl": [
+      [
+        "La mère",
+        "Allô Sandra, c’est maman. Tu es où ? Je t’attends à la gare, le train est arrivé, mais tu n’es pas là. Je suis très inquiète !",
+        "Alô Sandra, mẹ đây. Con ở đâu rồi? Mẹ chờ ở ga, tàu đến rồi mà không thấy con. Mẹ lo quá!"
+      ],
+      [
+        "Sandra",
+        "Oui, je vais bien maman, ne t’inquiète pas. Je suis à Paris, à la gare… J’ai raté mon train !",
+        "Con không sao mẹ ơi, đừng lo. Con đang ở ga Paris… Con bị lỡ tàu rồi!"
+      ],
+      [
+        "La mère",
+        "Bon, c’est pas grave, mais la prochaine fois tu me préviens ! Qu’est-ce qui s’est passé ? Raconte-moi…",
+        "Thôi không sao, nhưng lần sau báo mẹ nhé! Có chuyện gì xảy ra thế? Kể mẹ nghe…"
+      ],
+      [
+        "Sandra",
+        "D’abord, je suis sortie pour prendre le métro, mais c’était la grève ! Alors j’ai pris un vélo.",
+        "Đầu tiên con ra đi tàu điện nhưng đang đình công! Thế là con đi xe đạp."
+      ],
+      [
+        "Sandra",
+        "Ensuite, je suis arrivée au parc, et là, je me suis perdue… C’est un grand parc ! Quelle journée !",
+        "Sau đó con tới công viên, rồi bị lạc luôn… Công viên rộng quá! Đúng là một ngày xui xẻo!"
+      ]
     ],
-    v: [
-      { w: 'rater son train / un souci', pos: 'Cụm sự cố', vi: 'lỡ tàu / rắc rối', use: 'Thường đi với avoir des soucis (gặp rắc rối), pas de chance (xui quá).', col: 'J’ai raté mon train · Quel dommage !', ex: ['J’ai eu des soucis toute la journée !', 'Con gặp rắc rối suốt cả ngày luôn!'] },
-      { w: 'la grève / un embouteillage', pos: 'Danh từ giao thông', vi: 'cuộc đình công / tắc đường', use: 'Hai lý do kinh điển làm trễ giờ ở Pháp.', col: 'c’était la grève · arriver en retard', ex: ['Il y a eu un embouteillage, je suis arrivée en retard.', 'Bị tắc đường nên mình đến muộn.'] },
-      { w: 'se perdre', pos: 'Động từ phản thân', vi: 'bị lạc đường', use: 'Ở quá khứ dùng être: je me suis perdu(e).', col: 'se perdre dans un parc', ex: ['Je suis arrivée au parc et je me suis perdue !', 'Con đến công viên rồi bị lạc luôn!'] },
-      { w: 'la tête / le dos / la gorge / le ventre', pos: 'Bộ phận cơ thể', vi: 'đầu / lưng / cổ họng / bụng', use: 'Dùng với avoir mal à: à la tête, au dos, à la gorge, au ventre.', col: 'avoir de la fièvre (bị sốt)', ex: ["J'ai mal à la tête et j'ai de la fièvre.", 'Tôi đau đầu và bị sốt.'] },
-      { w: 'devoir / il faut', pos: 'Động từ nghĩa vụ', vi: 'phải / cần phải', use: 'devoir: dois, dois, doit, devons, devez, doivent + V nguyên mẫu.', col: 'Vous devez vous reposer', ex: ['Vous devez dormir et prendre ce médicament.', 'Chị phải ngủ và uống thuốc này.'] },
-    ],
-    dl: [
-      ['La mère', 'Allô Sandra, c’est maman. Tu es où ? Je t’attends à la gare, le train est arrivé, mais tu n’es pas là. Je suis très inquiète !', 'Alô Sandra, mẹ đây. Con ở đâu rồi? Mẹ chờ ở ga, tàu đến rồi mà không thấy con. Mẹ lo quá!'],
-      ['Sandra', 'Oui, je vais bien maman, ne t’inquiète pas. Je suis à Paris, à la gare… J’ai raté mon train !', 'Con không sao mẹ ơi, đừng lo. Con đang ở ga Paris… Con bị lỡ tàu rồi!'],
-      ['La mère', 'Bon, c’est pas grave, mais la prochaine fois tu me préviens ! Qu’est-ce qui s’est passé ? Raconte-moi…', 'Thôi không sao, nhưng lần sau báo mẹ nhé! Có chuyện gì xảy ra thế? Kể mẹ nghe…'],
-      ['Sandra', 'D’abord, je suis sortie pour prendre le métro, mais c’était la grève ! Alors j’ai pris un vélo.', 'Đầu tiên con ra đi tàu điện nhưng đang đình công! Thế là con đi xe đạp.'],
-      ['Sandra', 'Ensuite, je suis arrivée au parc, et là, je me suis perdue… C’est un grand parc ! Quelle journée !', 'Sau đó con tới công viên, rồi bị lạc luôn… Công viên rộng quá! Đúng là một ngày xui xẻo!'],
-    ],
-    s: [
-      ["J'ai raté mon train ! Quel dommage !", 'Mình bị lỡ tàu rồi! Tiếc quá!'],
-      ["J'ai mal à la tête et au dos.", 'Mình đau đầu và đau lưng.'],
-      ['Elle s’est couchée tôt hier soir.', 'Tối qua cô ấy đã đi ngủ sớm.'],
-      ['Je parle à mes parents → Je leur parle.', 'Mình nói chuyện với bố mẹ → Mình nói với họ.'],
-    ],
-    gr: [
-      {
-        n: 'Passé composé của động từ phản thân',
-        fm: 'Chủ ngữ + me/te/se/nous/vous/se + être + PP (hợp giống số)',
-        p: 'TẤT CẢ động từ phản thân đều chia với être ở quá khứ: je me suis levé(e), je me suis perdu(e), elle s’est couchée.',
-        ex: [
-          ['Je me suis perdue dans le parc.', 'Mình (nữ) đã bị lạc trong công viên.'],
-        ],
-        pr: ['Chia Passé composé: Elle ___ (se coucher) tôt.', "s'est couchée"],
-      },
-      {
-        n: 'Đại từ gián tiếp COI: lui (số ít) / leur (số nhiều)',
-        fm: 'Thay cho "à + người": parler à, téléphoner à, écrire à, donner à',
-        p: 'Không phân biệt nam/nữ: lui dùng cho cả anh ấy và cô ấy; leur dùng cho nhiều người.',
-        ex: [
-          ['Je téléphone à mon ami → Je lui téléphone.', 'Mình gọi cho bạn → Mình gọi cho anh ấy.'],
-          ['Je parle à mes parents → Je leur parle.', 'Mình nói với bố mẹ → Mình nói với họ.'],
-        ],
-        pr: ['Điền lui hoặc leur: J’écris à ma sœur → Je ___ écris.', 'lui'],
-      },
-    ],
-    phon: 'Phân biệt [ʃ] (chat, chance, chaussures — không rung họng) vs [ʒ] (jeu, jaune, déjeuner — rung họng) theo ÉDITO p.136.',
-    civ: 'Đình công giao thông (la grève) là điều khá quen thuộc ở Pháp; số cấp cứu y tế là 15 (SAMU) và số khẩn cấp chung châu Âu là 112.',
-    qz: [
-      { k: 'chon', q: "J'ai mal ___ tête.", o: ['au', 'à la', 'aux'], a: 1, w: 'La tête giống cái → à la tête.' },
-      { k: 'dien', q: 'Điền devoir: Vous ___ dormir.', a: 'devez', w: 'Vous devez.' },
-      { k: 'chon', q: 'Je parle à mes parents → Je ___ parle.', o: ['les', 'lui', 'leur'], a: 2, w: 'parler à + nhiều người → leur.' },
-      { k: 'xep', q: 'Xếp thành câu: Tối qua cô ấy đã đi ngủ sớm.', s: "Elle s'est couchée tôt.", o: ['tôt.', "s'est", 'Elle', 'couchée'] },
-    ],
-    ess: ['Avoir mal au / à la / à l’ / aux & kể sự cố', 'Passé composé động từ phản thân (chia với être)', 'Đại từ gián tiếp lui / leur & devoir / il faut'],
-    web: [['Flashcard sức khoẻ', './#the-tu'], ['Viết email xin nghỉ ốm', './#luyen-viet'], ['Chia động từ A1', './#chia-dong-tu']],
+    "v": [],
+    "s": [],
+    "gr": [],
+    "qz": [],
+    "ess": []
   },
   {
-    n: 11,
-    d: '15/3/2027',
-    u: 'Unité 10',
-    t: 'Beau travail !',
-    vi: 'Đại học, Erasmus+, công việc & mệnh đề quan hệ qui / que',
-    p: 145,
-    pEnd: 158,
-    scene: 'Bản gốc ÉDITO A1 (p.147): Lucie (người Bỉ, học thạc sĩ ở Stockholm) và Livia (người Ý, học Tin học ở Madrid) chia sẻ trải nghiệm du học Erasmus+.',
-    goal: [
-      'Nói về việc học đại học, chuyên ngành, công việc, năng lực và dự định nghề nghiệp',
-      'Dùng câu điều kiện si + hiện tại và đại từ quan hệ qui / que',
-      'Phân biệt depuis vs pendant và các mức độ un peu, assez, très, trop',
+    "n": 11,
+    "u": "Unité 10",
+    "t": "Beau travail !",
+    "vi": "Đại học, Erasmus+, công việc & mệnh đề quan hệ qui / que",
+    "days": [
+      [
+        "Sách p.145–146: Ouverture & nghe phỏng vấn sinh viên Erasmus+",
+        "Sách p.149, 155: Vocabulaire đại học, doanh nghiệp, thực tập, CV"
+      ],
+      [
+        "Sách p.147–148: Grammaire 1 (si + hiện tại, đại từ quan hệ qui / que)",
+        "Giao tiếp: nghe và nhại hội thoại nói về năng lực & dự định"
+      ],
+      [
+        "Sách p.153: Grammaire 2 (depuis / pendant, mức độ très / trop)",
+        "Sách p.150: Phonétique (âm [ʁ] và cặp [t]/[d])"
+      ],
+      [
+        "Sách p.148–150, 154: Đọc tin tuyển dụng & lời khuyên phỏng vấn",
+        "Sách p.151: Civilisation (chương trình Erasmus+ & đại học Pháp)"
+      ],
+      [
+        "Web Ngữ pháp A1 (ôn 10 động từ cốt lõi) + Rút 6 thẻ đặt câu hỏi",
+        "Cahier Unité 10 + dò đáp án Corrigés"
+      ],
+      [
+        "Sách p.156–157: Atelier nói về dự định nghề nghiệp",
+        "Sách p.158: L’essentiel — tự kiểm tra & ôn chỗ sai"
+      ]
     ],
-    days: [
-      ['Sách p.145–146: Ouverture & nghe phỏng vấn sinh viên Erasmus+', 'Sách p.149, 155: Vocabulaire đại học, doanh nghiệp, thực tập, CV'],
-      ['Sách p.147–148: Grammaire 1 (si + hiện tại, đại từ quan hệ qui / que)', 'Giao tiếp: nghe và nhại hội thoại nói về năng lực & dự định'],
-      ['Sách p.153: Grammaire 2 (depuis / pendant, mức độ très / trop)', 'Sách p.150: Phonétique (âm [ʁ] và cặp [t]/[d])'],
-      ['Sách p.148–150, 154: Đọc tin tuyển dụng & lời khuyên phỏng vấn', 'Sách p.151: Civilisation (chương trình Erasmus+ & đại học Pháp)'],
-      ['Web Ngữ pháp A1 (ôn 10 động từ cốt lõi) + Rút 6 thẻ đặt câu hỏi', 'Cahier Unité 10 + dò đáp án Corrigés'],
-      ['Sách p.156–157: Atelier nói về dự định nghề nghiệp', 'Sách p.158: L’essentiel — tự kiểm tra & ôn chỗ sai'],
+    "dl": [
+      [
+        "Lucie",
+        "Je m’appelle Lucie, je suis belge et je suis étudiante en master 1 de sciences politiques, en Suède, à Stockholm.",
+        "Mình tên là Lucie, người Bỉ, đang học thạc sĩ năm 1 ngành khoa học chính trị ở Stockholm, Thuỵ Điển."
+      ],
+      [
+        "Lucie",
+        "L’hiver, il fait très froid, mais c’est une ville merveilleuse. Avec Erasmus+, je vis une expérience formidable !",
+        "Mùa đông trời rất lạnh, nhưng đó là một thành phố tuyệt vời. Với Erasmus+, mình có trải nghiệm thật đáng nhớ!"
+      ],
+      [
+        "Lucie",
+        "C’est une occasion unique de découvrir une nouvelle culture et de rencontrer des étudiants de pays différents.",
+        "Đây là cơ hội có một không hai để khám phá nền văn hoá mới và gặp gỡ sinh viên nhiều nước."
+      ],
+      [
+        "Livia",
+        "Moi, je m’appelle Livia, je suis italienne et j’étudie l’informatique à l’université de Madrid, en Espagne. Je suis en 3e année de licence.",
+        "Còn mình là Livia, người Ý, đang học tin học tại đại học Madrid, Tây Ban Nha. Mình học năm 3 cử nhân."
+      ]
     ],
-    v: [
-      { w: "l'université (f) / la fac", pos: 'Danh từ (f)', vi: 'trường đại học (nói tắt: la fac)', use: 'Bậc đại học ở Pháp: Licence (3 năm) → Master (2 năm) → Doctorat.', col: 'en master 1 · en 3e année de licence', ex: ['J’étudie l’informatique à l’université.', 'Mình học ngành tin học ở đại học.'] },
-      { w: 'une expérience / une occasion', pos: 'Danh từ (f)', vi: 'trải nghiệm / cơ hội', use: 'Thường đi với vivre une expérience, une occasion unique.', col: 'une expérience formidable', ex: ['Avec Erasmus+, je vis une expérience formidable !', 'Với Erasmus+, mình có một trải nghiệm tuyệt vời!'] },
-      { w: 'une entreprise / un stage', pos: 'Danh từ công việc', vi: 'doanh nghiệp / kỳ thực tập', use: 'Làm thực tập: faire un stage dans une entreprise.', col: 'chercher un stage · un emploi', ex: ['Je cherche un stage dans une entreprise française.', 'Mình đang tìm một kỳ thực tập ở công ty Pháp.'] },
-      { w: 'devenir / savoir', pos: 'Động từ', vi: 'trở thành / biết làm gì', use: 'savoir + V nguyên mẫu (biết một kỹ năng): Je sais parler anglais.', col: 'devenir ingénieur · savoir conduire', ex: ['Je voudrais devenir ingénieur.', 'Mình muốn trở thành kỹ sư.'] },
-      { w: 'depuis / pendant', pos: 'Giới từ thời gian', vi: 'từ (vẫn tiếp diễn) / trong khoảng', use: 'depuis + mốc/khoảng thời gian còn kéo dài tới hiện tại; pendant + khoảng thời gian đã khép lại.', col: 'depuis 2022 · pendant trois mois', ex: ["J'étudie le français depuis trois mois.", 'Mình học tiếng Pháp từ 3 tháng nay.'] },
-    ],
-    dl: [
-      ['Lucie', 'Je m’appelle Lucie, je suis belge et je suis étudiante en master 1 de sciences politiques, en Suède, à Stockholm.', 'Mình tên là Lucie, người Bỉ, đang học thạc sĩ năm 1 ngành khoa học chính trị ở Stockholm, Thuỵ Điển.'],
-      ['Lucie', 'L’hiver, il fait très froid, mais c’est une ville merveilleuse. Avec Erasmus+, je vis une expérience formidable !', 'Mùa đông trời rất lạnh, nhưng đó là một thành phố tuyệt vời. Với Erasmus+, mình có trải nghiệm thật đáng nhớ!'],
-      ['Lucie', 'C’est une occasion unique de découvrir une nouvelle culture et de rencontrer des étudiants de pays différents.', 'Đây là cơ hội có một không hai để khám phá nền văn hoá mới và gặp gỡ sinh viên nhiều nước.'],
-      ['Livia', 'Moi, je m’appelle Livia, je suis italienne et j’étudie l’informatique à l’université de Madrid, en Espagne. Je suis en 3e année de licence.', 'Còn mình là Livia, người Ý, đang học tin học tại đại học Madrid, Tây Ban Nha. Mình học năm 3 cử nhân.'],
-    ],
-    s: [
-      ['La fille qui chante est ma sœur.', 'Cô gái đang hát là chị mình.'],
-      ["Le film que j'aime est français.", 'Bộ phim mình thích là phim Pháp.'],
-      ["J'habite ici depuis 2020.", 'Mình sống ở đây từ năm 2020.'],
-      ['Si tu veux, je t’aide !', 'Nếu bạn muốn, mình giúp bạn!'],
-    ],
-    gr: [
-      {
-        n: 'Đại từ quan hệ: qui (chủ ngữ) vs que (tân ngữ)',
-        fm: 'Danh từ + QUI + động từ  |  Danh từ + QUE (QU’) + chủ ngữ + động từ',
-        p: 'Mẹo làm bài cực nhanh: nhìn ngay chữ phía sau chỗ trống — thấy ĐỘNG TỪ chọn qui, thấy CHỦ NGỮ (je, tu, il, Paul…) chọn que.',
-        ex: [
-          ['C’est une ville qui est merveilleuse.', 'Đó là một thành phố tuyệt vời.'],
-          ["C'est un métier que j'adore.", 'Đó là một công việc mà mình rất mê.'],
-        ],
-        pr: ['Điền qui hoặc que: C’est le livre ___ je lis.', 'que'],
-      },
-      {
-        n: 'Điều kiện loại 1 (Si + hiện tại) & Depuis / Pendant',
-        fm: 'Si + hiện tại, hiện tại / tương lai gần / mệnh lệnh',
-        p: 'Dùng để gợi ý hoặc nói giả thiết có thật ở hiện tại/tương lai.',
-        ex: [
-          ['Si vous étudiez la médecine, vous pouvez devenir médecin.', 'Nếu bạn học ngành y, bạn có thể trở thành bác sĩ.'],
-        ],
-        pr: ['Điền depuis hoặc pendant: J’ai habité à Lyon ___ 2 ans.', 'pendant'],
-      },
-    ],
-    phon: 'Âm [ʁ] (cọ nhẹ ở cuối họng, không rung đầu lưỡi) và phân biệt cặp [t]/[d] rõ âm cuối.',
-    civ: 'Erasmus+ là chương trình trao đổi sinh viên nổi tiếng của Liên minh châu Âu, cho phép sinh viên học 1–2 học kỳ tại đại học nước khác.',
-    qz: [
-      { k: 'chon', q: 'La fille ___ chante est ma sœur.', o: ['qui', 'que', 'où'], a: 0, w: 'Sau chỗ trống là động từ "chante" → qui.' },
-      { k: 'dien', q: "Điền qui hoặc que: Le film ___ j'aime.", a: 'que', w: 'Sau chỗ trống có chủ ngữ j’ → que.' },
-      { k: 'chon', q: "J'habite ici ___ 2020. (hiện vẫn ở)", o: ['pendant', 'depuis', 'pour'], a: 1, w: 'Vẫn tiếp diễn tới hiện tại → depuis.' },
-      { k: 'xep', q: 'Xếp thành câu: Nếu bạn muốn, mình giúp bạn.', s: "Si tu veux, je t'aide.", o: ["je t'aide.", 'veux,', 'Si', 'tu'] },
-    ],
-    ess: ['Từ vựng đại học, nghề nghiệp & dự định', 'Đại từ quan hệ qui vs que (nhìn chữ phía sau)', 'Câu điều kiện si + hiện tại & depuis / pendant'],
-    web: [['10 động từ cốt lõi A1', './#ngu-phap'], ['Rút 6 thẻ đặt câu hỏi', './#luyen-noi']],
+    "v": [],
+    "s": [],
+    "gr": [],
+    "qz": [],
+    "ess": []
   },
   {
-    n: 12,
-    d: '22/3/2027',
-    u: 'Unité 11',
-    t: 'Au grand air',
-    vi: 'Thành phố, nông thôn, thiên nhiên & so sánh danh từ',
-    p: 159,
-    pEnd: 172,
-    scene: 'Bản gốc ÉDITO A1 (p.161): Phỏng vấn phát thanh chương trình "Envies d’ailleurs" — Marie giải thích vì sao cô chán cuộc sống đắt đỏ, áp lực ở Paris và muốn chuyển về nông thôn.',
-    goal: [
-      'So sánh thành phố và nông thôn, bày tỏ sự chán nản (j’en ai marre / assez de)',
-      'So sánh với danh từ (plus de / moins de / autant de … que)',
-      'Nắm vững mạo từ rút gọn bắt buộc (au, aux, du, des) và ôn đại từ y',
+    "n": 12,
+    "u": "Unité 11",
+    "t": "Au grand air",
+    "vi": "Thành phố, nông thôn, thiên nhiên & so sánh danh từ",
+    "days": [
+      [
+        "Sách p.159–160: Ouverture & nghe phỏng vấn chương trình Envies d’ailleurs",
+        "Sách p.163, 169: Vocabulaire thành phố, nông thôn, thiên nhiên"
+      ],
+      [
+        "Sách p.161–162: Grammaire 1 (so sánh với danh từ, ôn y)",
+        "Giao tiếp: nghe và nhại hội thoại nói ưu nhược điểm nơi ở"
+      ],
+      [
+        "Sách p.167–168: Grammaire 2 (mạo từ rút gọn au/aux/du/des)",
+        "Sách p.170: Phonétique (phân biệt [p] peau vs [b] beau)"
+      ],
+      [
+        "Sách p.162, 168: Đọc bài báo đổi lối sống & môi trường",
+        "Sách p.165: Civilisation (công viên quốc gia & thiên nhiên Pháp)"
+      ],
+      [
+        "Web: Ôn thẻ từ tổng hợp + Ôn câu đố tổng hợp",
+        "Cahier Unité 11 + dò đáp án Corrigés"
+      ],
+      [
+        "Sách p.171: Atelier tranh luận thành phố vs nông thôn",
+        "Sách p.172: L’essentiel — tự kiểm tra & ôn chỗ sai"
+      ]
     ],
-    days: [
-      ['Sách p.159–160: Ouverture & nghe phỏng vấn chương trình Envies d’ailleurs', 'Sách p.163, 169: Vocabulaire thành phố, nông thôn, thiên nhiên'],
-      ['Sách p.161–162: Grammaire 1 (so sánh với danh từ, ôn y)', 'Giao tiếp: nghe và nhại hội thoại nói ưu nhược điểm nơi ở'],
-      ['Sách p.167–168: Grammaire 2 (mạo từ rút gọn au/aux/du/des)', 'Sách p.170: Phonétique (phân biệt [p] peau vs [b] beau)'],
-      ['Sách p.162, 168: Đọc bài báo đổi lối sống & môi trường', 'Sách p.165: Civilisation (công viên quốc gia & thiên nhiên Pháp)'],
-      ['Web: Ôn thẻ từ tổng hợp + Ôn câu đố tổng hợp', 'Cahier Unité 11 + dò đáp án Corrigés'],
-      ['Sách p.171: Atelier tranh luận thành phố vs nông thôn', 'Sách p.172: L’essentiel — tự kiểm tra & ôn chỗ sai'],
+    "dl": [
+      [
+        "Journaliste",
+        "Bonjour à tous, bienvenue dans notre émission Envies d’ailleurs. Bonjour Marie, vous habitez à Paris ?",
+        "Chào mọi người, mừng đến chương trình Envies d’ailleurs. Chào Marie, chị đang sống ở Paris ạ?"
+      ],
+      [
+        "Marie",
+        "Oui. Et je veux partir à la campagne parce que j’en ai marre de la ville !",
+        "Vâng. Và tôi muốn về nông thôn vì tôi chán ngấy thành phố rồi!"
+      ],
+      [
+        "Marie",
+        "Ma vie ici… c’est trop déprimant ! Je travaille tout le temps. Je veux avoir plus de temps libre et profiter de beaux paysages.",
+        "Cuộc sống ở đây chán nản quá! Tôi làm việc suốt ngày. Tôi muốn có nhiều thời gian rảnh hơn và ngắm cảnh đẹp."
+      ],
+      [
+        "Marie",
+        "Et puis en ville, c’est trop cher ! À la campagne, c’est plus agréable et il y a moins de pollution.",
+        "Với lại ở thành phố đắt đỏ quá! Ở quê dễ chịu hơn và ít ô nhiễm hơn."
+      ]
     ],
-    v: [
-      { w: 'la ville / la campagne', pos: 'Danh từ (f)', vi: 'thành phố / nông thôn', use: 'Ở thành phố dùng en ville; ở nông thôn dùng à la campagne.', col: 'vivre en ville · partir à la campagne', ex: ['Je veux m’installer à la campagne.', 'Mình muốn chuyển về sống ở nông thôn.'] },
-      { w: 'un paysage / un arbre / la forêt', pos: 'Danh từ thiên nhiên', vi: 'phong cảnh / cái cây / khu rừng', use: 'Đi với profiter de (tận hưởng): profiter de beaux paysages.', col: 'la rivière (sông) · la fleur (hoa)', ex: ['On profite de beaux paysages.', 'Mọi người tận hưởng những phong cảnh đẹp.'] },
-      { w: 'le calme / le bruit / la pollution', pos: 'Danh từ đời sống', vi: 'sự yên tĩnh / tiếng ồn / ô nhiễm', use: 'Rất hay dùng trong cấu trúc so sánh danh từ: moins de bruit, plus de calme.', col: 'les bouchons (tắc đường)', ex: ['Il y a moins de bruit qu’en ville.', 'Có ít tiếng ồn hơn ở thành phố.'] },
-      { w: "j'en ai assez / j'en ai marre", pos: 'Cụm cảm xúc', vi: 'mình chán ngấy… rồi!', use: 'j’en ai marre mang sắc thái thân mật, khẩu ngữ rất tự nhiên của người Pháp.', col: "j'en ai marre de la ville", ex: ['J’en ai marre de la ville, c’est trop cher !', 'Mình chán ngấy thành phố rồi, đắt đỏ quá!'] },
-    ],
-    dl: [
-      ['Journaliste', 'Bonjour à tous, bienvenue dans notre émission Envies d’ailleurs. Bonjour Marie, vous habitez à Paris ?', 'Chào mọi người, mừng đến chương trình Envies d’ailleurs. Chào Marie, chị đang sống ở Paris ạ?'],
-      ['Marie', 'Oui. Et je veux partir à la campagne parce que j’en ai marre de la ville !', 'Vâng. Và tôi muốn về nông thôn vì tôi chán ngấy thành phố rồi!'],
-      ['Marie', 'Ma vie ici… c’est trop déprimant ! Je travaille tout le temps. Je veux avoir plus de temps libre et profiter de beaux paysages.', 'Cuộc sống ở đây chán nản quá! Tôi làm việc suốt ngày. Tôi muốn có nhiều thời gian rảnh hơn và ngắm cảnh đẹp.'],
-      ['Marie', 'Et puis en ville, c’est trop cher ! À la campagne, c’est plus agréable et il y a moins de pollution.', 'Với lại ở thành phố đắt đỏ quá! Ở quê dễ chịu hơn và ít ô nhiễm hơn.'],
-    ],
-    s: [
-      ["Il y a moins de bruit et plus d'arbres à la campagne.", 'Ở quê ít tiếng ồn và nhiều cây hơn.'],
-      ["J'en ai assez de la pollution !", 'Mình chán ngấy sự ô nhiễm rồi!'],
-      ['Je vais au jardin pour profiter du calme.', 'Mình ra vườn để tận hưởng sự yên tĩnh.'],
-    ],
-    gr: [
-      {
-        n: 'So sánh với danh từ (plus de / moins de / autant de … que)',
-        fm: 'plus de / moins de / autant de (d’) + danh từ + que',
-        p: 'Khác với so sánh tính từ: luôn có giới từ de / d’ ngay trước danh từ, và "bằng" dùng autant de (không dùng aussi de).',
-        ex: [
-          ["J'ai plus de temps libre à la campagne.", 'Mình có nhiều thời gian rảnh hơn ở quê.'],
-        ],
-        pr: ['Điền từ: Il y a ___ arbres ici. (nhiều hơn)', "plus d'"],
-      },
-      {
-        n: 'Mạo từ rút gọn bắt buộc',
-        fm: 'à + le = au · à + les = aux · de + le = du · de + les = des',
-        p: 'Không bao giờ viết "à le" hay "de les". Giữ nguyên à la, à l’, de la, de l’.',
-        ex: [
-          ['Je vais au jardin. Le bruit des voitures.', 'Mình ra vườn. Tiếng ồn của xe cộ.'],
-        ],
-        pr: ['Rút gọn: Le prix (de + les) ___ appartements.', 'des'],
-      },
-    ],
-    phon: 'Phân biệt [p] (peau, pu, Paris — bật hơi nhẹ, không rung họng) vs [b] (beau, bu — rung họng) theo ÉDITO p.170.',
-    civ: 'Phong trào "néo-ruraux" (người thành thị bỏ Paris và các đô thị lớn về sống ở làng quê để tìm sự cân bằng) rất phổ biến ở Pháp.',
-    qz: [
-      { k: 'chon', q: 'Il y a plus ___ arbres ici.', o: ['de', "d'", 'des'], a: 1, w: 'Arbres bắt đầu nguyên âm → plus d’arbres.' },
-      { k: 'dien', q: 'Rút gọn (à + le): Je vais ___ jardin.', a: 'au', w: 'à + le = au.' },
-      { k: 'chon', q: 'Le bruit ___ voitures. (de + les)', o: ['de les', 'aux', 'des'], a: 2, w: 'de + les = des.' },
-      { k: 'xep', q: 'Xếp thành câu: Ở quê có ít tiếng ồn hơn.', s: 'Il y a moins de bruit à la campagne.', o: ['à la campagne.', 'moins de bruit', 'Il y a'] },
-    ],
-    ess: ['So sánh danh từ (plus de / moins de / autant de … que)', 'Mạo từ rút gọn bắt buộc (au, aux, du, des)', 'Cách bày tỏ ý kiến & sự chán nản (j’en ai assez / marre de)'],
-    web: [['Ôn thẻ từ tổng hợp', './#on-the'], ['Ôn câu đố tổng hợp', './#on-do']],
+    "v": [],
+    "s": [],
+    "gr": [],
+    "qz": [],
+    "ess": []
   },
   {
-    n: 13,
-    d: '29/3/2027',
-    u: 'Unité 12',
-    t: "C'était bien ?",
-    vi: 'Hành trình học tiếng Pháp, báo chí & Tổng ôn thì + đại từ',
-    p: 173,
-    pEnd: 186,
-    scene: 'Bản gốc ÉDITO A1 (p.178): Bốn người học tiếng Pháp từ Brazil, Colombia, Ý và Tây Ban Nha (Ana, Adriana, Francesco, Noé) kể lại hành trình học tiếng Pháp của mình.',
-    goal: [
-      'Kể lại quá trình học tiếng Pháp, chia sẻ khó khăn, tiến bộ và đồng tình/phản đối',
-      'Hệ thống hoá trọn bộ đại từ trực tiếp (COD) và gián tiếp (COI)',
-      'Chuyển đổi nhuần nhuyễn 4 thì/dạng A1: Hiện tại, Passé composé, Tương lai gần, Mệnh lệnh',
+    "n": 13,
+    "u": "Unité 12",
+    "t": "C'était bien ?",
+    "vi": "Hành trình học tiếng Pháp, báo chí & Tổng ôn thì + đại từ",
+    "days": [
+      [
+        "Sách p.173–174: Ouverture & nghe 4 học viên kể chuyện học tiếng Pháp",
+        "Sách p.177, 183: Vocabulaire ngôn ngữ, báo chí, bày tỏ ý kiến"
+      ],
+      [
+        "Sách p.175–176: Grammaire 1 (tổng ôn đại từ COD & COI)",
+        "Giao tiếp: nghe và nhại hội thoại đồng tình, động viên"
+      ],
+      [
+        "Sách p.181–182: Grammaire 2 (tổng ôn 4 thì/dạng A1)",
+        "Sách p.178: Phonétique (tổng ôn các âm khó tiếng Pháp)"
+      ],
+      [
+        "Sách p.176, 182: Đọc bài báo ngắn & phỏng vấn học viên",
+        "Sách p.179: Civilisation (báo chí Pháp, Alliance française, RFI)"
+      ],
+      [
+        "Web Ngữ pháp A1 (soát toàn bộ 61 điểm) + Luyện viết 40–50 từ",
+        "Cahier Unité 12 + dò đáp án Corrigés"
+      ],
+      [
+        "Sách p.184–185: Atelier tổng kết + 2 đề nói Web",
+        "Sách p.186: L’essentiel — tự kiểm tra toàn khoá"
+      ]
     ],
-    days: [
-      ['Sách p.173–174: Ouverture & nghe 4 học viên kể chuyện học tiếng Pháp', 'Sách p.177, 183: Vocabulaire ngôn ngữ, báo chí, bày tỏ ý kiến'],
-      ['Sách p.175–176: Grammaire 1 (tổng ôn đại từ COD & COI)', 'Giao tiếp: nghe và nhại hội thoại đồng tình, động viên'],
-      ['Sách p.181–182: Grammaire 2 (tổng ôn 4 thì/dạng A1)', 'Sách p.178: Phonétique (tổng ôn các âm khó tiếng Pháp)'],
-      ['Sách p.176, 182: Đọc bài báo ngắn & phỏng vấn học viên', 'Sách p.179: Civilisation (báo chí Pháp, Alliance française, RFI)'],
-      ['Web Ngữ pháp A1 (soát toàn bộ 61 điểm) + Luyện viết 40–50 từ', 'Cahier Unité 12 + dò đáp án Corrigés'],
-      ['Sách p.184–185: Atelier tổng kết + 2 đề nói Web', 'Sách p.186: L’essentiel — tự kiểm tra toàn khoá'],
+    "dl": [
+      [
+        "Ana",
+        "Moi, j’ai commencé à apprendre le français en 2009, à l’Alliance française à Rio… pour le plaisir.",
+        "Mình thì bắt đầu học tiếng Pháp năm 2009, tại viện Alliance française ở Rio… vì thích thôi."
+      ],
+      [
+        "Adriana",
+        "Moi, j’ai pris des cours à l’université en Colombie pendant 4 ans, et ensuite je suis venue en France continuer mes études de médecine à Toulouse.",
+        "Còn mình học đại học ở Colombia trong 4 năm, rồi sang Pháp học tiếp ngành y ở Toulouse."
+      ],
+      [
+        "Francesco",
+        "Et moi, j’ai commencé à étudier le français au lycée, à l’âge de 16 ans.",
+        "Còn mình bắt đầu học tiếng Pháp từ cấp 3, năm 16 tuổi."
+      ],
+      [
+        "Noé",
+        "Moi, j’ai appris le français en France pour mon travail. J’aime beaucoup les pronoms en et y, et aussi les voyelles du français !",
+        "Mình học tiếng Pháp tại Pháp vì công việc. Mình rất thích đại từ en và y, với cả các nguyên âm tiếng Pháp nữa!"
+      ]
     ],
-    v: [
-      { w: 'commencer à / continuer', pos: 'Động từ', vi: 'bắt đầu / tiếp tục', use: 'commencer à + V nguyên mẫu (bắt đầu làm gì).', col: 'commencer à apprendre le français', ex: ['J’ai commencé à apprendre le français en 2026.', 'Mình đã bắt đầu học tiếng Pháp năm 2026.'] },
-      { w: 'la prononciation / la grammaire', pos: 'Danh từ học tập (f)', vi: 'phát âm / ngữ pháp', use: 'Đi với facile (dễ), difficile (khó), faire des progrès (tiến bộ).', col: 'avoir des difficultés à l’oral', ex: ['J’aime beaucoup les sons et les voyelles du français.', 'Mình rất thích các âm và nguyên âm tiếng Pháp.'] },
-      { w: 'un journal / un article', pos: 'Danh từ báo chí (m)', vi: 'tờ báo / bài báo', use: 'Đọc báo: lire un journal, lire un article en français.', col: 'un magazine · la presse', ex: ['Je lis un petit article chaque matin.', 'Sáng nào mình cũng đọc một bài báo nhỏ.'] },
-      { w: "je suis d'accord / ça m'intéresse", pos: 'Cụm bày tỏ ý kiến', vi: 'mình đồng ý / cái đó thú vị đấy', use: 'Phản đối lịch sự: Je ne suis pas d’accord.', col: "Ne t'inquiète pas ! (Đừng lo!)", ex: ['Je suis d’accord, tu fais beaucoup de progrès !', 'Mình đồng ý, bạn tiến bộ nhiều lắm!'] },
-    ],
-    dl: [
-      ['Ana', 'Moi, j’ai commencé à apprendre le français en 2009, à l’Alliance française à Rio… pour le plaisir.', 'Mình thì bắt đầu học tiếng Pháp năm 2009, tại viện Alliance française ở Rio… vì thích thôi.'],
-      ['Adriana', 'Moi, j’ai pris des cours à l’université en Colombie pendant 4 ans, et ensuite je suis venue en France continuer mes études de médecine à Toulouse.', 'Còn mình học đại học ở Colombia trong 4 năm, rồi sang Pháp học tiếp ngành y ở Toulouse.'],
-      ['Francesco', 'Et moi, j’ai commencé à étudier le français au lycée, à l’âge de 16 ans.', 'Còn mình bắt đầu học tiếng Pháp từ cấp 3, năm 16 tuổi.'],
-      ['Noé', 'Moi, j’ai appris le français en France pour mon travail. J’aime beaucoup les pronoms en et y, et aussi les voyelles du français !', 'Mình học tiếng Pháp tại Pháp vì công việc. Mình rất thích đại từ en và y, với cả các nguyên âm tiếng Pháp nữa!'],
-    ],
-    s: [
-      ["J'ai commencé à apprendre le français pour le plaisir.", 'Mình bắt đầu học tiếng Pháp vì yêu thích.'],
-      ["Ne t'inquiète pas, tu fais des progrès !", 'Đừng lo, bạn đang tiến bộ đấy!'],
-      ['Je lis un article → Je le lis. / J’ai lu un article.', 'Mình đọc bài báo → Mình đọc nó. / Mình đã đọc bài báo.'],
-    ],
-    gr: [
-      {
-        n: 'Tổng ôn Đại từ (COD vs COI) & 4 thì cốt lõi A1',
-        fm: 'COD: me, te, le, la, nous, vous, les  |  COI: me, te, lui, nous, vous, leur',
-        p: '4 mốc thời gian cần chuyển đổi trơn tru: Hiện tại (je lis) · Passé composé (j’ai lu) · Futur proche (je vais lire) · Impératif (Lis ! Lisez !).',
-        ex: [
-          ['Le professeur nous explique quand nous posons des questions.', 'Thầy giáo giải thích cho chúng mình khi chúng mình đặt câu hỏi.'],
-        ],
-        pr: ['Đổi "Je lis un article" sang Passé composé và Futur proche.', "J'ai lu un article. / Je vais lire un article."],
-      },
-    ],
-    phon: 'Tổng ôn toàn bộ các âm khó tiếng Pháp: nguyên âm mũi, /y/ vs /u/, /ʁ/, chữ cuối câm và nối âm.',
-    civ: 'Alliance française là mạng lưới trung tâm ngôn ngữ và văn hoá Pháp lớn nhất thế giới (tại Việt Nam có Viện Pháp — Institut français ở Hà Nội, TP.HCM, Huế, Đà Nẵng).',
-    qz: [
-      { k: 'chon', q: 'Đổi sang Passé composé: "Je lis un article."', o: ["J'ai lis un article.", "J'ai lu un article.", 'Je suis lu un article.'], a: 1, w: 'Quá khứ phân từ của lire là lu.' },
-      { k: 'dien', q: 'Thay "cet article" bằng đại từ: Je ___ lis.', a: 'le', w: 'Article giống đực số ít, tân ngữ trực tiếp → le.' },
-      { k: 'chon', q: 'Đổi sang tương lai gần: "Je lis un article."', o: ['Je vais lire un article.', 'Je viens de lire un article.', 'Je suis lire un article.'], a: 0, w: 'aller + nguyên mẫu → Je vais lire.' },
-      { k: 'xep', q: 'Xếp thành câu: Đừng lo, bạn đang tiến bộ đấy!', s: "Ne t'inquiète pas, tu fais des progrès !", o: ['tu fais', "Ne t'inquiète pas,", 'des progrès !'] },
-    ],
-    ess: ['Hệ thống đại từ COD & COI (le/la/les vs lui/leur)', '4 thì/dạng A1: Hiện tại – Quá khứ – Tương lai gần – Mệnh lệnh', 'Kể hành trình học tiếng Pháp & bày tỏ ý kiến'],
-    web: [['Tra nhanh 61 điểm Ngữ pháp', './#ngu-phap'], ['Luyện viết DELF A1', './#luyen-viet']],
+    "v": [],
+    "s": [],
+    "gr": [],
+    "qz": [],
+    "ess": []
   },
   {
-    n: 14,
-    d: '5/4 – 11/4/2027',
-    u: 'Tuần 14',
-    t: 'Ôn tập & Thi thử DELF A1',
-    vi: 'Tổng ôn 12 Unité & Làm đề thi thử DELF A1 trọn vẹn',
-    p: 187,
-    pEnd: 192,
-    scene: 'Phòng thi nói DELF A1: giám khảo đón thí sinh, hướng dẫn 3 phần thi (Giới thiệu bản thân, Rút 6 thẻ đặt câu hỏi, Đóng vai tình huống).',
-    goal: [
-      'Ôn lại trọn bộ 12 bảng L’essentiel của giáo trình ÉDITO A1',
-      'Hoàn thành đề thi thử DELF A1 trang 187–192 đúng thời gian quy định',
-      'Chốt các lỗi hay mất điểm để tự tin đạt ≥ 70/100 điểm DELF A1',
+    "n": 14,
+    "d": "5/4 – 11/4/2027",
+    "u": "Tuần 14",
+    "t": "Ôn tập & Thi thử DELF A1",
+    "vi": "Tổng ôn 12 Unité & Làm đề thi thử DELF A1 trọn vẹn",
+    "p": 187,
+    "pEnd": 192,
+    "scene": "Phòng thi nói DELF A1: giám khảo đón thí sinh, hướng dẫn 3 phần thi (Giới thiệu bản thân, Rút 6 thẻ đặt câu hỏi, Đóng vai tình huống).",
+    "goal": [
+      "Ôn lại trọn bộ 12 bảng L’essentiel của giáo trình ÉDITO A1",
+      "Hoàn thành đề thi thử DELF A1 trang 187–192 đúng thời gian quy định",
+      "Chốt các lỗi hay mất điểm để tự tin đạt ≥ 70/100 điểm DELF A1"
     ],
-    days: [
-      ['Ôn L’essentiel Unité 1–4 (từ vựng & ngữ pháp)', 'Web: Ôn thẻ từ + Nghe số Pháp 70–99'],
-      ['Ôn L’essentiel Unité 5–8 (phản thân, passé composé)', 'Web: Ôn câu đố tổng hợp + Đọc hiểu ngắn'],
-      ['Ôn L’essentiel Unité 9–12 (đại từ, so sánh, thời lượng)', 'Web: Tra nhanh 10 động từ cốt lõi A1'],
-      ['Sách p.187–192: Làm đề thi thử DELF A1 (Nghe + Đọc + Viết)', 'Tự chấm điểm theo Corrigés & ghi chép lỗi sai'],
-      ['Ôn tổng hợp Flashcard SRS + Luyện viết DELF A1 (2 phần)', 'Web Luyện nói: thi thử 3 phần (Về mình + 6 thẻ + Đóng vai)'],
-      ['Chữa kỹ toàn bộ lỗi sai trong tuần ôn tập', 'Tổng kết hành trình 14 tuần & lên kế hoạch A2!'],
+    "days": [
+      [
+        "Ôn L’essentiel Unité 1–4 (từ vựng & ngữ pháp)",
+        "Web: Ôn thẻ từ + Nghe số Pháp 70–99"
+      ],
+      [
+        "Ôn L’essentiel Unité 5–8 (phản thân, passé composé)",
+        "Web: Ôn câu đố tổng hợp + Đọc hiểu ngắn"
+      ],
+      [
+        "Ôn L’essentiel Unité 9–12 (đại từ, so sánh, thời lượng)",
+        "Web: Tra nhanh 10 động từ cốt lõi A1"
+      ],
+      [
+        "Sách p.187–192: Làm đề thi thử DELF A1 (Nghe + Đọc + Viết)",
+        "Tự chấm điểm theo Corrigés & ghi chép lỗi sai"
+      ],
+      [
+        "Ôn tổng hợp Flashcard SRS + Luyện viết DELF A1 (2 phần)",
+        "Web Luyện nói: thi thử 3 phần (Về mình + 6 thẻ + Đóng vai)"
+      ],
+      [
+        "Chữa kỹ toàn bộ lỗi sai trong tuần ôn tập",
+        "Tổng kết hành trình 14 tuần & lên kế hoạch A2!"
+      ]
     ],
-    v: [
-      { w: 'un examen / réussir', pos: 'Từ khoá thi cử', vi: 'kỳ thi / thi đỗ', use: 'Réussir à un examen = thi đỗ một kỳ thi.', col: 'être prêt(e) · réussir le DELF A1', ex: ['Je suis prête, je vais réussir !', 'Mình sẵn sàng rồi, mình sẽ đỗ!'] },
-      { w: 'un formulaire / une signature', pos: 'Phần Viết 1', vi: 'tờ khai / chữ ký', use: 'Phần 1 bài viết DELF A1 luôn là điền tờ khai cá nhân (10/25 điểm).', col: 'remplir un formulaire · date de naissance', ex: ['Il faut remplir ce formulaire.', 'Cần điền vào tờ khai này.'] },
-      { w: 'comprendre / répéter', pos: 'Cứu nguy phòng thi', vi: 'hiểu / nhắc lại', use: 'Không hiểu câu hỏi cứ nhờ giám khảo nhắc lại — không bị trừ điểm.', col: 'Je ne comprends pas · Vous pouvez répéter ?', ex: ["Pardon, vous pouvez répéter, s'il vous plaît ?", 'Xin lỗi, cô/thầy nhắc lại được không ạ?'] },
-    ],
-    dl: [
-      ['Examinatrice', 'Bonjour ! Asseyez-vous. Vous êtes prête pour l’épreuve orale du DELF A1 ?', 'Chào bạn! Mời ngồi. Bạn đã sẵn sàng cho phần thi nói DELF A1 chưa?'],
-      ['Linh', 'Bonjour madame ! Oui, je suis prête.', 'Em chào cô ạ! Vâng, em sẵn sàng rồi ạ.'],
-      ['Examinatrice', 'Très bien. Pouvez-vous vous présenter en une minute ?', 'Rất tốt. Bạn hãy tự giới thiệu bản thân trong 1 phút nhé.'],
-      ['Linh', 'Je m’appelle Linh, j’ai 25 ans, je suis vietnamienne et j’habite à Hanoï…', 'Em tên là Linh, 25 tuổi, người Việt Nam và sống ở Hà Nội…'],
-    ],
-    s: [
-      ["Est-ce que vous pouvez répéter, s'il vous plaît ?", 'Cô/thầy nhắc lại giúp em được không ạ?'],
-      ['Je ne comprends pas bien la question.', 'Em chưa hiểu rõ câu hỏi lắm ạ.'],
-      ['Merci beaucoup, madame. Au revoir !', 'Em cảm ơn cô nhiều ạ. Chào cô ạ!'],
-    ],
-    gr: [
+    "v": [
       {
-        n: 'Thang điểm & chiến thuật làm bài DELF A1',
-        fm: 'Nghe (25đ) + Đọc (25đ) + Viết (25đ) + Nói (25đ) = 100đ  |  Đỗ ≥ 50đ (không phần nào < 5đ)',
-        p: 'Phần Nói luôn có 2–3 điểm riêng cho phép lịch sự (Bonjour, vous, s’il vous plaît, merci). Phần Viết 2 nhớ đếm đúng khoảng 40–55 từ.',
-        ex: [
-          ['Mẹo: trả lời ngắn gọn, đúng ngữ pháp cơ bản còn hơn nói câu quá dài dễ sai.', 'Rõ ràng, tự tin, đúng trọng tâm!'],
-        ],
-        pr: ['Đề thi Viết DELF A1 gồm 2 phần nào?', 'Phần 1: Điền tờ khai (10đ) · Phần 2: Tin nhắn/bưu thiếp 40–50 từ (15đ).'],
+        "w": "un examen / réussir",
+        "pos": "Từ khoá thi cử",
+        "vi": "kỳ thi / thi đỗ",
+        "use": "Réussir à un examen = thi đỗ một kỳ thi.",
+        "col": "être prêt(e) · réussir le DELF A1",
+        "ex": [
+          "Je suis prête, je vais réussir !",
+          "Mình sẵn sàng rồi, mình sẽ đỗ!"
+        ]
       },
+      {
+        "w": "un formulaire / une signature",
+        "pos": "Phần Viết 1",
+        "vi": "tờ khai / chữ ký",
+        "use": "Phần 1 bài viết DELF A1 luôn là điền tờ khai cá nhân (10/25 điểm).",
+        "col": "remplir un formulaire · date de naissance",
+        "ex": [
+          "Il faut remplir ce formulaire.",
+          "Cần điền vào tờ khai này."
+        ]
+      },
+      {
+        "w": "comprendre / répéter",
+        "pos": "Cứu nguy phòng thi",
+        "vi": "hiểu / nhắc lại",
+        "use": "Không hiểu câu hỏi cứ nhờ giám khảo nhắc lại — không bị trừ điểm.",
+        "col": "Je ne comprends pas · Vous pouvez répéter ?",
+        "ex": [
+          "Pardon, vous pouvez répéter, s'il vous plaît ?",
+          "Xin lỗi, cô/thầy nhắc lại được không ạ?"
+        ]
+      }
     ],
-    phon: 'Khi thi nói, nói chậm vừa phải, phát âm rõ các từ khoá và giữ giọng tự tin.',
-    civ: 'Chứng chỉ DELF A1 do Bộ Giáo dục Quốc gia Pháp cấp, có giá trị vĩnh viễn trên toàn cầu.',
-    qz: [
-      { k: 'chon', q: 'Điều kiện đỗ DELF A1 là gì?', o: ['Tổng ≥ 40/100', 'Tổng ≥ 50/100 và không phần nào dưới 5/25', 'Tổng ≥ 60/100'], a: 1, w: 'Chuẩn DELF A1: ≥ 50/100 và mỗi phần ≥ 5/25.' },
-      { k: 'chon', q: 'Phần thi Nói DELF A1 có 3 phần nào?', o: ['Đọc báo – Dịch – Nghe', 'Về mình – Rút 6 thẻ đặt câu hỏi – Đóng vai', 'Thuyết trình – Tranh biện – Phỏng vấn'], a: 1, w: 'Entretien dirigé (Về mình) + Échange d’informations (6 thẻ) + Dialogue simulé (Đóng vai).' },
-      { k: 'xep', q: 'Xếp thành câu cứu nguy phòng thi:', s: "Vous pouvez répéter, s'il vous plaît ?", o: ["s'il vous plaît ?", 'répéter,', 'Vous', 'pouvez'] },
+    "dl": [
+      [
+        "Examinatrice",
+        "Bonjour ! Asseyez-vous. Vous êtes prête pour l’épreuve orale du DELF A1 ?",
+        "Chào bạn! Mời ngồi. Bạn đã sẵn sàng cho phần thi nói DELF A1 chưa?"
+      ],
+      [
+        "Linh",
+        "Bonjour madame ! Oui, je suis prête.",
+        "Em chào cô ạ! Vâng, em sẵn sàng rồi ạ."
+      ],
+      [
+        "Examinatrice",
+        "Très bien. Pouvez-vous vous présenter en une minute ?",
+        "Rất tốt. Bạn hãy tự giới thiệu bản thân trong 1 phút nhé."
+      ],
+      [
+        "Linh",
+        "Je m’appelle Linh, j’ai 25 ans, je suis vietnamienne et j’habite à Hanoï…",
+        "Em tên là Linh, 25 tuổi, người Việt Nam và sống ở Hà Nội…"
+      ]
     ],
-    ess: ['Ôn 12 bảng L’essentiel trong sách ÉDITO A1', 'Làm trọn đề thi thử trang 187–192', 'Luyện đủ 3 phần Nói & 2 phần Viết trên Kiến Học French'],
-    web: [['Nghe hiểu DELF A1 (CO)', './#luyen-nghe'], ['Luyện Nói & 24 thẻ', './#luyen-noi'], ['Luyện Viết DELF A1', './#luyen-viet']],
-  },
+    "s": [
+      [
+        "Est-ce que vous pouvez répéter, s'il vous plaît ?",
+        "Cô/thầy nhắc lại giúp em được không ạ?"
+      ],
+      [
+        "Je ne comprends pas bien la question.",
+        "Em chưa hiểu rõ câu hỏi lắm ạ."
+      ],
+      [
+        "Merci beaucoup, madame. Au revoir !",
+        "Em cảm ơn cô nhiều ạ. Chào cô ạ!"
+      ]
+    ],
+    "gr": [
+      {
+        "n": "Thang điểm & chiến thuật làm bài DELF A1",
+        "fm": "Nghe (25đ) + Đọc (25đ) + Viết (25đ) + Nói (25đ) = 100đ  |  Đỗ ≥ 50đ (không phần nào < 5đ)",
+        "p": "Phần Nói luôn có 2–3 điểm riêng cho phép lịch sự (Bonjour, vous, s’il vous plaît, merci). Phần Viết 2 nhớ đếm đúng khoảng 40–55 từ.",
+        "ex": [
+          [
+            "Mẹo: trả lời ngắn gọn, đúng ngữ pháp cơ bản còn hơn nói câu quá dài dễ sai.",
+            "Rõ ràng, tự tin, đúng trọng tâm!"
+          ]
+        ],
+        "pr": [
+          "Đề thi Viết DELF A1 gồm 2 phần nào?",
+          "Phần 1: Điền tờ khai (10đ) · Phần 2: Tin nhắn/bưu thiếp 40–50 từ (15đ)."
+        ]
+      }
+    ],
+    "phon": "Khi thi nói, nói chậm vừa phải, phát âm rõ các từ khoá và giữ giọng tự tin.",
+    "civ": "Chứng chỉ DELF A1 do Bộ Giáo dục Quốc gia Pháp cấp, có giá trị vĩnh viễn trên toàn cầu.",
+    "qz": [
+      {
+        "k": "chon",
+        "q": "Điều kiện đỗ DELF A1 là gì?",
+        "o": [
+          "Tổng ≥ 40/100",
+          "Tổng ≥ 50/100 và không phần nào dưới 5/25",
+          "Tổng ≥ 60/100"
+        ],
+        "a": 1,
+        "w": "Chuẩn DELF A1: ≥ 50/100 và mỗi phần ≥ 5/25."
+      },
+      {
+        "k": "chon",
+        "q": "Phần thi Nói DELF A1 có 3 phần nào?",
+        "o": [
+          "Đọc báo – Dịch – Nghe",
+          "Về mình – Rút 6 thẻ đặt câu hỏi – Đóng vai",
+          "Thuyết trình – Tranh biện – Phỏng vấn"
+        ],
+        "a": 1,
+        "w": "Entretien dirigé (Về mình) + Échange d’informations (6 thẻ) + Dialogue simulé (Đóng vai)."
+      },
+      {
+        "k": "xep",
+        "q": "Xếp thành câu cứu nguy phòng thi:",
+        "s": "Vous pouvez répéter, s'il vous plaît ?",
+        "o": [
+          "s'il vous plaît ?",
+          "répéter,",
+          "Vous",
+          "pouvez"
+        ]
+      }
+    ],
+    "ess": [
+      "Ôn 12 bảng L’essentiel trong sách ÉDITO A1",
+      "Làm trọn đề thi thử trang 187–192",
+      "Luyện đủ 3 phần Nói & 2 phần Viết trên Kiến Học French"
+    ],
+    "web": [
+      [
+        "Nghe hiểu DELF A1 (CO)",
+        "./#luyen-nghe"
+      ],
+      [
+        "Luyện Nói & 24 thẻ",
+        "./#luyen-noi"
+      ],
+      [
+        "Luyện Viết DELF A1",
+        "./#luyen-viet"
+      ]
+    ]
+  }
 ];
