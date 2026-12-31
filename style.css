@@ -3892,5 +3892,22 @@ body.focus main {
   font: 800 clamp(22px, 6vw, 28px)/1.25 'Baloo 2', 'Be Vietnam Pro', sans-serif;
   color: var(--ink);
 }
+/* Tô màu giống đực (xanh dương) & giống cái (hồng) trên Flashcard */
+.fc.fc-m {
+  border-color: light-dark(#2b7bc4, #5ea8e6);
+  background: light-dark(linear-gradient(180deg, #f3f9ff, #ffffff), #18232e);
+}
+.fc.fc-f {
+  border-color: light-dark(#d94b7a, #e87a9e);
+  background: light-dark(linear-gradient(180deg, #fff4f8, #ffffff), #2c1922);
+}
+.g-tag.g-m {
+  background: light-dark(#e0effc, #183652);
+  color: light-dark(#155fa0, #88c4f4);
+}
+.g-tag.g-f {
+  background: light-dark(#fde6ef, #471c2e);
+  color: light-dark(#be2d60, #f594b4);
+}
 
 

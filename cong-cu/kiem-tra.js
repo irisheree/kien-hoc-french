@@ -51,7 +51,7 @@ chk(d.PD.length === 12, 'Cần đủ 12 ngày phát âm');
 
 /* Kiểm tra toàn bộ bài ÉDITO chi tiết A1 (u0..u12) + A2/B1/B2 */
 const box = { EDITO_UNITS: [...d.EDITO_UNITS] };
-[...html.matchAll(/<script src="(data-edito-(?:u\d+|(?:a2|b1|b2)-\d+)\.js)/g)].forEach((m) =>
+[...html.matchAll(/<script src="(data-edito-(?:u\d+|(?:a2|b1|b2)-(?:\d+|mo-rong))\.js)/g)].forEach((m) =>
   new Function('window', 'EDITO_UNITS', read(m[1]))(box, box.EDITO_UNITS),
 );
 const perms = (a) => (a.length < 2 ? [a] : a.flatMap((x, i) => perms([...a.slice(0, i), ...a.slice(i + 1)]).map((p) => [x, ...p])));

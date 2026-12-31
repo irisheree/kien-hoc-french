@@ -35,7 +35,7 @@
 
   function stripArt(w) {
     return String(w || '')
-      .replace(/^(un|une|des|le|la|les|du|de la|de l'|de l’|l'|l’)\s*/i, '')
+      .replace(/^(?:(?:de\s+l|l)['’]\s*|(?:de\s+la|une|un|des|les|le|la|du)\s+)/i, '')
       .trim();
   }
   const stripAcc = (s) =>
@@ -140,11 +140,12 @@
     if (srsState.mode === 'srs') {
       const card = activePool[srsState.idx % activePool.length];
       const rec = card ? db[card.w] : null;
+      const gCls = card && card.g === 'm' ? ' fc-m' : card && card.g === 'f' ? ' fc-f' : '';
       const gBadge =
         card && card.g === 'm'
-          ? '<span class="g-tag" style="background:var(--pale);color:var(--lav)">♂ đực (le / un)</span>'
+          ? '<span class="g-tag g-m">♂ Masculin (le / un)</span>'
           : card && card.g === 'f'
-            ? '<span class="g-tag" style="background:#fde8e4;color:var(--act)">♀ cái (la / une)</span>'
+            ? '<span class="g-tag g-f">♀ Féminin (la / une)</span>'
             : `<span class="g-tag">${curLv}</span>`;
       bodyHtml = card
         ? `<section class="card ed-fc-wrap">
@@ -152,7 +153,7 @@
               <span>${duePool.length ? `Cần ôn: <b>${duePool.length}</b>` : '🎉 Đã ôn hết hạn'}</span>
               <span>Đã thuộc: <b>${mastered}/${pool.length}</b></span>
             </div>
-            <div class="fc fc-tap" id="srs-card" role="button" tabindex="0" aria-label="Chạm để lật thẻ">
+            <div class="fc fc-tap${gCls}" id="srs-card" role="button" tabindex="0" aria-label="Chạm để lật thẻ">
               ${gBadge}
               <span class="fr" lang="fr" style="font-size:26px">${esc(card.w)}</span>
               ${say(card.w)}
